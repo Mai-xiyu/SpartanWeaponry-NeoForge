@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.2.4] - Minecraft 1.21.1 (NeoForge)
+
+### Added
+- Restored the optional Two-Handed melee trait. It is disabled by default to preserve existing behavior.
+- Added a heavy crossbow ammunition setting. Bolts remain the default; disabling the setting switches to arrows.
+
+### Fixed
+- Preserve an Expanse-enchanted throwing weapon's ammo state when registry context is unavailable, and clamp ammo usage to the actual capacity when it is available.
+- Preserve heavy crossbow projectiles across save and reload, and apply armor piercing consistently to bolts and arrows.
+- Restore Reach I on spears and prevent Incendiary and Hydrodynamic from being combined.
+
+### Compatibility
+- Update both client and server to 1.2.4 for multiplayer. Quiver networking uses a new protocol version.
+
 ## [1.2.1] - 2026-06-12
 
 ### Fixed
