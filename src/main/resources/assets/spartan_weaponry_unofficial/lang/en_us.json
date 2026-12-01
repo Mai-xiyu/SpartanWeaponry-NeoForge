@@ -1342,6 +1342,7 @@
 	"config.spartan_weaponry_unofficial.loot.disable_new_head_drops": "Disable New Head Drops",
 	"config.spartan_weaponry_unofficial.trading.disabled": "Disable Villager Weapon Trading",
 	"config.spartan_weaponry_unofficial.traits.enable_two_handed": "Enable Two-Handed Trait",
+	"config.spartan_weaponry_unofficial.traits.enable_throwable_melee_weapon_enchantments": "Enable Throwing Enchantments for Throwable Melee Weapons",
 	"config.spartan_weaponry_unofficial.traits.damage_bonus.chest_multiplier": "Chest Damage Bonus Multiplier",
 	"config.spartan_weaponry_unofficial.traits.damage_bonus.head_multiplier": "Head Damage Bonus Multiplier",
 	"config.spartan_weaponry_unofficial.traits.damage_bonus.riding_multiplier": "Riding Damage Bonus Multiplier",

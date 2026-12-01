@@ -106,7 +106,7 @@ public class Config {
     public BooleanValue disableVillagerTrading;
 
     // Trait settings
-    public BooleanValue enableTwoHanded;
+    public BooleanValue enableTwoHanded, enableThrowableMeleeWeaponEnchantments;
     public DoubleValue damageBonusChestMultiplier,
             damageBonusHeadMultiplier,
             damageBonusRidingMultiplier, // damageBonusRidingVelocityForMaxBonus,
@@ -827,6 +827,14 @@ public class Config {
                         .translation(
                                 "config." + ModSpartanWeaponry.ID + ".traits.enable_two_handed")
                         .define("enable_two_handed", false);
+        this.enableThrowableMeleeWeaponEnchantments =
+                builder.comment(
+                                "Allows melee weapons with the Throwable trait to receive Propel, Razor's Edge, and Incendiary enchantments.|允许拥有“可投掷”特性的近战武器获得推进、利刃和燃烧附魔。")
+                        .translation(
+                                "config."
+                                        + ModSpartanWeaponry.ID
+                                        + ".traits.enable_throwable_melee_weapon_enchantments")
+                        .define("enable_throwable_melee_weapon_enchantments", true);
         builder.push("damage_bonus");
         this.damageBonusChestMultiplier =
                 builder.comment(

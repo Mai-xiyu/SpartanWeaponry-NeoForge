@@ -1,6 +1,7 @@
 package org.xiyu.spartanweaponryunofficial.api.trait;
 
 import java.util.Optional;
+import net.minecraft.core.Holder;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
@@ -10,12 +11,14 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.UseAnim;
+import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
 import org.xiyu.spartanweaponryunofficial.entity.projectile.ThrowingWeaponEntity;
 import org.xiyu.spartanweaponryunofficial.init.ModEnchantments;
 import org.xiyu.spartanweaponryunofficial.init.ModEntities;
 import org.xiyu.spartanweaponryunofficial.init.ModSounds;
+import org.xiyu.spartanweaponryunofficial.util.Config;
 
 public class ThrowableMeleeWeaponTrait extends WeaponTrait implements IActionTraitCallback {
 
@@ -118,5 +121,13 @@ public class ThrowableMeleeWeaponTrait extends WeaponTrait implements IActionTra
 
             player.awardStat(Stats.ITEM_USED.get(stackIn.getItem()));
         }
+    }
+
+    @Override
+    public boolean isEnchantmentCompatible(Holder<Enchantment> enchantment) {
+        return Config.INSTANCE.enableThrowableMeleeWeaponEnchantments.get()
+                && (enchantment.is(ModEnchantments.PROPEL)
+                        || enchantment.is(ModEnchantments.RAZORS_EDGE)
+                        || enchantment.is(ModEnchantments.INCENDIARY));
     }
 }
