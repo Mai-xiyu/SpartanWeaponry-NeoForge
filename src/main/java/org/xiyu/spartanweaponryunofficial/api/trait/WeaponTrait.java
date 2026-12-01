@@ -6,6 +6,7 @@ import java.util.Optional;
 import java.util.function.Function;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.resources.language.I18n;
+import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.ComponentUtils;
 import net.minecraft.network.chat.MutableComponent;
@@ -296,6 +297,14 @@ public class WeaponTrait {
      */
     public boolean isEnchantmentCompatible(Enchantment enchantIn) {
         return false;
+    }
+
+    /**
+     * Holder-aware variant used for data-driven enchantments. The default delegates to the legacy
+     * value-only API for addon compatibility.
+     */
+    public boolean isEnchantmentCompatible(Holder<Enchantment> enchantment) {
+        return this.isEnchantmentCompatible(enchantment.value());
     }
 
     /**
