@@ -834,7 +834,7 @@ public class Config {
                                 "config."
                                         + ModSpartanWeaponry.ID
                                         + ".traits.enable_throwable_melee_weapon_enchantments")
-                        .define("enable_throwable_melee_weapon_enchantments", true);
+                        .define("enable_throwable_melee_weapon_enchantments", false);
         builder.push("damage_bonus");
         this.damageBonusChestMultiplier =
                 builder.comment(
