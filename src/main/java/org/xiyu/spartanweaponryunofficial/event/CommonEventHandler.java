@@ -516,15 +516,15 @@ public class CommonEventHandler {
     @SubscribeEvent
     public static void onLootTableLoad(LootTableLoadEvent ev) {
         if (Config.INSTANCE.addIronWeaponsToVillageWeaponsmith.get() &&
-                ev.getName().equals(BuiltInLootTables.VILLAGE_WEAPONSMITH)) {
+                ev.getKey().equals(BuiltInLootTables.VILLAGE_WEAPONSMITH)) {
             Log.info("Adding Iron Weapons to the Village Weaponsmith Loot Table!");
             ev.getTable().addPool(generateLootPool(ModLootTables.INJECT_VILLAGE_WEAPONSMITH));
         } else if (Config.INSTANCE.addBowAndCrossbowLootToVillageFletcher.get() &&
-                ev.getName().equals(BuiltInLootTables.VILLAGE_FLETCHER)) {
+                ev.getKey().equals(BuiltInLootTables.VILLAGE_FLETCHER)) {
             Log.info("Adding Longbow and Heavy Crossbow related loot to the Village Fletcher Loot Table!");
             ev.getTable().addPool(generateLootPool(ModLootTables.INJECT_VILLAGE_FLETCHER));
         } else if (Config.INSTANCE.addDiamondWeaponsToEndCity.get() &&
-                ev.getName().equals(BuiltInLootTables.END_CITY_TREASURE)) {
+                ev.getKey().equals(BuiltInLootTables.END_CITY_TREASURE)) {
             Log.info("Adding Diamond Weapons to the End City Treasure Loot Table!");
             ev.getTable().addPool(generateLootPool(ModLootTables.INJECT_END_CITY_TREASURE));
         }
