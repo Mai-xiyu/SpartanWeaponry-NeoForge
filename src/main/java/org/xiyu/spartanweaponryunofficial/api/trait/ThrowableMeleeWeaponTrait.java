@@ -125,9 +125,10 @@ public class ThrowableMeleeWeaponTrait extends WeaponTrait implements IActionTra
 
     @Override
     public boolean isEnchantmentCompatible(Holder<Enchantment> enchantment) {
-        return Config.INSTANCE.enableThrowableMeleeWeaponEnchantments.get()
-                && (enchantment.is(ModEnchantments.PROPEL)
-                        || enchantment.is(ModEnchantments.RAZORS_EDGE)
-                        || enchantment.is(ModEnchantments.INCENDIARY));
+        return super.isEnchantmentCompatible(enchantment)
+                || (Config.INSTANCE.enableThrowableMeleeWeaponEnchantments.get()
+                        && (enchantment.is(ModEnchantments.PROPEL)
+                                || enchantment.is(ModEnchantments.RAZORS_EDGE)
+                                || enchantment.is(ModEnchantments.INCENDIARY)));
     }
 }

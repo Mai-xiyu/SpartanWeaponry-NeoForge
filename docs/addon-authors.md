@@ -102,6 +102,14 @@ public static final DeferredRegister<OilEffect> OILS =
 
 For lookups after registry creation, use `WeaponTraits.registry()` and `OilEffects.registry()`.
 
+For data-driven enchantments, override `WeaponTrait.isEnchantmentCompatible(Holder<Enchantment>)`
+and compare the holder with the enchantment key. Existing value-based overrides still apply,
+including on subclasses of `ThrowableMeleeWeaponTrait`.
+
+The common config option `traits.enable_throwable_melee_weapon_enchantments` (default `false`)
+lets throwable melee weapons receive Propel, Razor's Edge, and Incendiary through the anvil or
+enchanting table. It controls acquisition, not the effects of enchantments already on a weapon.
+
 ## Classification
 
 Weapons created through `SpartanWeaponryAPI.createWeapon` or legacy `createXxx` methods are classified
