@@ -1342,6 +1342,7 @@
 	"config.spartan_weaponry_unofficial.loot.disable_new_head_drops": "禁用新增头颅掉落",
 	"config.spartan_weaponry_unofficial.trading.disabled": "禁用村民武器交易",
 	"config.spartan_weaponry_unofficial.traits.enable_two_handed": "启用双手武器特性",
+	"config.spartan_weaponry_unofficial.traits.enable_throwable_melee_weapon_enchantments": "允许可投掷近战武器使用投掷附魔",
 	"config.spartan_weaponry_unofficial.traits.damage_bonus.chest_multiplier": "胸部伤害加成倍率",
 	"config.spartan_weaponry_unofficial.traits.damage_bonus.head_multiplier": "头部伤害加成倍率",
 	"config.spartan_weaponry_unofficial.traits.damage_bonus.riding_multiplier": "骑乘伤害加成倍率",

@@ -27,6 +27,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import org.xiyu.spartanweaponryunofficial.ModSpartanWeaponry;
 import org.xiyu.spartanweaponryunofficial.api.WeaponTraits;
 import org.xiyu.spartanweaponryunofficial.api.tags.ModDamageTypeTags;
+import org.xiyu.spartanweaponryunofficial.api.trait.ThrowableMeleeWeaponTrait;
+import org.xiyu.spartanweaponryunofficial.api.trait.WeaponTrait.TraitQuality;
 import org.xiyu.spartanweaponryunofficial.init.ModEnchantments;
 import org.xiyu.spartanweaponryunofficial.init.ModItems;
 import org.xiyu.spartanweaponryunofficial.item.SwordBaseItem;
@@ -154,6 +156,63 @@ public final class WeaponBehaviorGameTests {
                 Enchantment.areCompatible(incendiary, unbreaking)
                         && Enchantment.areCompatible(hydrodynamic, unbreaking),
                 "Unrelated enchantments must remain compatible");
+        helper.succeed();
+    }
+
+    @GameTest(templateNamespace = ModSpartanWeaponry.ID, template = "empty")
+    public static void throwable_traits_preserve_addon_enchantments(GameTestHelper helper) {
+        var enchantments =
+                helper.getLevel().registryAccess().registryOrThrow(Registries.ENCHANTMENT);
+        var unbreaking = enchantments.getHolderOrThrow(Enchantments.UNBREAKING);
+        var addonTrait =
+                new ThrowableMeleeWeaponTrait(
+                        "test_throwable", ModSpartanWeaponry.ID, TraitQuality.NEUTRAL) {
+                    @Override
+                    public boolean isEnchantmentCompatible(Enchantment enchantment) {
+                        return enchantment == unbreaking.value();
+                    }
+                };
+        helper.assertTrue(
+                addonTrait.isEnchantmentCompatible(unbreaking),
+                "A throwable addon's existing value-based enchantment rule must still apply");
+        helper.assertFalse(
+                addonTrait.isEnchantmentCompatible(
+                        enchantments.getHolderOrThrow(Enchantments.MENDING)),
+                "The addon rule must not enable unrelated enchantments");
+        helper.succeed();
+    }
+
+    @GameTest(templateNamespace = ModSpartanWeaponry.ID, template = "empty")
+    public static void throwing_enchantments_are_opt_in_for_daggers(GameTestHelper helper) {
+        var enchantments =
+                helper.getLevel().registryAccess().registryOrThrow(Registries.ENCHANTMENT);
+        var dagger = ModItems.DAGGERS.iron.get();
+        var stack = dagger.getDefaultInstance();
+        var setting = Config.INSTANCE.enableThrowableMeleeWeaponEnchantments;
+        boolean previous = setting.get();
+        try {
+            for (boolean enabled : List.of(false, true)) {
+                setting.set(enabled);
+                for (var key :
+                        List.of(
+                                ModEnchantments.PROPEL,
+                                ModEnchantments.RAZORS_EDGE,
+                                ModEnchantments.INCENDIARY)) {
+                    var enchantment = enchantments.getHolderOrThrow(key);
+                    helper.assertTrue(
+                            dagger.supportsEnchantment(stack, enchantment) == enabled
+                                    && dagger.isPrimaryItemFor(stack, enchantment) == enabled,
+                            "Dagger anvil and table eligibility must follow the setting for "
+                                    + key);
+                }
+                helper.assertFalse(
+                        dagger.supportsEnchantment(
+                                stack, enchantments.getHolderOrThrow(ModEnchantments.EXPANSE)),
+                        "Enabling throwing enchantments must not grant Expanse to a dagger");
+            }
+        } finally {
+            setting.set(previous);
+        }
         helper.succeed();
     }
 
