@@ -1,6 +1,6 @@
 # Changelog
 
-## 26.1.2 — Unreleased
+## [1.0.9] - 2026-12-07 (Minecraft 26.1.2)
 
 - Align gameplay and API 15 with the 1.21.1 baseline: crossbow ammunition and piercing, throwing-weapon recovery, quiver validation, sweeping, Shield Breach, enchantment rules and mob equipment.
 - Add registered `Item.Properties` factory overloads, weapon classifications, material builders and grouped data tags; retain deprecated legacy factory signatures with migration errors.

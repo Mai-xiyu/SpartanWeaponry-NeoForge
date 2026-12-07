@@ -30,12 +30,37 @@ jobs:
       - name: Build with Gradle
         run: ./gradlew build --no-daemon -x test
 
+      - name: Prepare release metadata
+        id: release
+        shell: python
+        run: |
+          import os
+          import tomllib
+          import zipfile
+          from pathlib import Path
+
+          properties = dict(line.split('=', 1) for line in Path('gradle.properties').read_text(encoding='utf-8').splitlines() if '=' in line and not line.startswith('#'))
+          game_version = properties['minecraft_version']
+          version = f"{game_version}-{properties['mod_version']}"
+          if os.environ['GITHUB_REF_NAME'] != version:
+              raise SystemExit(f"Release tag must be {version}")
+          artifact = f"build/libs/{properties['mod_id']}-{properties['mod_version']}-{game_version}.jar"
+          with zipfile.ZipFile(artifact) as jar:
+              metadata = tomllib.loads(jar.read('META-INF/neoforge.mods.toml').decode())
+          if metadata['mods'][0]['version'] != properties['mod_version']:
+              raise SystemExit('JAR version does not match gradle.properties')
+          notes = Path('CHANGELOG.md').read_text(encoding='utf-8').split('## ', 1)[1].split('\n## ', 1)[0].strip()
+          Path('build/release-notes.md').write_text('## ' + notes + '\n', encoding='utf-8')
+          with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as output:
+              print(f'version={version}\nartifact={artifact}\ngame_version={game_version}', file=output)
+
       - name: Create Release
         uses: softprops/action-gh-release@v1
         with:
-          body_path: CHANGELOG.md
-          files: |
-            build/libs/!(*-sources|*-plain).jar
+          name: ${{ steps.release.outputs.version }}
+          body_path: build/release-notes.md
+          files: ${{ steps.release.outputs.artifact }}
+          fail_on_unmatched_files: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -48,8 +73,12 @@ jobs:
           curseforge-id: 1450963
           curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
 
-          files: build/libs/!(*-sources|*-plain).jar
-          changelog-file: CHANGELOG.md
+          name: ${{ steps.release.outputs.version }}
+          version: ${{ steps.release.outputs.version }}
+          version-type: release
+          files: ${{ steps.release.outputs.artifact }}
+          changelog-file: build/release-notes.md
           
           loaders: neoforge
-          game-versions: 26.1.2
+          game-versions: ${{ steps.release.outputs.game_version }}
+          java: 25
