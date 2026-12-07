@@ -37,6 +37,8 @@ public class ModSpartanWeaponry {
         modBus.addListener(this::onSetup);
         modBus.addListener(this::onClientSetup);
         modBus.addListener(NetworkHandler::registerPayloads);
+        if (net.neoforged.neoforge.gametest.GameTestHooks.isGametestEnabled())
+            org.xiyu.spartanweaponryunofficial.gametest.SpartanGameTests.register(modBus);
 
         // Registering Deferred Registries
         ModBlocks.REGISTRY.register(modBus);
@@ -51,6 +53,7 @@ public class ModSpartanWeaponry {
         ModParticles.REGISTRY.register(modBus);
         ModLootModifiers.REGISTRY.register(modBus);
         ModLootModifiers.LOOT_CONDITION_REGISTRY.register(modBus);
+        ModLootModifiers.LOOT_FUNCTION_REGISTRY.register(modBus);
         ModCriteriaTriggers.REGISTRY.register(modBus);
         WeaponTraits.REGISTRY.makeRegistry(registryBuilder -> {
         });

@@ -1,0 +1,7 @@
+{
+  "parent": "spartan_weaponry_unofficial:item/base/dagger",
+  "textures": {
+    "layer0": "spartan_weaponry_unofficial:item/constantan_dagger",
+    "layer1": "spartan_weaponry_unofficial:item/coating/dagger"
+  }
+}

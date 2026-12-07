@@ -34,18 +34,16 @@ import java.util.Map;
  * Shapeless recipe builder with optional NeoForge conditions.
  */
 public class ConditionalShapelessRecipeBuilder {
-    private final ItemStack result;
-    private final int count;
+    private final ItemStackTemplate result;
     private final RecipeCategory category;
     private final List<Ingredient> ingredients = Lists.newArrayList();
     private final Map<String, Criterion<?>> criteria = new LinkedHashMap<>();
     private String group;
     private final List<ICondition> conditions = new ArrayList<>();
 
-    private ConditionalShapelessRecipeBuilder(RecipeCategory categoryIn, ItemStack resultIn, int countIn) {
+    private ConditionalShapelessRecipeBuilder(RecipeCategory categoryIn, ItemStackTemplate resultIn) {
         this.category = categoryIn;
         this.result = resultIn;
-        this.count = countIn;
     }
 
     public static ConditionalShapelessRecipeBuilder shapeless(ItemStack stackIn) {
@@ -57,15 +55,19 @@ public class ConditionalShapelessRecipeBuilder {
     }
 
     public static ConditionalShapelessRecipeBuilder shapeless(ItemLike itemIn) {
-        return shapeless(RecipeCategory.COMBAT, new ItemStack(itemIn.asItem()), 1);
+        return shapeless(itemIn, 1);
     }
 
     public static ConditionalShapelessRecipeBuilder shapeless(ItemLike itemIn, int countIn) {
-        return shapeless(RecipeCategory.COMBAT, new ItemStack(itemIn.asItem()), countIn);
+        return new ConditionalShapelessRecipeBuilder(RecipeCategory.COMBAT, new ItemStackTemplate(itemIn.asItem(), countIn));
     }
 
     public static ConditionalShapelessRecipeBuilder shapeless(RecipeCategory categoryIn, ItemStack stackIn, int countIn) {
-        return new ConditionalShapelessRecipeBuilder(categoryIn, stackIn, countIn);
+        return new ConditionalShapelessRecipeBuilder(categoryIn, ItemStackTemplate.fromNonEmptyStack(stackIn).withCount(countIn));
+    }
+
+    public static ConditionalShapelessRecipeBuilder shapeless(ItemStackTemplate template, int count) {
+        return new ConditionalShapelessRecipeBuilder(RecipeCategory.COMBAT, template.withCount(count));
     }
 
     public ConditionalShapelessRecipeBuilder requires(TagKey<Item> tagIn) {
@@ -111,11 +113,11 @@ public class ConditionalShapelessRecipeBuilder {
     }
 
     public void save(RecipeOutput output) {
-        this.save(output, BuiltInRegistries.ITEM.getKey(this.result.getItem()));
+        this.save(output, BuiltInRegistries.ITEM.getKey(this.result.item().value()));
     }
 
     public void save(RecipeOutput output, String save) {
-        Identifier resultLoc = BuiltInRegistries.ITEM.getKey(this.result.getItem());
+        Identifier resultLoc = BuiltInRegistries.ITEM.getKey(this.result.item().value());
         Identifier saveLoc = Identifier.parse(save);
         if (saveLoc.equals(resultLoc))
             throw new IllegalStateException("Shapeless recipe " + save + " save argument is redundant as it's the same as the item id!");
@@ -130,11 +132,10 @@ public class ConditionalShapelessRecipeBuilder {
             conditionedOutput = ext.withConditions(this.conditions.toArray(ICondition[]::new));
 
         ResourceKey<Recipe<?>> recipeKey = ResourceKey.create(Registries.RECIPE, id);
-        ItemStackTemplate outputTemplate = new ItemStackTemplate(this.result.getItem(), this.count);
         ShapelessRecipe recipe = new ShapelessRecipe(
                 RecipeBuilder.createCraftingCommonInfo(true),
                 RecipeBuilder.createCraftingBookInfo(this.category, this.group == null ? "" : this.group),
-                outputTemplate,
+                this.result,
                 this.ingredients
         );
 

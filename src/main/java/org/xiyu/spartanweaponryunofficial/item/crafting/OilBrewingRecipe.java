@@ -18,11 +18,13 @@ public class OilBrewingRecipe implements IBrewingRecipe {
 
     @Override
     public boolean isInput(ItemStack input) {
-        return input.is(ModItems.WEAPON_OIL.get());
+        return org.xiyu.spartanweaponryunofficial.util.WeaponOilConfig.areRecipesEnabled()
+                && input.is(ModItems.WEAPON_OIL.get());
     }
 
     @Override
     public boolean isIngredient(@NotNull ItemStack ingredient) {
+        if (!org.xiyu.spartanweaponryunofficial.util.WeaponOilConfig.areRecipesEnabled()) return false;
         for (OilMix mix : VALID_MIXES) {
             if (mix.brewingIngredient.test(ingredient))
                 return true;

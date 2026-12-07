@@ -1,0 +1,6 @@
+{
+  "parent": "spartan_weaponry_unofficial:item/base/flanged_mace",
+  "textures": {
+    "layer0": "spartan_weaponry_unofficial:item/iron_flanged_mace"
+  }
+}

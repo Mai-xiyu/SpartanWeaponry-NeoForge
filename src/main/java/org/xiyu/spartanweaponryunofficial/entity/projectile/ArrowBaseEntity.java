@@ -45,6 +45,10 @@ public class ArrowBaseEntity extends AbstractArrow implements IEntityWithComplex
     protected float baseDamage = 1.0f;
     protected float rangeMultiplier = 1.0f;
 
+    public float getRangeMultiplier() {
+        return this.rangeMultiplier;
+    }
+
     public ArrowBaseEntity(EntityType<? extends ArrowBaseEntity> type, Level level) {
         super(type, level);
     }
@@ -154,6 +158,7 @@ public class ArrowBaseEntity extends AbstractArrow implements IEntityWithComplex
         ItemStack copy = stack.copy();
         copy.setCount(1);
         this.getEntityData().set(ARROW, copy);
+        this.setPickupItemStack(copy);
     }
 
     @Override
@@ -163,17 +168,10 @@ public class ArrowBaseEntity extends AbstractArrow implements IEntityWithComplex
 
     @Override
     public void addAdditionalSaveData(@NotNull ValueOutput output) {
-        // Guard: AbstractArrow.addAdditionalSaveData calls getPickupItem().save() which crashes on empty ItemStack.
-        // Temporarily set a fallback if our ARROW data is empty, then restore after super call.
-        ItemStack arrowData = this.getEntityData().get(ARROW);
-        boolean wasEmpty = arrowData.isEmpty();
-        if (wasEmpty) {
-            this.getEntityData().set(ARROW, Items.ARROW.getDefaultInstance());
-        }
+        // 26.1 saves the native pickup field directly, independently of getPickupItem().
+        ItemStack pickupStack = this.getPickupItem();
+        this.setPickupItemStack(pickupStack.isEmpty() ? Items.ARROW.getDefaultInstance() : pickupStack);
         super.addAdditionalSaveData(output);
-        if (wasEmpty) {
-            this.getEntityData().set(ARROW, ItemStack.EMPTY);
-        }
 
         ItemStack arrowStack = this.getPickupItem();
         if (!arrowStack.isEmpty()) {

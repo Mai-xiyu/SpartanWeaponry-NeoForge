@@ -1,7 +1,0 @@
-{
-  "parent": "spartan_weaponry_unofficial:item/base/halberd_throwing",
-  "textures": {
-    "coating": "spartan_weaponry_unofficial:item/coating/halberd",
-    "layer0": "spartan_weaponry_unofficial:item/copper_halberd"
-  }
-}

@@ -1,7 +1,0 @@
-{
-  "parent": "spartan_weaponry_unofficial:item/base/battle_hammer_blocking",
-  "textures": {
-    "coating": "spartan_weaponry_unofficial:item/coating/battle_hammer",
-    "layer0": "spartan_weaponry_unofficial:item/golden_battle_hammer"
-  }
-}

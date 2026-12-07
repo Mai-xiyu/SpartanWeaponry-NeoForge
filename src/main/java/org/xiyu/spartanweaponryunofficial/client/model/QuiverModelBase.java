@@ -20,5 +20,20 @@ public abstract class QuiverModelBase extends Model<EntityRenderState> {
         this.arrowsToRender = arrowsToRender;
     }
 
+    public static class RenderState extends EntityRenderState {
+        public int ammo;
+    }
+
+    @Override
+    public void setupAnim(EntityRenderState state) {
+        super.setupAnim(state);
+        int ammo = state instanceof RenderState quiver ? quiver.ammo : arrowsToRender;
+        for (int i = 1; i <= 5; i++)
+            for (int part = 1; part <= 2; part++) {
+                String name = "arrow_" + i + "_" + part;
+                if (root.hasChild(name)) root.getChild(name).visible = i <= ammo;
+            }
+    }
+
     protected abstract void renderArrows(int arrows, PoseStack mStack, VertexConsumer buffer, int packedLight, int packedOverlay, int color);
 }

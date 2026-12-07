@@ -1,0 +1,7 @@
+{
+  "parent": "spartan_weaponry_unofficial:item/base/parrying_dagger_blocking",
+  "textures": {
+    "layer0": "spartan_weaponry_unofficial:item/constantan_parrying_dagger",
+    "layer1": "spartan_weaponry_unofficial:item/coating/parrying_dagger"
+  }
+}

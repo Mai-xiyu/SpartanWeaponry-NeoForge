@@ -83,12 +83,24 @@ import java.util.Random;
 
 @EventBusSubscriber(modid = ModSpartanWeaponry.ID)
 public class CommonEventHandler {
+    @SubscribeEvent
+    public static void restoreWeaponAttributeModifiers(net.neoforged.neoforge.event.ItemAttributeModifierEvent event) {
+        ItemStack stack = event.getItemStack();
+        if (!(stack.getItem() instanceof SwordBaseItem)
+                && !(stack.getItem() instanceof ThrowingWeaponItem)
+                && !(stack.getItem() instanceof org.xiyu.spartanweaponryunofficial.item.LongbowItem)
+                && !(stack.getItem() instanceof org.xiyu.spartanweaponryunofficial.item.HeavyCrossbowItem)) return;
+        stack.getItem().getDefaultAttributeModifiers(stack).modifiers().forEach(entry ->
+                event.replaceModifier(entry.attribute(), entry.modifier(), entry.slot()));
+    }
+
     public static Random rand = new Random();
 
     @SubscribeEvent
     public static void onLivingHurt(LivingIncomingDamageEvent ev) {
         DamageSource source = ev.getSource();
-        float dmgDealt = ev.getAmount();
+        final float originalDamage = ev.getAmount();
+        float dmgDealt = originalDamage;
         LivingEntity target = ev.getEntity();
 
         // Debug crap (code doesn't seem to be called anymore, even in an IDE)
@@ -128,7 +140,7 @@ public class CommonEventHandler {
                 dmgDealt = 1.0f;
 
             // Apply any valid oil effects
-            if (attackerStack.is(ModItemTags.OILABLE_WEAPONS)) {
+            if (WeaponOilConfig.isEnabled() && attackerStack.is(ModItemTags.OILABLE_WEAPONS)) {
                 IOilHandler oilHandler = attackerStack.getCapability(ModCapabilities.OIL_CAPABILITY);
                 if (oilHandler != null && oilHandler.isOiled()) {
                     float dmgUnmodified = dmgDealt;
@@ -153,9 +165,9 @@ public class CommonEventHandler {
 
             if (!level.isClientSide()) {
                 // Emit particles when damage has been enhanced or mitigated, depending on what has happened
-                if (doTraitDamageParticles && dmgDealt > ev.getAmount())
+                if (doTraitDamageParticles && dmgDealt > originalDamage)
                     ((ServerLevel) level).sendParticles(ModParticles.DAMAGE_BOOSTED.get(), target.getX(), target.getY() + (target.getBbHeight() / 2.0f), target.getZ(), 8, 0.2d, 0.2d, 0.2d, 0.5d);
-                else if (dmgDealt < ev.getAmount())
+                else if (dmgDealt < originalDamage)
                     ((ServerLevel) level).sendParticles(ModParticles.DAMAGE_REDUCED.get(), target.getX(), target.getY() + (target.getBbHeight() / 2.0f), target.getZ(), 8, 0.2d, 0.2d, 0.2d, 0.5d);
                 if (doOilDamageParticles)
                     ((ServerLevel) level).sendParticles(ModParticles.OIL_DAMAGE_BOOSTED.get(), target.getX(), target.getY() + (target.getBbHeight() / 2.0f), target.getZ(), 8, 0.2d, 0.2d, 0.2d, 0.5d);
@@ -173,7 +185,7 @@ public class CommonEventHandler {
                 boolean damageItem = false;
 
                 // Block Melee attacks only! Explosion, Fire, Magic, Projectile and unblockable damage won't be blocked!
-                if (source.getMsgId().equals("player") || source.getMsgId().equals("mob") &&
+                if ((source.getMsgId().equals("player") || source.getMsgId().equals("mob")) &&
                         !source.is(DamageTypeTags.IS_EXPLOSION) && !source.is(DamageTypeTags.IS_FIRE) && !source.is(DamageTypeTags.IS_PROJECTILE) && !source.is(DamageTypeTags.BYPASSES_ARMOR)) {
                     // Do knockback due to damage.
                     Entity trueSourceEntity = source.getEntity();
@@ -343,7 +355,8 @@ public class CommonEventHandler {
                 return;
             ItemStack arrowStack = player.getItemBySlot(oppositeHandSlot);
 
-            int prioritySlot = ItemStackDataHelper.getTag(quiver).getIntOr(QuiverBaseItem.NBT_PROIRITY_SLOT, 0);
+            if (quiverHandler.getSlots() == 0) return;
+            int prioritySlot = net.minecraft.util.Mth.clamp(ItemStackDataHelper.getTag(quiver).getIntOr(QuiverBaseItem.NBT_PRIORITY_SLOT, 0), 0, quiverHandler.getSlots() - 1);
             arrowStack = quiverHandler.insertItem(prioritySlot, arrowStack, false);
             if (!arrowStack.isEmpty()) {
                 for (int j = 0; j < quiverHandler.getSlots(); j++) {
@@ -370,8 +383,9 @@ public class CommonEventHandler {
                 return;
             ItemStack arrowStack;
 
-            int prioritySlot = ItemStackDataHelper.getTag(quiver).getIntOr(QuiverBaseItem.NBT_PROIRITY_SLOT, 0);
-            if (prioritySlot <= quiverHandler.getSlots()) {
+            if (quiverHandler.getSlots() == 0) return;
+            int prioritySlot = net.minecraft.util.Mth.clamp(ItemStackDataHelper.getTag(quiver).getIntOr(QuiverBaseItem.NBT_PRIORITY_SLOT, 0), 0, quiverHandler.getSlots() - 1);
+            if (prioritySlot < quiverHandler.getSlots()) {
                 arrowStack = quiverHandler.extractItem(prioritySlot, 64, false);
                 if (!arrowStack.isEmpty()) {
                     player.setItemSlot(oppositeHandSlot, arrowStack);
@@ -617,6 +631,7 @@ public class CommonEventHandler {
      */
     @SubscribeEvent
     public static void onBrewPotion(PlayerBrewedPotionEvent ev) {
+        if (!WeaponOilConfig.isEnabled()) return;
         ItemStack stack = ev.getStack();
         OilEffects.NONE.get();
         OilEffect oil;

@@ -1,0 +1,48 @@
+{
+  "given_item_modifiers": [
+    {
+      "choices": [
+        {
+          "type": "dagger",
+          "cost": 4,
+          "item": "spartan_weaponry_unofficial:diamond_dagger"
+        },
+        {
+          "type": "longsword",
+          "cost": 6,
+          "item": "spartan_weaponry_unofficial:diamond_longsword"
+        },
+        {
+          "type": "katana",
+          "cost": 6,
+          "item": "spartan_weaponry_unofficial:diamond_katana"
+        },
+        {
+          "type": "spear",
+          "cost": 4,
+          "item": "spartan_weaponry_unofficial:diamond_spear"
+        },
+        {
+          "type": "flanged_mace",
+          "cost": 6,
+          "item": "spartan_weaponry_unofficial:diamond_flanged_mace"
+        },
+        {
+          "type": "quarterstaff",
+          "cost": 4,
+          "item": "spartan_weaponry_unofficial:diamond_quarterstaff"
+        }
+      ],
+      "function": "spartan_weaponry_unofficial:weapon_trade"
+    }
+  ],
+  "gives": {
+    "id": "spartan_weaponry_unofficial:diamond_dagger"
+  },
+  "max_uses": 5.0,
+  "reputation_discount": 0.2,
+  "wants": {
+    "id": "minecraft:emerald"
+  },
+  "xp": 20.0
+}

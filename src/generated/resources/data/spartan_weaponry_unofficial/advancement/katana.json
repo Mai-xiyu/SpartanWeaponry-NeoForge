@@ -5,7 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": "#spartan_weaponry_unofficial:katanas"
+            "items": "#spartan_weaponry_unofficial:katana"
           }
         ]
       },
@@ -17,7 +17,6 @@
       "translate": "advancement.spartan_weaponry_unofficial.craft_katana.desc"
     },
     "icon": {
-      "count": 1,
       "id": "spartan_weaponry_unofficial:stone_katana"
     },
     "title": {

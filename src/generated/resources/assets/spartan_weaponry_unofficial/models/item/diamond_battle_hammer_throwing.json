@@ -1,7 +1,0 @@
-{
-  "parent": "spartan_weaponry_unofficial:item/base/battle_hammer_throwing",
-  "textures": {
-    "coating": "spartan_weaponry_unofficial:item/coating/battle_hammer",
-    "layer0": "spartan_weaponry_unofficial:item/diamond_battle_hammer"
-  }
-}

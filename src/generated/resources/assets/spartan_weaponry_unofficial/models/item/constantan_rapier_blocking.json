@@ -1,7 +1,0 @@
-{
-  "parent": "spartan_weaponry_unofficial:item/base/rapier_blocking",
-  "textures": {
-    "coating": "spartan_weaponry_unofficial:item/coating/rapier",
-    "layer0": "spartan_weaponry_unofficial:item/constantan_rapier"
-  }
-}

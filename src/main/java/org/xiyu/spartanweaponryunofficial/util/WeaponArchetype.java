@@ -219,7 +219,7 @@ public class WeaponArchetype implements IReloadable {
     }
 
     public List<WeaponTrait> getTraits() {
-        return this.traits;
+        return this.traits.stream().filter(Config::isTraitEnabled).toList();
     }
 
     public Optional<List<Pair<WeaponTrait, WeaponTrait.InvalidReason>>> getInvalidTraits() {

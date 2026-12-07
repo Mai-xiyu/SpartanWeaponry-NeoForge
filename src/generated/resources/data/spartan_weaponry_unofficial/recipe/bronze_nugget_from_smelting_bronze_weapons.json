@@ -1,4 +1,19 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:nuggets/bronze"
+      }
+    },
+    {
+      "type": "spartan_weaponry_unofficial:type_disabled",
+      "disabled": [
+        "bronze"
+      ]
+    }
+  ],
   "type": "spartan_weaponry_unofficial:tag_smelting",
   "experience": 0.1,
   "ingredient": [

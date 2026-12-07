@@ -1,0 +1,104 @@
+{
+  "given_item_modifiers": [
+    {
+      "choices": [
+        {
+          "type": "dagger",
+          "cost": 6,
+          "item": "spartan_weaponry_unofficial:diamond_dagger"
+        },
+        {
+          "type": "longsword",
+          "cost": 9,
+          "item": "spartan_weaponry_unofficial:diamond_longsword"
+        },
+        {
+          "type": "katana",
+          "cost": 9,
+          "item": "spartan_weaponry_unofficial:diamond_katana"
+        },
+        {
+          "type": "saber",
+          "cost": 12,
+          "item": "spartan_weaponry_unofficial:diamond_saber"
+        },
+        {
+          "type": "rapier",
+          "cost": 12,
+          "item": "spartan_weaponry_unofficial:diamond_rapier"
+        },
+        {
+          "type": "greatsword",
+          "cost": 15,
+          "item": "spartan_weaponry_unofficial:diamond_greatsword"
+        },
+        {
+          "type": "battle_hammer",
+          "cost": 12,
+          "item": "spartan_weaponry_unofficial:diamond_battle_hammer"
+        },
+        {
+          "type": "warhammer",
+          "cost": 9,
+          "item": "spartan_weaponry_unofficial:diamond_warhammer"
+        },
+        {
+          "type": "spear",
+          "cost": 6,
+          "item": "spartan_weaponry_unofficial:diamond_spear"
+        },
+        {
+          "type": "halberd",
+          "cost": 12,
+          "item": "spartan_weaponry_unofficial:diamond_halberd"
+        },
+        {
+          "type": "pike",
+          "cost": 9,
+          "item": "spartan_weaponry_unofficial:diamond_pike"
+        },
+        {
+          "type": "lance",
+          "cost": 9,
+          "item": "spartan_weaponry_unofficial:diamond_lance"
+        },
+        {
+          "type": "battleaxe",
+          "cost": 12,
+          "item": "spartan_weaponry_unofficial:diamond_battleaxe"
+        },
+        {
+          "type": "flanged_mace",
+          "cost": 9,
+          "item": "spartan_weaponry_unofficial:diamond_flanged_mace"
+        },
+        {
+          "type": "quarterstaff",
+          "cost": 6,
+          "item": "spartan_weaponry_unofficial:diamond_quarterstaff"
+        },
+        {
+          "type": "glaive",
+          "cost": 9,
+          "item": "spartan_weaponry_unofficial:diamond_glaive"
+        },
+        {
+          "type": "scythe",
+          "cost": 12,
+          "item": "spartan_weaponry_unofficial:diamond_scythe"
+        }
+      ],
+      "enchanted": true,
+      "function": "spartan_weaponry_unofficial:weapon_trade"
+    }
+  ],
+  "gives": {
+    "id": "spartan_weaponry_unofficial:diamond_dagger"
+  },
+  "max_uses": 5.0,
+  "reputation_discount": 0.2,
+  "wants": {
+    "id": "minecraft:emerald"
+  },
+  "xp": 30.0
+}

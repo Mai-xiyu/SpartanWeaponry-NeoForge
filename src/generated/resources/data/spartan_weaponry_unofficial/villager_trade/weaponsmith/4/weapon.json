@@ -1,0 +1,73 @@
+{
+  "given_item_modifiers": [
+    {
+      "choices": [
+        {
+          "type": "saber",
+          "cost": 8,
+          "item": "spartan_weaponry_unofficial:diamond_saber"
+        },
+        {
+          "type": "rapier",
+          "cost": 8,
+          "item": "spartan_weaponry_unofficial:diamond_rapier"
+        },
+        {
+          "type": "greatsword",
+          "cost": 10,
+          "item": "spartan_weaponry_unofficial:diamond_greatsword"
+        },
+        {
+          "type": "battle_hammer",
+          "cost": 8,
+          "item": "spartan_weaponry_unofficial:diamond_battle_hammer"
+        },
+        {
+          "type": "warhammer",
+          "cost": 6,
+          "item": "spartan_weaponry_unofficial:diamond_warhammer"
+        },
+        {
+          "type": "halberd",
+          "cost": 8,
+          "item": "spartan_weaponry_unofficial:diamond_halberd"
+        },
+        {
+          "type": "pike",
+          "cost": 6,
+          "item": "spartan_weaponry_unofficial:diamond_pike"
+        },
+        {
+          "type": "lance",
+          "cost": 6,
+          "item": "spartan_weaponry_unofficial:diamond_lance"
+        },
+        {
+          "type": "battleaxe",
+          "cost": 8,
+          "item": "spartan_weaponry_unofficial:diamond_battleaxe"
+        },
+        {
+          "type": "glaive",
+          "cost": 6,
+          "item": "spartan_weaponry_unofficial:diamond_glaive"
+        },
+        {
+          "type": "scythe",
+          "cost": 8,
+          "item": "spartan_weaponry_unofficial:diamond_scythe"
+        }
+      ],
+      "function": "spartan_weaponry_unofficial:weapon_trade"
+    }
+  ],
+  "gives": {
+    "id": "spartan_weaponry_unofficial:diamond_saber"
+  },
+  "max_uses": 5.0,
+  "reputation_discount": 0.2,
+  "wants": {
+    "id": "minecraft:emerald"
+  },
+  "xp": 25.0
+}

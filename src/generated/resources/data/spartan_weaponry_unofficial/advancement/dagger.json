@@ -5,7 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": "#spartan_weaponry_unofficial:daggers"
+            "items": "#spartan_weaponry_unofficial:dagger"
           }
         ]
       },
@@ -17,7 +17,6 @@
       "translate": "advancement.spartan_weaponry_unofficial.craft_dagger.desc"
     },
     "icon": {
-      "count": 1,
       "id": "spartan_weaponry_unofficial:stone_dagger"
     },
     "title": {

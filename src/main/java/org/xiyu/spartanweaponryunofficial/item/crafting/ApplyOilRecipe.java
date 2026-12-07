@@ -30,6 +30,7 @@ public class ApplyOilRecipe extends CustomRecipe {
 
     @Override
     public boolean matches(CraftingInput containerIn, @NotNull Level levelIn) {
+        if (!org.xiyu.spartanweaponryunofficial.util.WeaponOilConfig.isEnabled()) return false;
         boolean foundOil = false,
                 foundWeapon = false;
 
@@ -60,6 +61,7 @@ public class ApplyOilRecipe extends CustomRecipe {
 
     @Override
     public @NotNull ItemStack assemble(CraftingInput containerIn) {
+        if (!org.xiyu.spartanweaponryunofficial.util.WeaponOilConfig.isEnabled()) return ItemStack.EMPTY;
         ItemStack oilStack = ItemStack.EMPTY,
                 weaponStack = ItemStack.EMPTY;
 

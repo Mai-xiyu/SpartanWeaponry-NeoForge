@@ -1,0 +1,57 @@
+{
+  "model": {
+    "type": "minecraft:range_dispatch",
+    "entries": [
+      {
+        "model": {
+          "type": "minecraft:condition",
+          "on_false": {
+            "type": "minecraft:model",
+            "model": "spartan_weaponry_unofficial:item/heavy_crossbow_invar_strengthened_loaded"
+          },
+          "on_true": {
+            "type": "minecraft:model",
+            "model": "spartan_weaponry_unofficial:item/heavy_crossbow_invar_strengthened_firing"
+          },
+          "property": "minecraft:using_item"
+        },
+        "threshold": 1.0
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:condition",
+      "on_false": {
+        "type": "minecraft:model",
+        "model": "spartan_weaponry_unofficial:item/heavy_crossbow_invar_strengthened"
+      },
+      "on_true": {
+        "type": "minecraft:range_dispatch",
+        "entries": [
+          {
+            "model": {
+              "type": "minecraft:model",
+              "model": "spartan_weaponry_unofficial:item/heavy_crossbow_invar_strengthened_pulling_1"
+            },
+            "threshold": 0.65
+          },
+          {
+            "model": {
+              "type": "minecraft:model",
+              "model": "spartan_weaponry_unofficial:item/heavy_crossbow_invar_strengthened_pulling_2"
+            },
+            "threshold": 1.0
+          }
+        ],
+        "fallback": {
+          "type": "minecraft:model",
+          "model": "spartan_weaponry_unofficial:item/heavy_crossbow_invar_strengthened_pulling_0"
+        },
+        "kind": "pull",
+        "property": "spartan_weaponry_unofficial:weapon_state"
+      },
+      "property": "minecraft:using_item"
+    },
+    "kind": "loaded",
+    "property": "spartan_weaponry_unofficial:weapon_state"
+  }
+}

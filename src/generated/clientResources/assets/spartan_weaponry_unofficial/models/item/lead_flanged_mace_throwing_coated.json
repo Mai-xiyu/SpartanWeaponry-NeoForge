@@ -1,0 +1,7 @@
+{
+  "parent": "spartan_weaponry_unofficial:item/base/flanged_mace_throwing",
+  "textures": {
+    "layer0": "spartan_weaponry_unofficial:item/lead_flanged_mace",
+    "layer1": "spartan_weaponry_unofficial:item/coating/flanged_mace"
+  }
+}

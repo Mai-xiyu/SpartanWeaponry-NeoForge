@@ -1,0 +1,34 @@
+{
+  "model": {
+    "type": "minecraft:range_dispatch",
+    "entries": [
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "spartan_weaponry_unofficial:item/base/boomerang_empty"
+        },
+        "threshold": 1.0
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:range_dispatch",
+      "entries": [
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "spartan_weaponry_unofficial:item/boomerang_netherite_throwing"
+          },
+          "threshold": 1.0
+        }
+      ],
+      "fallback": {
+        "type": "minecraft:model",
+        "model": "spartan_weaponry_unofficial:item/boomerang_netherite"
+      },
+      "kind": "throwing",
+      "property": "spartan_weaponry_unofficial:weapon_state"
+    },
+    "kind": "empty",
+    "property": "spartan_weaponry_unofficial:weapon_state"
+  }
+}

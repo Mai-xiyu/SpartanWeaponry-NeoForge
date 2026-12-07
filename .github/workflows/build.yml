@@ -19,11 +19,11 @@ jobs:
       - name: Validate Gradle Wrapper
         uses: gradle/actions/wrapper-validation@v3
 
-      # 3. 配置 Java 环境 (根据你的 build.gradle，必须是 Java 21)
-      - name: Set up JDK 21
+      # 3. 配置 Java 环境
+      - name: Set up JDK 25
         uses: actions/setup-java@v4
         with:
-          java-version: '21'
+          java-version: '25'
           distribution: 'temurin'
 
       # 4. 配置 Gradle (包含缓存功能，加快构建速度)

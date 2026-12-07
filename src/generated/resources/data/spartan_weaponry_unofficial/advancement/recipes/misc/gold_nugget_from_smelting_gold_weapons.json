@@ -1,4 +1,17 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:nuggets/gold"
+      }
+    },
+    {
+      "type": "spartan_weaponry_unofficial:type_disabled",
+      "disabled": []
+    }
+  ],
   "parent": "minecraft:recipes/root",
   "criteria": {
     "has_the_recipe": {
@@ -6,11 +19,47 @@
         "recipe": "spartan_weaponry_unofficial:gold_nugget_from_smelting_gold_weapons"
       },
       "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_weapon": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "spartan_weaponry_unofficial:golden_dagger",
+              "spartan_weaponry_unofficial:golden_parrying_dagger",
+              "spartan_weaponry_unofficial:golden_longsword",
+              "spartan_weaponry_unofficial:golden_katana",
+              "spartan_weaponry_unofficial:golden_saber",
+              "spartan_weaponry_unofficial:golden_rapier",
+              "spartan_weaponry_unofficial:golden_greatsword",
+              "spartan_weaponry_unofficial:golden_battle_hammer",
+              "spartan_weaponry_unofficial:golden_warhammer",
+              "spartan_weaponry_unofficial:golden_spear",
+              "spartan_weaponry_unofficial:golden_halberd",
+              "spartan_weaponry_unofficial:golden_pike",
+              "spartan_weaponry_unofficial:golden_lance",
+              "spartan_weaponry_unofficial:longbow_golden_strengthened",
+              "spartan_weaponry_unofficial:heavy_crossbow_golden_strengthened",
+              "spartan_weaponry_unofficial:throwing_knife_golden",
+              "spartan_weaponry_unofficial:tomahawk_golden",
+              "spartan_weaponry_unofficial:javelin_golden",
+              "spartan_weaponry_unofficial:boomerang_golden",
+              "spartan_weaponry_unofficial:golden_battleaxe",
+              "spartan_weaponry_unofficial:golden_flanged_mace",
+              "spartan_weaponry_unofficial:golden_glaive",
+              "spartan_weaponry_unofficial:golden_quarterstaff",
+              "spartan_weaponry_unofficial:golden_scythe"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
     }
   },
   "requirements": [
     [
-      "has_the_recipe"
+      "has_the_recipe",
+      "has_weapon"
     ]
   ],
   "rewards": {

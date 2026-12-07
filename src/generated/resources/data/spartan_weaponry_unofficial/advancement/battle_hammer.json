@@ -5,7 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": "#spartan_weaponry_unofficial:battle_hammers"
+            "items": "#spartan_weaponry_unofficial:battle_hammer"
           }
         ]
       },
@@ -17,7 +17,6 @@
       "translate": "advancement.spartan_weaponry_unofficial.craft_battle_hammer.desc"
     },
     "icon": {
-      "count": 1,
       "id": "spartan_weaponry_unofficial:golden_battle_hammer"
     },
     "title": {

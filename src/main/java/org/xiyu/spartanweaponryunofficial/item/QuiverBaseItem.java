@@ -48,7 +48,9 @@ public abstract class QuiverBaseItem extends Item {
     public static final String NBT_OFFHAND_MOVED = "OffhandMoved";
     public static final String NBT_ITEM_ID = "Id";
     public static final String NBT_ITEM_SLOT = "Slot";
-    public static final String NBT_PROIRITY_SLOT = "PrioritySlot";
+    public static final String NBT_PRIORITY_SLOT = "PrioritySlot";
+    @Deprecated
+    public static final String NBT_PROIRITY_SLOT = NBT_PRIORITY_SLOT;
 
     protected int ammoSlots = Defaults.SlotsQuiverSmall;
 
@@ -66,22 +68,50 @@ public abstract class QuiverBaseItem extends Item {
         int ammo = 0;
         ListTag list;
 
-        list = ItemStackDataHelper.getTag(stack).getCompoundOrEmpty(NBT_AMMO).getListOrEmpty("Items");
+        list =
+                ItemStackDataHelper.getTag(stack)
+                        .getCompoundOrEmpty(NBT_AMMO)
+                        .getListOrEmpty("Items");
 
-        RegistryOps<Tag> ops = RegistryOps.create(NbtOps.INSTANCE, getRegistryAccess());
+        boolean[] occupiedSlots = new boolean[this.ammoSlots];
         for (int i = 0; i < list.size(); i++) {
-            ItemStack item = ItemStack.OPTIONAL_CODEC.parse(ops, list.getCompoundOrEmpty(i)).result().orElse(ItemStack.EMPTY);
-            if (!item.isEmpty())
+            CompoundTag itemTag = list.getCompoundOrEmpty(i);
+            int slot = itemTag.getIntOr(NBT_ITEM_SLOT, 0);
+            if (slot < 0 || slot >= this.ammoSlots || occupiedSlots[slot]) continue;
+
+            ItemStack item = ItemStack.OPTIONAL_CODEC.parse(getRegistryAccess().createSerializationContext(NbtOps.INSTANCE), itemTag).result().orElse(ItemStack.EMPTY);
+            if (!item.isEmpty()) {
+                occupiedSlots[slot] = true;
                 ammo++;
+            }
         }
 
         // Have 6 separate states for the Heavy Arrow Quiver, instead of 4
-        if (this.ammoSlots >= Defaults.SlotsQuiverLarge)
-            ammo = Mth.clamp(ammo, 0, 5);
-        else
-            ammo = Mth.clamp(ammo, 0, 3);
+        if (this.ammoSlots >= Defaults.SlotsQuiverLarge) ammo = Mth.clamp(ammo, 0, 5);
+        else ammo = Mth.clamp(ammo, 0, 3);
 
         return ammo;
+    }
+
+    public int getTotalAmmoCount(ItemStack stack) {
+        ListTag list =
+                ItemStackDataHelper.getTag(stack)
+                        .getCompoundOrEmpty(NBT_AMMO)
+                        .getListOrEmpty("Items");
+        boolean[] occupiedSlots = new boolean[this.ammoSlots];
+        long ammo = 0;
+        for (int i = 0; i < list.size(); i++) {
+            CompoundTag itemTag = list.getCompoundOrEmpty(i);
+            int slot = itemTag.getIntOr(NBT_ITEM_SLOT, 0);
+            if (slot < 0 || slot >= this.ammoSlots || occupiedSlots[slot]) continue;
+
+            ItemStack item = ItemStack.OPTIONAL_CODEC.parse(getRegistryAccess().createSerializationContext(NbtOps.INSTANCE), itemTag).result().orElse(ItemStack.EMPTY);
+            if (!item.isEmpty()) {
+                occupiedSlots[slot] = true;
+                ammo += item.getCount();
+            }
+        }
+        return (int) Math.min(Integer.MAX_VALUE, ammo);
     }
 
     public int getAmmoSlots() {
@@ -149,16 +179,25 @@ public abstract class QuiverBaseItem extends Item {
     }
 
     public Optional<TooltipComponent> makeTooltipImage(ItemStack stackIn, boolean isBoltQuiver) {
-        ListTag list = ItemStackDataHelper.getTag(stackIn).getCompoundOrEmpty(NBT_AMMO).getListOrEmpty("Items");
-        int prioritySlot = ItemStackDataHelper.getTag(stackIn).getIntOr(NBT_PROIRITY_SLOT, 0);
+        ListTag list =
+                ItemStackDataHelper.getTag(stackIn)
+                        .getCompoundOrEmpty(NBT_AMMO)
+                        .getListOrEmpty("Items");
+        int prioritySlot = Mth.clamp(ItemStackDataHelper.getTag(stackIn).getIntOr(NBT_PRIORITY_SLOT, 0), 0, Math.max(0, this.ammoSlots - 1));
 
         NonNullList<ItemStack> items = NonNullList.withSize(this.ammoSlots, ItemStack.EMPTY);
-        RegistryOps<Tag> ops = RegistryOps.create(NbtOps.INSTANCE, getRegistryAccess());
+        boolean[] occupiedSlots = new boolean[this.ammoSlots];
         for (int i = 0; i < list.size(); i++) {
             CompoundTag tag = list.getCompoundOrEmpty(i);
-            ItemStack slotStack = ItemStack.OPTIONAL_CODEC.parse(ops, tag).result().orElse(ItemStack.EMPTY);
             int slot = tag.getIntOr(NBT_ITEM_SLOT, 0);
-            items.set(slot, slotStack);
+            if (slot < 0 || slot >= items.size() || occupiedSlots[slot]) continue;
+            ItemStack.CODEC.parse(getRegistryAccess().createSerializationContext(NbtOps.INSTANCE), tag).result()
+                    .filter(item -> !item.isEmpty())
+                    .ifPresent(
+                            item -> {
+                                occupiedSlots[slot] = true;
+                                items.set(slot, item);
+                            });
         }
         return Optional.of(new QuiverTooltip(items, prioritySlot, isBoltQuiver));
     }
@@ -171,6 +210,11 @@ public abstract class QuiverBaseItem extends Item {
     public abstract @NotNull Optional<TooltipComponent> getTooltipImage(@NotNull ItemStack stackIn);
 
     public abstract void openGui(ItemStack stack, Player player, SlotType slotType, int slot);
+
+    public void openGui(ItemStack stack, Player player, SlotType slotType, int slot,
+            String curioIdentifier, int curioIndex) {
+        this.openGui(stack, player, slotType, slot);
+    }
 
     public abstract boolean isAmmoValid(ItemStack pickedUpStack, ItemStack quiver);
 

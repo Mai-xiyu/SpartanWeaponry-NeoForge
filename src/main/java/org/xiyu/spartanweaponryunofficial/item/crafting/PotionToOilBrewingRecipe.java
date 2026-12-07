@@ -16,12 +16,14 @@ public class PotionToOilBrewingRecipe implements IBrewingRecipe {
     public boolean isInput(ItemStack input) {
         Potion inputPotion = input.getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY)
                 .potion().map(Holder::value).orElse(null);
-        return inputPotion != null && !Config.INSTANCE.disableOilRecipes.get() && input.is(Items.POTION) && OilHelper.isValidPotion(inputPotion);
+        return inputPotion != null && org.xiyu.spartanweaponryunofficial.util.WeaponOilConfig.areRecipesEnabled()
+                && input.is(Items.POTION) && OilHelper.isValidPotion(inputPotion);
     }
 
     @Override
     public boolean isIngredient(@NotNull ItemStack ingredient) {
-        return !Config.INSTANCE.disableOilRecipes.get() && ingredient.is(Items.SLIME_BALL);
+        return org.xiyu.spartanweaponryunofficial.util.WeaponOilConfig.areRecipesEnabled()
+                && ingredient.is(org.xiyu.spartanweaponryunofficial.init.ModItems.GREASE_BALL.get());
     }
 
     @Override

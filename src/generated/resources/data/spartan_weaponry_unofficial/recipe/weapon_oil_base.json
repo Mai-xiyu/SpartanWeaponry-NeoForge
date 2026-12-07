@@ -10,7 +10,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "equipment",
   "ingredients": [
-    "minecraft:slime_ball",
+    "spartan_weaponry_unofficial:grease_ball",
     "minecraft:glass_bottle",
     "minecraft:glass_bottle",
     "minecraft:glass_bottle"

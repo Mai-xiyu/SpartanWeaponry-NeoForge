@@ -1,6 +1,8 @@
 package org.xiyu.spartanweaponryunofficial.capability;
 
 import net.minecraft.core.NonNullList;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.NbtOps;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
@@ -19,8 +21,25 @@ public class QuiverItemStackHandler extends ItemStackHandler implements IQuiverI
         super(size);
         this.quiverStack = stack;
         CompoundTag tag = ItemStackDataHelper.getTag(stack).getCompoundOrEmpty(QuiverBaseItem.NBT_AMMO);
-        if (!tag.isEmpty())
-            this.deserialize(TagValueInput.create(ProblemReporter.DISCARDING, getRegistryAccess(), tag));
+        if (!tag.isEmpty()) this.loadAmmo(tag);
+    }
+
+    public void loadAmmo(CompoundTag tag) {
+        int slotCount = this.getSlots();
+        this.stacks = NonNullList.withSize(slotCount, ItemStack.EMPTY);
+        boolean[] occupied = new boolean[slotCount];
+        ListTag items = tag.getListOrEmpty("Items");
+        for (int itemIndex = 0; itemIndex < items.size(); itemIndex++) {
+            CompoundTag entry = items.getCompoundOrEmpty(itemIndex);
+            int slot = entry.getIntOr("Slot", -1);
+            if (slot < 0 || slot >= slotCount || occupied[slot]) continue;
+            ItemStack.OPTIONAL_CODEC.parse(getRegistryAccess().createSerializationContext(NbtOps.INSTANCE), entry)
+                    .result().filter(item -> !item.isEmpty()).ifPresent(item -> {
+                        occupied[slot] = true;
+                        this.stacks.set(slot, item);
+                    });
+        }
+        this.onLoad();
     }
 
     /**
@@ -58,7 +77,7 @@ public class QuiverItemStackHandler extends ItemStackHandler implements IQuiverI
     @Override
     public boolean isEmpty() {
         for (ItemStack stack : this.stacks) {
-            if (stack.isEmpty())
+            if (!stack.isEmpty())
                 return false;
         }
         return true;

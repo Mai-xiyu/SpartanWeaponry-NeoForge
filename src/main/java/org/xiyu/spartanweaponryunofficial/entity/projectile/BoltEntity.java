@@ -47,6 +47,7 @@ import org.xiyu.spartanweaponryunofficial.init.ModItems;
 import java.util.List;
 
 public class BoltEntity extends AbstractArrow implements IEntityWithComplexSpawn {
+    private it.unimi.dsi.fastutil.ints.IntOpenHashSet piercedEntityIds;
     protected final String NBT_BOLT = "Bolt";
     protected final String NBT_POTION = "Potion";
     protected final String NBT_POTION_COLOUR = "PotionColour";
@@ -82,6 +83,7 @@ public class BoltEntity extends AbstractArrow implements IEntityWithComplexSpawn
         this.armorPiercingFactor = armorPiercingFactor;
         this.setBaseDamage(baseDamage);
         this.getEntityData().set(DATA_BOLT, boltStack);
+        this.setPickupItemStack(boltStack);
     }
     
     @Override
@@ -120,8 +122,16 @@ public class BoltEntity extends AbstractArrow implements IEntityWithComplexSpawn
         Level level = this.level();
         RegistryAccess registryAccess = level.registryAccess();
         Entity entity = result.getEntity();
+        if (this.getPierceLevel() > 0) {
+            if (this.piercedEntityIds == null) this.piercedEntityIds = new it.unimi.dsi.fastutil.ints.IntOpenHashSet(5);
+            if (this.piercedEntityIds.size() >= this.getPierceLevel() + 1) {
+                this.discard();
+                return;
+            }
+            this.piercedEntityIds.add(entity.getId());
+        }
         float velocity = (float) this.getDeltaMovement().length();
-        int damage = Mth.ceil(Mth.clamp((double) velocity * this.baseDamage, 0.0D, 2.147483647E9D));
+        int damage = Mth.ceil(Mth.clamp((double) velocity * ((org.xiyu.spartanweaponryunofficial.mixin.AbstractArrowAccessor) this).spartanWeaponry$getBaseDamage(), 0.0D, 2.147483647E9D));
 
         if (this.isCritArrow()) {
             long critDamageBonus = this.random.nextInt(damage / 2 + 2);
@@ -185,6 +195,17 @@ public class BoltEntity extends AbstractArrow implements IEntityWithComplexSpawn
     }
 
     @Override
+    protected boolean canHitEntity(Entity entity) {
+        return super.canHitEntity(entity) && (this.piercedEntityIds == null || !this.piercedEntityIds.contains(entity.getId()));
+    }
+
+    @Override
+    protected void onHitBlock(net.minecraft.world.phys.BlockHitResult result) {
+        super.onHitBlock(result);
+        if (this.piercedEntityIds != null) this.piercedEntityIds.clear();
+    }
+
+    @Override
     protected void doPostHurtEffects(@NotNull LivingEntity living) {
         super.doPostHurtEffects(living);
         Level level = this.level();
@@ -198,7 +219,7 @@ public class BoltEntity extends AbstractArrow implements IEntityWithComplexSpawn
         Item arrowItem = this.getPickupItem().getItem();
 
         // Spawn lightning under the right weather conditions (during a thunderstorm)
-        if (level.isThundering() && arrowItem == ModItems.COPPER_BOLT.get() || arrowItem == ModItems.TIPPED_COPPER_BOLT.get()) {
+        if (level.isThundering() && (arrowItem == ModItems.COPPER_BOLT.get() || arrowItem == ModItems.TIPPED_COPPER_BOLT.get())) {
             // Roll a chance to spawn lightning under the right circumstances
             if (this.random.nextInt(4) < 1) {// ~25%
                 LightningBolt lightning = EntityType.LIGHTNING_BOLT.create(level, EntitySpawnReason.EVENT);
@@ -236,6 +257,7 @@ public class BoltEntity extends AbstractArrow implements IEntityWithComplexSpawn
         input.read(this.NBT_BOLT, ItemStack.CODEC).ifPresent(boltStack -> {
             if (!boltStack.isEmpty()) {
                 this.getEntityData().set(DATA_BOLT, boltStack);
+                this.setPickupItemStack(boltStack);
             }
         });
 
@@ -255,16 +277,10 @@ public class BoltEntity extends AbstractArrow implements IEntityWithComplexSpawn
 
     @Override
     public void addAdditionalSaveData(@NotNull ValueOutput output) {
-        // Guard: AbstractArrow.addAdditionalSaveData calls getPickupItem().save() which crashes on empty ItemStack.
-        ItemStack boltData = this.getEntityData().get(DATA_BOLT);
-        boolean wasEmpty = boltData.isEmpty();
-        if (wasEmpty) {
-            this.getEntityData().set(DATA_BOLT, Items.ARROW.getDefaultInstance());
-        }
+        // 26.1 saves the native pickup field directly, independently of getPickupItem().
+        ItemStack pickupStack = this.getPickupItem();
+        this.setPickupItemStack(pickupStack.isEmpty() ? Items.ARROW.getDefaultInstance() : pickupStack);
         super.addAdditionalSaveData(output);
-        if (wasEmpty) {
-            this.getEntityData().set(DATA_BOLT, ItemStack.EMPTY);
-        }
 
         ItemStack boltStack = this.getPickupItem();
         if (!boltStack.isEmpty()) {

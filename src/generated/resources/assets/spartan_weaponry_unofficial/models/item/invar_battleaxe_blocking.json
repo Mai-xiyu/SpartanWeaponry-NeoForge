@@ -1,7 +1,0 @@
-{
-  "parent": "spartan_weaponry_unofficial:item/base/battleaxe_blocking",
-  "textures": {
-    "coating": "spartan_weaponry_unofficial:item/coating/battleaxe",
-    "layer0": "spartan_weaponry_unofficial:item/invar_battleaxe"
-  }
-}

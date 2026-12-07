@@ -44,7 +44,10 @@ public class BoltItem extends Item {
     }
 
     public boolean isInfinite(ItemStack stack, ItemStack crossbow, Player player) {
-        return this.getClass() == BoltItem.class;
+        int enchantmentLevel = EnchantmentHelper.getItemEnchantmentLevel(
+                player.level().registryAccess().lookupOrThrow(Registries.ENCHANTMENT)
+                        .getOrThrow(Enchantments.INFINITY), crossbow);
+        return enchantmentLevel > 0 && this.getClass() == BoltItem.class;
     }
 
     @Override

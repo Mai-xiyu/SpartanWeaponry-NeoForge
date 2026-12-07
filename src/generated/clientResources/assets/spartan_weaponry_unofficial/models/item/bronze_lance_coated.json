@@ -1,0 +1,7 @@
+{
+  "parent": "spartan_weaponry_unofficial:item/base/lance",
+  "textures": {
+    "layer0": "spartan_weaponry_unofficial:item/bronze_lance",
+    "layer1": "spartan_weaponry_unofficial:item/coating/lance"
+  }
+}

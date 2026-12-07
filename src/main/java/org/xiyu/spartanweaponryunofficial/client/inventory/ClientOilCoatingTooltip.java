@@ -35,6 +35,6 @@ public class ClientOilCoatingTooltip implements ClientTooltipComponent {
     @Override
     public void extractText(@NotNull GuiGraphicsExtractor guiGraphics, @NotNull Font fontIn, int posXIn, int posYIn) {
         guiGraphics.text(fontIn, this.oilStack.getHoverName(), posXIn + 20, posYIn, 0xFFFFFFFF, true);
-        guiGraphics.text(fontIn, this.text, posXIn + 20, posYIn + 10, ChatFormatting.GOLD.getColor(), true);
+        guiGraphics.text(fontIn, this.text, posXIn + 20, posYIn + 10, 0xFF000000 | ChatFormatting.GOLD.getColor(), true);
     }
 }

@@ -1,0 +1,7 @@
+{
+  "parent": "spartan_weaponry_unofficial:item/base/halberd_blocking",
+  "textures": {
+    "layer0": "spartan_weaponry_unofficial:item/tin_halberd",
+    "layer1": "spartan_weaponry_unofficial:item/coating/halberd"
+  }
+}

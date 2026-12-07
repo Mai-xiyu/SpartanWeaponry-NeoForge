@@ -1,7 +1,9 @@
 package org.xiyu.spartanweaponryunofficial.item;
 
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
@@ -44,11 +46,22 @@ public class WeaponOilItem extends BasicItem {
 
     @Override
     public @NotNull Component getName(@NotNull ItemStack stack) {
-        return super.getName(stack);
+        OilEffect oil = OilHelper.getOilFromStack(stack);
+        Potion potion = OilHelper.getPotionFromStack(stack);
+        Identifier effectId = OilEffects.registry().getKey(oil);
+        Identifier itemId = BuiltInRegistries.ITEM.getKey(this);
+        Component baseName = Component.translatable("item." + itemId.getNamespace() + "."
+                + itemId.getPath() + "." + (effectId != null ? effectId.getPath() : "unknown"));
+        if (potion == null) return baseName;
+        Identifier potionId = BuiltInRegistries.POTION.getKey(potion);
+        return potionId == null ? baseName : Component.translatable(
+                "item.spartan_weaponry_unofficial.proj_tipped.effect." + potionId.getPath(), baseName);
     }
 
     @Override
     public @NotNull InteractionResult use(@NotNull Level levelIn, Player playerIn, @NotNull InteractionHand handIn) {
+        if (!org.xiyu.spartanweaponryunofficial.util.WeaponOilConfig.isEnabled())
+            return super.use(levelIn, playerIn, handIn);
         ItemStack stack = playerIn.getItemInHand(handIn);
         OilEffect oil = OilHelper.getOilFromStack(stack);
         if (oil != OilEffects.NONE.get()) {

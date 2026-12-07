@@ -1,0 +1,7 @@
+{
+  "parent": "spartan_weaponry_unofficial:item/base/pike_throwing",
+  "textures": {
+    "layer0": "spartan_weaponry_unofficial:item/netherite_pike",
+    "layer1": "spartan_weaponry_unofficial:item/coating/pike"
+  }
+}

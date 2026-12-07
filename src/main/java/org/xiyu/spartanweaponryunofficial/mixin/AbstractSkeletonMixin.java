@@ -31,11 +31,6 @@ public class AbstractSkeletonMixin extends MobMixin {
     @Final
     private MeleeAttackGoal meleeGoal;
 
-    @Shadow
-    public void setItemSlot(EquipmentSlot slotIn, ItemStack item) {
-        throw new IllegalStateException("Mixin failed to shadow the \"AbstractSkeleton.setItemSlot(...)\" method!");
-    }
-
     @Inject(at = @At("HEAD"), method = "reassessWeaponGoal()V", cancellable = true)
     private void reassessWeaponGoal(CallbackInfo callback) {
         Level level = this.level();
@@ -56,16 +51,9 @@ public class AbstractSkeletonMixin extends MobMixin {
         }
     }
 
-    @SuppressWarnings("deprecation")
-    @Inject(at = @At("HEAD"), method = "canFireProjectileWeapon(Lnet/minecraft/world/item/ProjectileWeaponItem;)Z", cancellable = true)
-    public void canFireProjectileWeapon(ProjectileWeaponItem weaponItem, CallbackInfoReturnable<Boolean> callback) {
-        if (weaponItem.builtInRegistryHolder().is(ModItemTags.LONGBOWS))
-            callback.setReturnValue(true);
-    }
-
     @Inject(at = @At("TAIL"), method = "populateDefaultEquipmentSlots(Lnet/minecraft/util/RandomSource;Lnet/minecraft/world/DifficultyInstance;)V")
     protected void populateDefaultEquipmentSlots(RandomSource randomIn, DifficultyInstance difficultyIn, CallbackInfo callback) {
-        this.spartanWeaponry$attemptReplacingMainHandItemRandom(ModItemTags.SKELETON_SPAWN_LONGBOWS, difficultyIn,
+        this.spartanWeaponry$attemptReplacingMainHandItemRandom(ModItemTags.SKELETON_SPAWN_LONGBOWS, randomIn, difficultyIn,
                 Config.INSTANCE.disableSpawningSkeletonWithLongbow.get(),
                 Config.INSTANCE.skeletonWithLongbowSpawnChanceNormal.get().floatValue(),
                 Config.INSTANCE.skeletonWithLongbowSpawnChanceHard.get().floatValue());

@@ -19,7 +19,19 @@ import org.xiyu.spartanweaponryunofficial.util.WeaponFactory.WeaponFunction;
 public class ModItems {
     public static final DeferredRegister.Items REGISTRY = DeferredRegister.createItems(ModSpartanWeaponry.ID);
 
-    public static class WeaponItemsMelee {
+    public interface WeaponItemGroup<T extends Item> {
+        ImmutableList<ItemStack> getVanillaItemStacks();
+        ImmutableList<ItemStack> getModdedItemStacks();
+        ImmutableList<T> getAsList();
+
+        default java.util.Optional<T> getItemForMaterial(WeaponMaterial material) {
+            return this.getAsList().stream().filter(item ->
+                    org.xiyu.spartanweaponryunofficial.api.SpartanWeaponryAPI.getWeaponClassification(item)
+                            .map(classification -> classification.material() == material).orElse(false)).findFirst();
+        }
+    }
+
+    public static class WeaponItemsMelee implements WeaponItemGroup<SwordBaseItem> {
         public final DeferredHolder<Item, SwordBaseItem> wood, stone, copper, iron, gold, diamond, netherite;
         public final DeferredHolder<Item, SwordBaseItem> tin, bronze, steel, silver, lead, nickel, invar, constantan, platinum, electrum, aluminum;
 
@@ -67,7 +79,7 @@ public class ModItems {
         }
     }
 
-    public static class WeaponItemsRanged {
+    public static class WeaponItemsRanged implements WeaponItemGroup<Item> {
         public final DeferredHolder<Item, Item> wood, leather, copper, iron, gold, diamond, netherite;
         public final DeferredHolder<Item, Item> tin, bronze, steel, silver, electrum, lead, nickel, invar, constantan, platinum, aluminum;
 
@@ -114,7 +126,7 @@ public class ModItems {
         }
     }
 
-    public static class WeaponItemsThrowing {
+    public static class WeaponItemsThrowing implements WeaponItemGroup<ThrowingWeaponItem> {
         public DeferredHolder<Item, ThrowingWeaponItem> wood, stone, copper, iron, gold, diamond, netherite;
         public DeferredHolder<Item, ThrowingWeaponItem> tin, bronze, steel, silver, electrum, lead, nickel, invar, constantan, platinum, aluminum;
 
@@ -248,6 +260,7 @@ public class ModItems {
 
     public static final DeferredHolder<Item, Item> DYNAMITE = REGISTRY.registerItem("dynamite", DynamiteItem::new);
 
+    public static final DeferredHolder<Item, Item> GREASE_BALL = REGISTRY.registerItem("grease_ball", BasicItem::new);
     public static final DeferredHolder<Item, WeaponOilItem> WEAPON_OIL = REGISTRY.registerItem("weapon_oil", props -> new WeaponOilItem(props.stacksTo(6).craftRemainder(Items.GLASS_BOTTLE)));
 
     public static final DeferredHolder<Item, Item> BLAZE_HEAD = REGISTRY.registerItem("blaze_head", props -> new ExtendedSkullItem(ModBlocks.BLAZE_HEAD.get(), ModBlocks.BLAZE_WALL_HEAD.get(), props.rarity(Rarity.UNCOMMON), Direction.DOWN));

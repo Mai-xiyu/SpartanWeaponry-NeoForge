@@ -16,7 +16,7 @@ import org.xiyu.spartanweaponryunofficial.util.Config;
 public class PiglinMixin extends MobMixin {
     @Inject(at = @At("TAIL"), method = "populateDefaultEquipmentSlots(Lnet/minecraft/util/RandomSource;Lnet/minecraft/world/DifficultyInstance;)V")
     protected void populateDefaultEquipmentSlots(RandomSource randomIn, DifficultyInstance difficultyIn, CallbackInfo callback) {
-        this.spartanWeaponry$attemptReplacingMainHandItemRandom(ModItemTags.PIGLIN_SPAWN_WEAPONS, difficultyIn,
+        this.spartanWeaponry$attemptReplacingMainHandItemRandom(ModItemTags.PIGLIN_SPAWN_WEAPONS, randomIn, difficultyIn,
                 this.isBaby() || !this.getItemBySlot(EquipmentSlot.MAINHAND).is(Items.GOLDEN_SWORD) || Config.INSTANCE.disableSpawningPiglinWithWeapon.get(),
                 Config.INSTANCE.piglinWithMeleeSpawnChanceNormal.get().floatValue(),
                 Config.INSTANCE.piglinWithMeleeSpawnChanceHard.get().floatValue());

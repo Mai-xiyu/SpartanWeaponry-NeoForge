@@ -80,6 +80,11 @@ public class ClientHelper {
         ev.register(Identifier.fromNamespaceAndPath(ModSpartanWeaponry.ID, "oil"), OilTintSource.MAP_CODEC);
     }
 
+    @SubscribeEvent
+    public static void registerModelProperties(RegisterRangeSelectItemModelPropertyEvent ev) {
+        ev.register(Identifier.fromNamespaceAndPath(ModSpartanWeaponry.ID, "weapon_state"), WeaponModelProperty.CODEC);
+    }
+
     public static void registerCurioRenders() {
         if (CuriosHelper.LOADED) CurioRenderer.register();
     }

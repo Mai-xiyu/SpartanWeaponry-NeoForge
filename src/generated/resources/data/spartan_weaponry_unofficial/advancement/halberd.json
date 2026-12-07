@@ -5,7 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": "#spartan_weaponry_unofficial:halberds"
+            "items": "#spartan_weaponry_unofficial:halberd"
           }
         ]
       },
@@ -17,7 +17,6 @@
       "translate": "advancement.spartan_weaponry_unofficial.craft_halberd.desc"
     },
     "icon": {
-      "count": 1,
       "id": "spartan_weaponry_unofficial:golden_halberd"
     },
     "title": {

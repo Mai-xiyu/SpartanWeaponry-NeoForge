@@ -1,0 +1,7 @@
+{
+  "parent": "spartan_weaponry_unofficial:item/base/parrying_dagger",
+  "textures": {
+    "layer0": "spartan_weaponry_unofficial:item/nickel_parrying_dagger",
+    "layer1": "spartan_weaponry_unofficial:item/coating/parrying_dagger"
+  }
+}

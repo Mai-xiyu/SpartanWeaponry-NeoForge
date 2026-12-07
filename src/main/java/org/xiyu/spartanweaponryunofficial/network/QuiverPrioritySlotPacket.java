@@ -20,12 +20,14 @@ import org.xiyu.spartanweaponryunofficial.util.QuiverHelper;
 import org.xiyu.spartanweaponryunofficial.util.QuiverHelper.IQuiverInfo;
 
 public record QuiverPrioritySlotPacket(int prioritySlot) implements CustomPacketPayload {
-    public static final Type<QuiverPrioritySlotPacket> TYPE = new Type<>(Identifier.tryBuild(ModSpartanWeaponry.ID, "quiver_priority_slot"));
-    public static final StreamCodec<RegistryFriendlyByteBuf, QuiverPrioritySlotPacket> STREAM_CODEC = StreamCodec.composite(
-            ByteBufCodecs.VAR_INT,
-            QuiverPrioritySlotPacket::prioritySlot,
-            QuiverPrioritySlotPacket::new
-    );
+    public static final Type<QuiverPrioritySlotPacket> TYPE =
+            new Type<>(Identifier.tryBuild(ModSpartanWeaponry.ID, "quiver_priority_slot"));
+    public static final StreamCodec<RegistryFriendlyByteBuf, QuiverPrioritySlotPacket>
+            STREAM_CODEC =
+                    StreamCodec.composite(
+                            ByteBufCodecs.VAR_INT,
+                            QuiverPrioritySlotPacket::prioritySlot,
+                            QuiverPrioritySlotPacket::new);
 
     @Override
     public @NotNull Type<QuiverPrioritySlotPacket> type() {
@@ -33,37 +35,54 @@ public record QuiverPrioritySlotPacket(int prioritySlot) implements CustomPacket
     }
 
     public static void handle(final QuiverPrioritySlotPacket packet, IPayloadContext context) {
-        if (packet == null)
-            return;
+        if (packet == null) return;
 
-        context.enqueueWork(() ->
-        {
-            AbstractContainerMenu menu = context.player().containerMenu;
-            if (menu instanceof QuiverBaseMenu quiverMenu) {
-                ItemStack quiver = quiverMenu.getQuiverStack();
-                ItemStackDataHelper.updateTag(quiver, tag -> tag.putInt(QuiverBaseItem.NBT_PROIRITY_SLOT, packet.prioritySlot));
+        context.enqueueWork(
+                () -> {
+                    AbstractContainerMenu menu = context.player().containerMenu;
+                    if (menu instanceof QuiverBaseMenu quiverMenu) {
+                        // Never trust the client: reject slot indices outside the quiver's
+                        // ammo slot range to avoid corrupting NBT or crashing on getSlot().
+                        if (packet.prioritySlot < 0
+                                || packet.prioritySlot >= quiverMenu.getQuiverSlotCount()) return;
 
-                // Do nothing if the priority slot is empty
-                Slot slot = quiverMenu.getSlot(packet.prioritySlot);
-                if (!slot.hasItem())
-                    return;
+                        ItemStack quiver = quiverMenu.getQuiverStack();
+                        ItemStackDataHelper.updateTag(
+                                quiver,
+                                tag ->
+                                        tag.putInt(
+                                                QuiverBaseItem.NBT_PRIORITY_SLOT,
+                                                packet.prioritySlot));
 
-                for (IQuiverInfo quiverInfo : QuiverHelper.info) {
-                    Player player = context.player();
-                    if (quiverInfo.isQuiver(quiver)) {
-                        InteractionHand ammoHand = quiverInfo.isWeapon(player.getMainHandItem()) ? InteractionHand.OFF_HAND : quiverInfo.isWeapon(player.getOffhandItem()) ? InteractionHand.MAIN_HAND : null;
+                        // Do nothing if the priority slot is empty
+                        Slot slot = quiverMenu.getSlot(packet.prioritySlot);
+                        if (!slot.hasItem()) return;
 
-                        if (ammoHand != null) {
-                            ItemStack priorityStack = slot.getItem();
-                            ItemStack ammoStack = player.getItemInHand(ammoHand);
+                        for (IQuiverInfo quiverInfo : QuiverHelper.info) {
+                            Player player = context.player();
+                            if (quiverInfo.isQuiver(quiver)) {
+                                InteractionHand ammoHand =
+                                        quiverInfo.isWeapon(player.getMainHandItem())
+                                                ? InteractionHand.OFF_HAND
+                                                : quiverInfo.isWeapon(player.getOffhandItem())
+                                                        ? InteractionHand.MAIN_HAND
+                                                        : null;
 
-                            // Swap out priority stack with ammo stack
-                            player.setItemInHand(ammoHand, priorityStack);
-                            slot.set(ammoStack);
+                                if (ammoHand != null) {
+                                    ItemStack priorityStack = slot.getItem();
+                                    ItemStack ammoStack = player.getItemInHand(ammoHand);
+
+                                    // Only swap if the held stack is allowed in the quiver slot,
+                                    // otherwise arbitrary items could bypass the slot filter.
+                                    if (!ammoStack.isEmpty() && !slot.mayPlace(ammoStack)) continue;
+
+                                    // Swap out priority stack with ammo stack
+                                    player.setItemInHand(ammoHand, priorityStack);
+                                    slot.set(ammoStack);
+                                }
+                            }
                         }
                     }
-                }
-            }
-        });
+                });
     }
 }

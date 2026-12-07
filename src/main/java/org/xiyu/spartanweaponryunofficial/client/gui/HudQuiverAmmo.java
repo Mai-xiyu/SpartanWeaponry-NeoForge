@@ -22,7 +22,7 @@ import org.xiyu.spartanweaponryunofficial.util.QuiverHelper;
 import org.xiyu.spartanweaponryunofficial.util.QuiverHelper.IQuiverInfo;
 
 public class HudQuiverAmmo {
-    protected static final Identifier WIDGETS = Identifier.parse("textures/gui/widgets.png");
+    protected static final Identifier SLOT = Identifier.withDefaultNamespace("hud/hotbar_selection");
 
     public static void render(GuiGraphicsExtractor guiGraphics, DeltaTracker deltaTracker) {
         RenderSystem.assertOnRenderThread();
@@ -72,16 +72,16 @@ public class HudQuiverAmmo {
         poseStack.pushMatrix();
 //        MultiBufferSource.BufferSource renderBuffer = MultiBufferSource.immediate(Tesselator.getInstance().getBuilder());
 
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, WIDGETS, offsetX, offsetY, 24f, 23f, 22, 22, 256, 256);
+        guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, SLOT, offsetX - 1, offsetY - 1, 24, 24);
         guiGraphics.fakeItem(quiverStack, offsetX + 3, offsetY + 3);
-        guiGraphics.text(font, ammoStr, offsetX + 20 - font.width(ammoStr), offsetY + 13, ammoCount == 0 ? 0xFF6060 : 0xFFC000, true);
+        guiGraphics.text(font, ammoStr, offsetX + 20 - font.width(ammoStr), offsetY + 13, ammoCount == 0 ? 0xFFFF6060 : 0xFFFFC000, true);
 //		font.drawInBatch(ammoStr, offsetX + 20 - font.width(ammoStr), offsetY + 13, ammoCount == 0 ? 0xFF6060 : 0xFFC000, true, poseStack.last().pose(), renderBuffer, Font.DisplayMode.NORMAL, 0, 0xF000F0);
 
         // Draw the key (in text form) required to open this quiver
         if (!KeyBinds.KEY_ACCESS_QUIVER.isUnbound()) {
             String inventoryKey = "[" + KeyBinds.KEY_ACCESS_QUIVER.getTranslatedKeyMessage().getString().toUpperCase() + "]";
             int keyTextYOffset = align.getVertical() == VerticalAlignment.TOP ? 22 : -8;
-            guiGraphics.text(font, inventoryKey, (int)(offsetX + 11 - ((float) font.width(inventoryKey) / 2.0f)), offsetY + keyTextYOffset, 0xFFFFFF, true);
+            guiGraphics.text(font, inventoryKey, (int)(offsetX + 11 - ((float) font.width(inventoryKey) / 2.0f)), offsetY + keyTextYOffset, 0xFFFFFFFF, true);
 //			font.drawInBatch(inventoryKey, offsetX + 11 - ((float)font.width(inventoryKey) / 2.0f), offsetY + keyTextYOffset, 0xFFFFFF, true, poseStack.last().pose(), renderBuffer, Font.DisplayMode.NORMAL, 0, 0xF000F0);
         }
 //		renderBuffer.endBatch();

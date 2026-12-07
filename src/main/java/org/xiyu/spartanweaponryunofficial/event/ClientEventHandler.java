@@ -67,7 +67,7 @@ public class ClientEventHandler {
     public static void onRenderTooltip(RenderTooltipEvent.GatherComponents ev) {
         ItemStack stack = ev.getItemStack();
 
-        if (stack.is(ModItemTags.OILABLE_WEAPONS)) {
+        if (org.xiyu.spartanweaponryunofficial.util.WeaponOilConfig.isEnabled() && stack.is(ModItemTags.OILABLE_WEAPONS)) {
             IOilHandler oilHandler = stack.getCapability(ModCapabilities.OIL_CAPABILITY);
             if (oilHandler != null) {
                 if (oilHandler.isOiled() && oilHandler.getEffect().isPresent()) {

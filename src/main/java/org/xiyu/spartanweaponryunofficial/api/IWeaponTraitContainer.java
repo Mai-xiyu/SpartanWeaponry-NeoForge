@@ -41,7 +41,7 @@ public interface IWeaponTraitContainer<T extends Item> {
      * @param type The Weapon Trait type to check for
      * @return The first Weapon Trait that matches; null otherwise
      */
-    WeaponTrait getFirstWeaponTraitWithType(String type);
+    @org.jetbrains.annotations.Nullable WeaponTrait getFirstWeaponTraitWithType(String type);
 
     /**
      * Retrieves all Weapon Traits in this weapon with the specified property type

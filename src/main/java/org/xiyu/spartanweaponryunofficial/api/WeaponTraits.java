@@ -14,6 +14,12 @@ public class WeaponTraits {
     public static final ResourceKey<Registry<WeaponTrait>> REGISTRY_KEY = ResourceKey.createRegistryKey(Identifier.fromNamespaceAndPath(ModSpartanWeaponry.ID, "weapon_traits"));
     public static final DeferredRegister<WeaponTrait> REGISTRY = DeferredRegister.create(REGISTRY_KEY, ModSpartanWeaponry.ID);
 
+    public static final Identifier REGISTRY_NAME = Identifier.fromNamespaceAndPath(ModSpartanWeaponry.ID, "weapon_traits");
+
+    public static Registry<WeaponTrait> registry() {
+        return REGISTRY.getRegistry().get();
+    }
+
     // Weapon Trait Types
     public static final String TYPE_THROWABLE = "throwable",
             TYPE_BLOCK_MELEE = "block_melee",

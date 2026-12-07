@@ -1,6 +1,10 @@
 package org.xiyu.spartanweaponryunofficial.mixin;
 
 import net.minecraft.sounds.SoundEvents;
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import net.minecraft.world.damagesource.DamageSource;
+import org.xiyu.spartanweaponryunofficial.init.ModDamageTypes;
+import org.xiyu.spartanweaponryunofficial.item.HeavyCrossbowItem;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
@@ -23,6 +27,16 @@ import java.util.List;
 
 @Mixin(AbstractArrow.class)
 public abstract class AbstractArrowMixin extends ProjectileMixin {
+    @ModifyExpressionValue(
+            method = "onHitEntity",
+            at = @At(value = "INVOKE", target = "Lnet/minecraft/world/damagesource/DamageSources;arrow(Lnet/minecraft/world/entity/projectile/arrow/AbstractArrow;Lnet/minecraft/world/entity/Entity;)Lnet/minecraft/world/damagesource/DamageSource;"))
+    private DamageSource spartanWeaponry$heavyCrossbowDamage(DamageSource original) {
+        AbstractArrow arrow = (AbstractArrow) (Object) this;
+        ItemStack weapon = arrow.getWeaponItem();
+        return weapon != null && weapon.getItem() instanceof HeavyCrossbowItem
+                ? ModDamageTypes.armorPiercingProjectile(arrow, original.getEntity()) : original;
+    }
+
     /**
      * Mixin method to collect the arrow entity and put the item in a Quiver
      *
@@ -43,8 +57,8 @@ public abstract class AbstractArrowMixin extends ProjectileMixin {
                 // Check if the player has the same arrow type and space to store more in one of their hands first before placing it in the quiver
                 ItemStack mainHand = entityIn.getMainHandItem();
                 ItemStack offHand = entityIn.getOffhandItem();
-                if ((offHand.getItem() == arrowStack.getItem() && offHand.getCount() < offHand.getMaxStackSize()) ||
-                        mainHand.getItem() == arrowStack.getItem() && mainHand.getCount() < mainHand.getMaxStackSize())
+                if ((ItemStack.isSameItemSameComponents(offHand, arrowStack) && offHand.getCount() < offHand.getMaxStackSize()) ||
+                        ItemStack.isSameItemSameComponents(mainHand, arrowStack) && mainHand.getCount() < mainHand.getMaxStackSize())
                     return;
 
                 if (!quivers.isEmpty()) {
@@ -67,9 +81,7 @@ public abstract class AbstractArrowMixin extends ProjectileMixin {
                         }
                         if (arrowStack.isEmpty()) {
 //							Log.debug("Picked up arrow on the ground and placed it in the quiver!");
-                            Entity thisEntity = level.getEntity(this.getId());
-                            assert thisEntity != null;
-                            entityIn.take(thisEntity, 1);
+                            entityIn.take((AbstractArrow) (Object) this, 1);
                             this.discard();
                             level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 0.2F, (this.random.nextFloat() - this.random.nextFloat()) * 0.7F + 0.0F);
                             // Cancel running the underlying method if the arrow is directly picked up

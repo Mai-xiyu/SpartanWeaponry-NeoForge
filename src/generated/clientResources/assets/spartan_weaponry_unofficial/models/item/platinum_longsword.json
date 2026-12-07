@@ -1,0 +1,6 @@
+{
+  "parent": "spartan_weaponry_unofficial:item/base/longsword",
+  "textures": {
+    "layer0": "spartan_weaponry_unofficial:item/platinum_longsword"
+  }
+}

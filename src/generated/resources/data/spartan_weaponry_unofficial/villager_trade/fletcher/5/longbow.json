@@ -1,0 +1,24 @@
+{
+  "given_item_modifiers": [
+    {
+      "choices": [
+        {
+          "type": "longbow",
+          "cost": 8,
+          "item": "spartan_weaponry_unofficial:longbow_diamond_strengthened"
+        }
+      ],
+      "enchanted": true,
+      "function": "spartan_weaponry_unofficial:weapon_trade"
+    }
+  ],
+  "gives": {
+    "id": "spartan_weaponry_unofficial:longbow_diamond_strengthened"
+  },
+  "max_uses": 5.0,
+  "reputation_discount": 0.2,
+  "wants": {
+    "id": "minecraft:emerald"
+  },
+  "xp": 40.0
+}

@@ -3,7 +3,6 @@
   "addition": "spartan_weaponry_unofficial:huge_quiver_brace",
   "base": "spartan_weaponry_unofficial:large_bolt_quiver",
   "result": {
-    "count": 1,
     "id": "spartan_weaponry_unofficial:huge_bolt_quiver"
   },
   "template": "spartan_weaponry_unofficial:quiver_compartment"

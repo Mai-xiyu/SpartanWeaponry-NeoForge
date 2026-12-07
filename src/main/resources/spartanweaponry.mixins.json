@@ -1,12 +1,12 @@
 {
 	"required": true,
 	"package": "org.xiyu.spartanweaponryunofficial.mixin",
-	"compatibilityLevel": "JAVA_21",
-	"refmap": "spartanweaponry.mixins.refmap.json",
+	"compatibilityLevel": "JAVA_25",
 	"mixins": [
 		"EntityMixin",
 		"ProjectileMixin",
 		"AbstractArrowMixin",
+		"AbstractArrowAccessor",
 		"LivingEntityMixin",
 		"PlayerMixin",
 		"MobMixin",
@@ -18,5 +18,8 @@
 	],
 	"client": [
 	],
-	"minVersion": "0.8"
+	"minVersion": "0.8",
+	"injectors": {
+		"defaultRequire": 1
+	}
 }

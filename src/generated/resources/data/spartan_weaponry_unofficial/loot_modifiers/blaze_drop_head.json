@@ -1,0 +1,19 @@
+{
+  "type": "spartan_weaponry_unofficial:decapitate",
+  "conditions": [
+    {
+      "condition": "spartan_weaponry_unofficial:new_heads_enabled"
+    },
+    {
+      "condition": "minecraft:killed_by_player"
+    },
+    {
+      "condition": "minecraft:entity_properties",
+      "entity": "this",
+      "predicate": {
+        "type": "minecraft:blaze"
+      }
+    }
+  ],
+  "skull": "spartan_weaponry_unofficial:blaze_head"
+}

@@ -1,0 +1,73 @@
+{
+  "given_item_modifiers": [
+    {
+      "choices": [
+        {
+          "type": "saber",
+          "cost": 4,
+          "item": "spartan_weaponry_unofficial:iron_saber"
+        },
+        {
+          "type": "rapier",
+          "cost": 4,
+          "item": "spartan_weaponry_unofficial:iron_rapier"
+        },
+        {
+          "type": "greatsword",
+          "cost": 5,
+          "item": "spartan_weaponry_unofficial:iron_greatsword"
+        },
+        {
+          "type": "battle_hammer",
+          "cost": 4,
+          "item": "spartan_weaponry_unofficial:iron_battle_hammer"
+        },
+        {
+          "type": "warhammer",
+          "cost": 3,
+          "item": "spartan_weaponry_unofficial:iron_warhammer"
+        },
+        {
+          "type": "halberd",
+          "cost": 4,
+          "item": "spartan_weaponry_unofficial:iron_halberd"
+        },
+        {
+          "type": "pike",
+          "cost": 3,
+          "item": "spartan_weaponry_unofficial:iron_pike"
+        },
+        {
+          "type": "lance",
+          "cost": 3,
+          "item": "spartan_weaponry_unofficial:iron_lance"
+        },
+        {
+          "type": "battleaxe",
+          "cost": 4,
+          "item": "spartan_weaponry_unofficial:iron_battleaxe"
+        },
+        {
+          "type": "glaive",
+          "cost": 3,
+          "item": "spartan_weaponry_unofficial:iron_glaive"
+        },
+        {
+          "type": "scythe",
+          "cost": 4,
+          "item": "spartan_weaponry_unofficial:iron_scythe"
+        }
+      ],
+      "function": "spartan_weaponry_unofficial:weapon_trade"
+    }
+  ],
+  "gives": {
+    "id": "spartan_weaponry_unofficial:iron_saber"
+  },
+  "max_uses": 5.0,
+  "reputation_discount": 0.2,
+  "wants": {
+    "id": "minecraft:emerald"
+  },
+  "xp": 10.0
+}

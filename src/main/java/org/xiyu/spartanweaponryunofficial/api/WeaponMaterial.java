@@ -29,11 +29,16 @@ import org.xiyu.spartanweaponryunofficial.util.WeaponType;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.Objects;
+import net.minecraft.util.Mth;
+import org.xiyu.spartanweaponryunofficial.util.Config;
 import java.util.function.Function;
 import java.util.function.Supplier;
 
 @SuppressWarnings("ALL")
 public class WeaponMaterial implements IReloadable {
+    public static final int DEFAULT_PRIMARY_COLOUR = 0x7F7F7F;
+    public static final int DEFAULT_SECONDARY_COLOUR = 0xFFFFFF;
     public static final WeaponMaterial WOOD = new WeaponMaterial("wood", SpartanWeaponryAPI.MOD_ID, ToolMaterial.WOOD, ItemTags.PLANKS, ModWeaponTraitTags.WOOD);
     public static final WeaponMaterial STONE = new WeaponMaterial("stone", SpartanWeaponryAPI.MOD_ID, ToolMaterial.STONE, ModItemTags.COBBLESTONE, ModWeaponTraitTags.STONE);
     public static final WeaponMaterial LEATHER = new WeaponMaterial("leather", SpartanWeaponryAPI.MOD_ID, 128, 2.0f, 0.0f, 5, ModItemTags.LEATHER, ModWeaponTraitTags.LEATHER);
@@ -61,6 +66,11 @@ public class WeaponMaterial implements IReloadable {
     private final int enchantability;
     private final Supplier<Ingredient> repairMaterial;
     private final TagKey<Item> repairTag;
+    private TagKey<Block> incorrectBlocksForDrops = BlockTags.INCORRECT_FOR_WOODEN_TOOL;
+
+    public static Builder builder(String name, String modId) {
+        return new Builder(name, modId);
+    }
 
     private final String name;
     private final String modId;
@@ -88,7 +98,7 @@ public class WeaponMaterial implements IReloadable {
         this.baseDamage = baseDamageIn;
         this.enchantability = enchantabilityIn;
         this.repairTag = repairTagIn;
-        this.repairMaterial = () -> Ingredient.of(HolderSet.emptyNamed(BuiltInRegistries.ITEM, repairTagIn));
+        this.repairMaterial = () -> Ingredient.of(BuiltInRegistries.ITEM.getOrThrow(repairTagIn));
         this.traitsTag = traitsTagIn;
 
         ReloadableHandler.addToMaterialReloadList(this);
@@ -101,10 +111,17 @@ public class WeaponMaterial implements IReloadable {
     public WeaponMaterial(String nameIn, String modIdIn, ToolMaterial toolMaterialIn, TagKey<Item> tagIn, TagKey<WeaponTrait> traitsTagIn) {
         this(nameIn, modIdIn, 0x7F7F7F, 0xFFFFFF, toolMaterialIn.durability(), toolMaterialIn.speed(),
                 toolMaterialIn.attackDamageBonus(), toolMaterialIn.enchantmentValue(), tagIn, traitsTagIn);
+        this.incorrectBlocksForDrops = toolMaterialIn.incorrectBlocksForDrops();
     }
 
     @Override
     public void reload() {
+        this.isValidTag = false;
+        this.traits = ImmutableList.of();
+        this.meleeTraits = ImmutableList.of();
+        this.rangedTraits = ImmutableList.of();
+        this.throwingTraits = ImmutableList.of();
+        this.invalidTraits = Optional.empty();
         RegistryAccess registryAccess = RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY);
         Registry<WeaponTrait> registry = registryAccess.lookup(WeaponTraits.REGISTRY_KEY).orElse(null);
         if (registry == null) {
@@ -209,7 +226,12 @@ public class WeaponMaterial implements IReloadable {
     }
 
     public TagKey<Block> getIncorrectBlocksForDrops() {
-        return BlockTags.INCORRECT_FOR_WOODEN_TOOL;
+        return this.incorrectBlocksForDrops;
+    }
+
+    public WeaponMaterial setIncorrectBlocksForDrops(TagKey<Block> tag) {
+        this.incorrectBlocksForDrops = Objects.requireNonNull(tag, "incorrectBlocksForDrops");
+        return this;
     }
 
     public int getEnchantmentValue() {
@@ -265,15 +287,16 @@ public class WeaponMaterial implements IReloadable {
 
     @Deprecated(since = "3.1.1", forRemoval = true)
     public List<WeaponTrait> getBonusTraits() {
-        return this.traits;
+        return this.traits.stream().filter(Config::isTraitEnabled).toList();
     }
 
     public List<WeaponTrait> getBonusTraits(WeaponType type) {
-        return switch (type) {
+        List<WeaponTrait> availableTraits = switch (type) {
             case MELEE -> this.meleeTraits;
             case RANGED -> this.rangedTraits;
             case THROWING -> this.throwingTraits;
         };
+        return availableTraits.stream().filter(Config::isTraitEnabled).toList();
     }
 
     public void addTagErrorTooltip(ItemStack stack, List<Component> tooltip) {
@@ -285,7 +308,7 @@ public class WeaponMaterial implements IReloadable {
         if (this.hasAnyBonusTraits(type)) {
             tooltip.add(Component.empty());
             tooltip.add(Component.translatable(String.format("tooltip.%s.trait.material_bonus", ModSpartanWeaponry.ID)).withStyle(ChatFormatting.AQUA));
-            this.traits.forEach((trait) -> trait.addTooltip(stack, tooltip, isShiftPressed, WeaponTrait.InvalidReason.NONE));
+            this.getBonusTraits(type).forEach((trait) -> trait.addTooltip(stack, tooltip, isShiftPressed, WeaponTrait.InvalidReason.NONE));
         }
         if (this.invalidTraits.isPresent()) {
             tooltip.add(Component.empty());
@@ -310,6 +333,126 @@ public class WeaponMaterial implements IReloadable {
      * @return The combined integer color format
      */
     public static int colorRGB(byte r, byte g, byte b) {
-        return ((int) r << 16) + ((int) g << 8) + b;
+        return colorRGB(r & 0xFF, g & 0xFF, b & 0xFF);
+    }
+    public static int colorRGB(int red, int green, int blue) {
+        return (Mth.clamp(red, 0, 255) << 16)
+                | (Mth.clamp(green, 0, 255) << 8) | Mth.clamp(blue, 0, 255);
+    }
+
+    public static final class Builder {
+        private final String name;
+        private final String modId;
+
+        private int colourPrimary = DEFAULT_PRIMARY_COLOUR;
+        private int colourSecondary = DEFAULT_SECONDARY_COLOUR;
+        private Integer durability;
+        private Float speed;
+        private Float baseDamage;
+        private Integer enchantability;
+        private TagKey<Item> repairTag;
+        private TagKey<WeaponTrait> traitsTag;
+        private TagKey<Block> incorrectBlocksForDrops;
+
+        private Builder(String name, String modId) {
+            this.name = Objects.requireNonNull(name, "name");
+            this.modId = Objects.requireNonNull(modId, "modId");
+        }
+
+        public Builder colours(int primary, int secondary) {
+            this.colourPrimary = primary;
+            this.colourSecondary = secondary;
+            return this;
+        }
+
+        public Builder colors(int primary, int secondary) {
+            return this.colours(primary, secondary);
+        }
+
+        public Builder tier(ToolMaterial tier) {
+            Objects.requireNonNull(tier, "tier");
+            this.durability = tier.durability();
+            this.speed = tier.speed();
+            this.baseDamage = tier.attackDamageBonus();
+            this.enchantability = tier.enchantmentValue();
+            this.incorrectBlocksForDrops = tier.incorrectBlocksForDrops();
+            return this;
+        }
+
+        public Builder durability(int durability) {
+            this.durability = durability;
+            return this;
+        }
+
+        public Builder speed(float speed) {
+            this.speed = speed;
+            return this;
+        }
+
+        public Builder baseDamage(float baseDamage) {
+            this.baseDamage = baseDamage;
+            return this;
+        }
+
+        public Builder attackDamageBonus(float attackDamageBonus) {
+            return this.baseDamage(attackDamageBonus);
+        }
+
+        public Builder enchantability(int enchantability) {
+            this.enchantability = enchantability;
+            return this;
+        }
+
+        public Builder enchantmentValue(int enchantmentValue) {
+            return this.enchantability(enchantmentValue);
+        }
+
+        public Builder repairTag(TagKey<Item> repairTag) {
+            this.repairTag = Objects.requireNonNull(repairTag, "repairTag");
+            return this;
+        }
+
+        public Builder traitsTag(TagKey<WeaponTrait> traitsTag) {
+            this.traitsTag = Objects.requireNonNull(traitsTag, "traitsTag");
+            return this;
+        }
+
+        /**
+         * Overrides the block tag this material cannot harvest drops from. Defaults to the tag
+         * captured by {@link #tier(Tier)}, or {@link BlockTags#INCORRECT_FOR_WOODEN_TOOL} when only
+         * raw numbers were supplied.
+         */
+        public Builder incorrectBlocksForDrops(TagKey<Block> incorrectBlocksForDrops) {
+            this.incorrectBlocksForDrops =
+                    Objects.requireNonNull(incorrectBlocksForDrops, "incorrectBlocksForDrops");
+            return this;
+        }
+
+        public WeaponMaterial build() {
+            WeaponMaterial material =
+                    new WeaponMaterial(
+                            this.name,
+                            this.modId,
+                            this.colourPrimary,
+                            this.colourSecondary,
+                            require("durability", this.durability),
+                            require("speed", this.speed),
+                            require("baseDamage", this.baseDamage),
+                            require("enchantability", this.enchantability),
+                            require("repairTag", this.repairTag),
+                            require("traitsTag", this.traitsTag));
+            if (this.incorrectBlocksForDrops != null) {
+                material.setIncorrectBlocksForDrops(this.incorrectBlocksForDrops);
+            }
+            return material;
+        }
+
+        private static <T> T require(String fieldName, T value) {
+            if (value == null) {
+                throw new IllegalStateException(
+                        "WeaponMaterial builder is missing required field: " + fieldName);
+            }
+            return value;
+        }
     }
 }

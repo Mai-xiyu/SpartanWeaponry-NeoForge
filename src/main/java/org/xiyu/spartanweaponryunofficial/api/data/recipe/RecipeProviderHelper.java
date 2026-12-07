@@ -842,9 +842,12 @@ public class RecipeProviderHelper
 	 * @param tag The item tag to check
 	 * @return The unlock criterion
 	 */
-	protected static Criterion<?> hasItem(TagKey<Item> tag)
+	public static Criterion<InventoryChangeTrigger.TriggerInstance> hasItem(TagKey<Item> tag)
 	{
-		return InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(BuiltInRegistries.ITEM, tag));
+		return InventoryChangeTrigger.TriggerInstance.hasItems(new ItemPredicate(
+                java.util.Optional.of(HolderSet.emptyNamed(BuiltInRegistries.ITEM, tag)),
+                net.minecraft.advancements.criterion.MinMaxBounds.Ints.ANY,
+                net.minecraft.advancements.criterion.DataComponentMatchers.ANY));
 	}
 
 	private static Ingredient tagIngredient(TagKey<Item> tag)

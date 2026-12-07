@@ -1,7 +1,0 @@
-{
-  "parent": "spartan_weaponry_unofficial:item/base/club_blocking",
-  "textures": {
-    "coating": "spartan_weaponry_unofficial:item/coating/club",
-    "layer0": "spartan_weaponry_unofficial:item/wooden_club"
-  }
-}

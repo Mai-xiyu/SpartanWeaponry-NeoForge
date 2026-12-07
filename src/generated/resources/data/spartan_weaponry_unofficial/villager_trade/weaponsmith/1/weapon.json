@@ -1,0 +1,48 @@
+{
+  "given_item_modifiers": [
+    {
+      "choices": [
+        {
+          "type": "dagger",
+          "cost": 2,
+          "item": "spartan_weaponry_unofficial:iron_dagger"
+        },
+        {
+          "type": "longsword",
+          "cost": 3,
+          "item": "spartan_weaponry_unofficial:iron_longsword"
+        },
+        {
+          "type": "katana",
+          "cost": 3,
+          "item": "spartan_weaponry_unofficial:iron_katana"
+        },
+        {
+          "type": "spear",
+          "cost": 2,
+          "item": "spartan_weaponry_unofficial:iron_spear"
+        },
+        {
+          "type": "flanged_mace",
+          "cost": 3,
+          "item": "spartan_weaponry_unofficial:iron_flanged_mace"
+        },
+        {
+          "type": "quarterstaff",
+          "cost": 2,
+          "item": "spartan_weaponry_unofficial:iron_quarterstaff"
+        }
+      ],
+      "function": "spartan_weaponry_unofficial:weapon_trade"
+    }
+  ],
+  "gives": {
+    "id": "spartan_weaponry_unofficial:iron_dagger"
+  },
+  "max_uses": 5.0,
+  "reputation_discount": 0.2,
+  "wants": {
+    "id": "minecraft:emerald"
+  },
+  "xp": 2.0
+}

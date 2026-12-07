@@ -3,7 +3,6 @@
   "addition": "#c:ingots/netherite",
   "base": "spartan_weaponry_unofficial:longbow_diamond_strengthened",
   "result": {
-    "count": 1,
     "id": "spartan_weaponry_unofficial:longbow_netherite_strengthened"
   },
   "template": "minecraft:netherite_upgrade_smithing_template"

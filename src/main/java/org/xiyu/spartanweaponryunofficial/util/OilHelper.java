@@ -23,16 +23,16 @@ public class OilHelper {
     public static OilEffect getOilFromStack(ItemStack stackIn) {
         CompoundTag tag = ItemStackDataHelper.getTag(stackIn).getCompoundOrEmpty(OilHandler.NBT_OIL);
         String oilId = tag.getStringOr(OilHandler.NBT_OIL_EFFECT, "");
-        if (oilId.endsWith(":potion") || oilId.equals("potion"))
-            return OilEffects.POTION.get();
-        return OilEffects.NONE.get();
+        Identifier id = Identifier.tryParse(oilId);
+        return id != null && OilEffects.registry().containsKey(id)
+                ? OilEffects.registry().getValue(id) : OilEffects.NONE.get();
     }
 
     public static ItemStack makeOilStack(OilEffect oilIn) {
         ItemStack stack = new ItemStack(ModItems.WEAPON_OIL.get());
         CompoundTag tag = new CompoundTag();
-        String effectId = oilIn == OilEffects.POTION.get() ? "spartan_weaponry_unofficial:potion" : "spartan_weaponry_unofficial:none";
-        tag.putString(OilHandler.NBT_OIL_EFFECT, effectId);
+        Identifier effectId = OilEffects.registry().getKey(oilIn);
+        if (effectId != null) tag.putString(OilHandler.NBT_OIL_EFFECT, effectId.toString());
         ItemStackDataHelper.updateTag(stack, stackTag -> stackTag.put(OilHandler.NBT_OIL, tag));
         return stack;
     }
@@ -42,7 +42,8 @@ public class OilHelper {
         String potionId = tag.getStringOr(OilHandler.NBT_POTION, "");
         if (potionId.isEmpty())
             return null;
-        return net.minecraft.core.registries.BuiltInRegistries.POTION.getValue(Identifier.parse(potionId));
+        Identifier id = Identifier.tryParse(potionId);
+        return id == null ? null : net.minecraft.core.registries.BuiltInRegistries.POTION.getValue(id);
     }
 
     public static ItemStack makePotionOilStack(Potion potionIn) {

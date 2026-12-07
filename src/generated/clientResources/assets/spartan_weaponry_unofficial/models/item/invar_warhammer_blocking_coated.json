@@ -1,0 +1,7 @@
+{
+  "parent": "spartan_weaponry_unofficial:item/base/warhammer_blocking",
+  "textures": {
+    "layer0": "spartan_weaponry_unofficial:item/invar_warhammer",
+    "layer1": "spartan_weaponry_unofficial:item/coating/warhammer"
+  }
+}

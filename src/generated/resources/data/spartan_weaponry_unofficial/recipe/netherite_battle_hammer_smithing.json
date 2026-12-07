@@ -3,7 +3,6 @@
   "addition": "#c:ingots/netherite",
   "base": "spartan_weaponry_unofficial:diamond_battle_hammer",
   "result": {
-    "count": 1,
     "id": "spartan_weaponry_unofficial:netherite_battle_hammer"
   },
   "template": "minecraft:netherite_upgrade_smithing_template"

@@ -17,6 +17,7 @@ import org.xiyu.spartanweaponryunofficial.ModSpartanWeaponry;
 import org.xiyu.spartanweaponryunofficial.api.*;
 import org.xiyu.spartanweaponryunofficial.api.crafting.condition.TypeDisabledCondition;
 import org.xiyu.spartanweaponryunofficial.api.oil.OilEffect;
+import org.xiyu.spartanweaponryunofficial.api.trait.WeaponTrait;
 import org.xiyu.spartanweaponryunofficial.init.ModItems;
 import org.xiyu.spartanweaponryunofficial.merchant.villager.WeaponsmithTrades;
 
@@ -59,6 +60,7 @@ public class Config {
     public DoubleValue arrowExplosiveExplosionStrength, arrowExplosiveRangeMultiplier;
     public BoltCategory bolt, boltCopper, boltDiamond, boltNetherite;
     public ConfigValue<List<? extends String>> quiverBowBlacklist;
+    public BooleanValue useBoltsForCrossbows;
 
     // Loot settings
     public BooleanValue addIronWeaponsToVillageWeaponsmith, addBowAndCrossbowLootToVillageFletcher, addDiamondWeaponsToEndCity,
@@ -78,6 +80,7 @@ public class Config {
             damageBonusThrowMultiplier, damageBonusThrowJavelinMultiplier,
             damageBonusUnarmoredMultiplier;
     public BooleanValue damageBonusCheckArmorValue;
+    public BooleanValue enableTwoHanded, enableThrowableMeleeWeaponEnchantments;
     public DoubleValue damageBonusMaxArmorValue,
             damageBonusUndeadMultiplier, damageBonusBackstabMultiplier,
             damageAbsorptionFactor, reach1Value, reach2Value,
@@ -86,7 +89,7 @@ public class Config {
     public IntValue quickStrikeHurtResistTicks;
 
     // Oil settings
-    public BooleanValue disableOilRecipes;
+    public BooleanValue enableWeaponOil, disableOilRecipes;
     public IntValue oilUsesNormal;
     public IntValue oilUsesLong;
     public DoubleValue oilDamageModifierNormal;
@@ -156,6 +159,9 @@ public class Config {
         builder.pop();
 
         builder.push("projectiles");
+        this.useBoltsForCrossbows = builder
+                .translation("config." + ModSpartanWeaponry.ID + ".projectile.use_bolts_for_crossbows")
+                .define("use_bolts_for_crossbows", true);
         this.disableNewArrowRecipes = builder.comment("Disables Recipes for all new Arrows.|禁用所有新增箭矢的配方。")
                 .translation("config." + ModSpartanWeaponry.ID + ".projectile.disable_new_arrow_recipes")
                 .worldRestart()
@@ -262,6 +268,12 @@ public class Config {
         builder.pop();
 
         builder.push("traits");
+        this.enableTwoHanded = builder
+                .translation("config." + ModSpartanWeaponry.ID + ".traits.enable_two_handed")
+                .define("enable_two_handed", false);
+        this.enableThrowableMeleeWeaponEnchantments = builder
+                .translation("config." + ModSpartanWeaponry.ID + ".traits.enable_throwable_melee_weapon_enchantments")
+                .define("enable_throwable_melee_weapon_enchantments", false);
         builder.push("damage_bonus");
         this.damageBonusChestMultiplier = builder.comment("Changes the \"Chest Damage Bonus\" Weapon Trait multiplier value|调整“胸部伤害加成”特性的倍率")
                 .translation("config." + ModSpartanWeaponry.ID + ".traits.damage_bonus.chest_multiplier")
@@ -336,6 +348,10 @@ public class Config {
         builder.pop();
 
         builder.push("oil");
+        this.enableWeaponOil = builder
+                .translation("config." + ModSpartanWeaponry.ID + ".enable_weapon_oil")
+                .worldRestart()
+                .define("enable_weapon_oil", false);
         this.disableOilRecipes = builder.comment("Set to true to disable crafting recipes for oils|设为 true 禁用所有油配方")
                 .translation("config." + ModSpartanWeaponry.ID + ".disable_oil_recipes")
                 .worldRestart()
@@ -464,7 +480,7 @@ public class Config {
         updateDisabledRecipe(TypeDisabledCondition.NETHERITE_AMMO, INSTANCE.disableNetheriteAmmoRecipes.get());
         updateDisabledRecipe(TypeDisabledCondition.QUIVER, INSTANCE.disableQuiverRecipes.get());
         updateDisabledRecipe(TypeDisabledCondition.BOLTS, INSTANCE.heavyCrossbows.disableRecipes.get());
-        updateDisabledRecipe(TypeDisabledCondition.OIL, INSTANCE.disableOilRecipes.get());
+        updateDisabledRecipe(TypeDisabledCondition.OIL, !WeaponOilConfig.areRecipesEnabled());
 
         ModItems.WOODEN_ARROW.get().updateFromConfig(INSTANCE.arrowWood.baseDamage.get().floatValue(), INSTANCE.arrowWood.rangeMultiplier.get().floatValue());
         ModItems.TIPPED_WOODEN_ARROW.get().updateFromConfig(INSTANCE.arrowWood.baseDamage.get().floatValue(), INSTANCE.arrowWood.rangeMultiplier.get().floatValue());
@@ -531,7 +547,6 @@ public class Config {
         APIConfigValues.damageBonusMaxArmorValue = INSTANCE.damageBonusMaxArmorValue.get().floatValue();
 		APIConfigValues.damageBonusRidingVelocityForMaxBonus = INSTANCE.damageBonusRidingVelocityForMaxBonus.get().floatValue();
 
-        WeaponsmithTrades.initTradeLists();
 
         // Debug crap
 		/*Log.info("Disabled Recipes:");
@@ -547,8 +562,16 @@ public class Config {
         boolean containsValue = TypeDisabledCondition.disabledRecipeTypes.contains(type);
         if (!containsValue && disabled)
             TypeDisabledCondition.disabledRecipeTypes.add(type);
-        else if (containsValue)
+        else if (containsValue && !disabled)
             TypeDisabledCondition.disabledRecipeTypes.remove(type);
+    }
+
+    public static boolean isTwoHandedEnabled() {
+        return INSTANCE != null && INSTANCE.enableTwoHanded != null && INSTANCE.enableTwoHanded.get();
+    }
+
+    public static boolean isTraitEnabled(WeaponTrait trait) {
+        return !WeaponTraits.TYPE_TWO_HANDED.equals(trait.getType()) || isTwoHandedEnabled();
     }
 
     private static void updateMaterialValues(WeaponMaterial material, MaterialCategory category) {

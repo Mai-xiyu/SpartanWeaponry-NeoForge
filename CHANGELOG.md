@@ -1,5 +1,15 @@
 # Changelog
 
+## 26.1.2 — Unreleased
+
+- Align gameplay and API 15 with the 1.21.1 baseline: crossbow ammunition and piercing, throwing-weapon recovery, quiver validation, sweeping, Shield Breach, enchantment rules and mob equipment.
+- Add registered `Item.Properties` factory overloads, weapon classifications, material builders and grouped data tags; retain deprecated legacy factory signatures with migration errors.
+- Restore server/client data generation, villager trades, head-drop modifiers, JEI, Curios quivers and Shoulder Surfing integration using 26.1 APIs.
+- Declare and repair Mixins using non-obfuscated 26.1 names. Fix projectile persistence against the native pickup field, including older saves containing only custom projectile data.
+- Restore throwing poses with the renamed trident animation, require Infinity for infinite bolts, and repair quiver screens, slot sprites and HUD text for the 26.1 renderer.
+- Default weapon oil, two-handed traits and dagger throwing-enchantment acquisition to disabled; preserve existing coating and item data. Crossbows use bolts by default.
+- Quiver protocol is now **2**: update both client and server. Existing registry IDs, persistence keys and flat tag aliases remain supported.
+
 ## [1.0.7] - 2026-03-17
 
 ### Fixed

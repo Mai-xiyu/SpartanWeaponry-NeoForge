@@ -1,4 +1,19 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:nuggets/platinum"
+      }
+    },
+    {
+      "type": "spartan_weaponry_unofficial:type_disabled",
+      "disabled": [
+        "platinum"
+      ]
+    }
+  ],
   "parent": "minecraft:recipes/root",
   "criteria": {
     "has_the_recipe": {
@@ -6,11 +21,47 @@
         "recipe": "spartan_weaponry_unofficial:platinum_nugget_from_smelting_platinum_weapons"
       },
       "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_weapon": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "spartan_weaponry_unofficial:platinum_dagger",
+              "spartan_weaponry_unofficial:platinum_parrying_dagger",
+              "spartan_weaponry_unofficial:platinum_longsword",
+              "spartan_weaponry_unofficial:platinum_katana",
+              "spartan_weaponry_unofficial:platinum_saber",
+              "spartan_weaponry_unofficial:platinum_rapier",
+              "spartan_weaponry_unofficial:platinum_greatsword",
+              "spartan_weaponry_unofficial:platinum_battle_hammer",
+              "spartan_weaponry_unofficial:platinum_warhammer",
+              "spartan_weaponry_unofficial:platinum_spear",
+              "spartan_weaponry_unofficial:platinum_halberd",
+              "spartan_weaponry_unofficial:platinum_pike",
+              "spartan_weaponry_unofficial:platinum_lance",
+              "spartan_weaponry_unofficial:longbow_platinum_strengthened",
+              "spartan_weaponry_unofficial:heavy_crossbow_platinum_strengthened",
+              "spartan_weaponry_unofficial:throwing_knife_platinum",
+              "spartan_weaponry_unofficial:tomahawk_platinum",
+              "spartan_weaponry_unofficial:javelin_platinum",
+              "spartan_weaponry_unofficial:boomerang_platinum",
+              "spartan_weaponry_unofficial:platinum_battleaxe",
+              "spartan_weaponry_unofficial:platinum_flanged_mace",
+              "spartan_weaponry_unofficial:platinum_glaive",
+              "spartan_weaponry_unofficial:platinum_quarterstaff",
+              "spartan_weaponry_unofficial:platinum_scythe"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
     }
   },
   "requirements": [
     [
-      "has_the_recipe"
+      "has_the_recipe",
+      "has_weapon"
     ]
   ],
   "rewards": {

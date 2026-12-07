@@ -1,0 +1,7 @@
+{
+  "parent": "spartan_weaponry_unofficial:item/base/battleaxe",
+  "textures": {
+    "layer0": "spartan_weaponry_unofficial:item/bronze_battleaxe",
+    "layer1": "spartan_weaponry_unofficial:item/coating/battleaxe"
+  }
+}

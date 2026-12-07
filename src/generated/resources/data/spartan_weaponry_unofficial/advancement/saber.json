@@ -5,7 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": "#spartan_weaponry_unofficial:sabers"
+            "items": "#spartan_weaponry_unofficial:saber"
           }
         ]
       },
@@ -17,7 +17,6 @@
       "translate": "advancement.spartan_weaponry_unofficial.craft_saber.desc"
     },
     "icon": {
-      "count": 1,
       "id": "spartan_weaponry_unofficial:iron_saber"
     },
     "title": {

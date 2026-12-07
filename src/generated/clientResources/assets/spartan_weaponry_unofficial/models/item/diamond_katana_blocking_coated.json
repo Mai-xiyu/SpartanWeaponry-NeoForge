@@ -1,0 +1,7 @@
+{
+  "parent": "spartan_weaponry_unofficial:item/base/katana_blocking",
+  "textures": {
+    "layer0": "spartan_weaponry_unofficial:item/diamond_katana",
+    "layer1": "spartan_weaponry_unofficial:item/coating/katana"
+  }
+}

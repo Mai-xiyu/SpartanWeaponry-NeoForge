@@ -1,4 +1,19 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:nuggets/lead"
+      }
+    },
+    {
+      "type": "spartan_weaponry_unofficial:type_disabled",
+      "disabled": [
+        "lead"
+      ]
+    }
+  ],
   "type": "spartan_weaponry_unofficial:tag_smelting",
   "experience": 0.1,
   "ingredient": [

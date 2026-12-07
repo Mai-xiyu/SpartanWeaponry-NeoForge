@@ -1,4 +1,19 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:nuggets/constantan"
+      }
+    },
+    {
+      "type": "spartan_weaponry_unofficial:type_disabled",
+      "disabled": [
+        "constantan"
+      ]
+    }
+  ],
   "parent": "minecraft:recipes/root",
   "criteria": {
     "has_the_recipe": {
@@ -6,11 +21,47 @@
         "recipe": "spartan_weaponry_unofficial:constantan_nugget_from_smelting_constantan_weapons"
       },
       "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_weapon": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "spartan_weaponry_unofficial:constantan_dagger",
+              "spartan_weaponry_unofficial:constantan_parrying_dagger",
+              "spartan_weaponry_unofficial:constantan_longsword",
+              "spartan_weaponry_unofficial:constantan_katana",
+              "spartan_weaponry_unofficial:constantan_saber",
+              "spartan_weaponry_unofficial:constantan_rapier",
+              "spartan_weaponry_unofficial:constantan_greatsword",
+              "spartan_weaponry_unofficial:constantan_battle_hammer",
+              "spartan_weaponry_unofficial:constantan_warhammer",
+              "spartan_weaponry_unofficial:constantan_spear",
+              "spartan_weaponry_unofficial:constantan_halberd",
+              "spartan_weaponry_unofficial:constantan_pike",
+              "spartan_weaponry_unofficial:constantan_lance",
+              "spartan_weaponry_unofficial:longbow_constantan_strengthened",
+              "spartan_weaponry_unofficial:heavy_crossbow_constantan_strengthened",
+              "spartan_weaponry_unofficial:throwing_knife_constantan",
+              "spartan_weaponry_unofficial:tomahawk_constantan",
+              "spartan_weaponry_unofficial:javelin_constantan",
+              "spartan_weaponry_unofficial:boomerang_constantan",
+              "spartan_weaponry_unofficial:constantan_battleaxe",
+              "spartan_weaponry_unofficial:constantan_flanged_mace",
+              "spartan_weaponry_unofficial:constantan_glaive",
+              "spartan_weaponry_unofficial:constantan_quarterstaff",
+              "spartan_weaponry_unofficial:constantan_scythe"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
     }
   },
   "requirements": [
     [
-      "has_the_recipe"
+      "has_the_recipe",
+      "has_weapon"
     ]
   ],
   "rewards": {

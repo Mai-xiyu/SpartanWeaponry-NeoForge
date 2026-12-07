@@ -5,7 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": "#spartan_weaponry_unofficial:rapiers"
+            "items": "#spartan_weaponry_unofficial:rapier"
           }
         ]
       },
@@ -17,7 +17,6 @@
       "translate": "advancement.spartan_weaponry_unofficial.craft_rapier.desc"
     },
     "icon": {
-      "count": 1,
       "id": "spartan_weaponry_unofficial:diamond_rapier"
     },
     "title": {

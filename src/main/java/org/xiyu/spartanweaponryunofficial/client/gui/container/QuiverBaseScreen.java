@@ -43,7 +43,7 @@ public class QuiverBaseScreen<T extends QuiverBaseMenu> extends AbstractContaine
     public QuiverBaseScreen(T screenContainer, Inventory inv, Component title) {
         super(screenContainer, inv, title);
         this.quiver = screenContainer.getQuiverStack();
-        this.prioritySlot = ItemStackDataHelper.getTag(this.quiver).getIntOr(QuiverBaseItem.NBT_PROIRITY_SLOT, 0);
+        this.prioritySlot = net.minecraft.util.Mth.clamp(ItemStackDataHelper.getTag(this.quiver).getIntOr(QuiverBaseItem.NBT_PRIORITY_SLOT, 0), 0, Math.max(0, screenContainer.getQuiverSlotCount() - 1));
         this.isAmmoCollectEnabled = ItemStackDataHelper.getTag(this.quiver).getBooleanOr(QuiverBaseItem.NBT_AMMO_COLLECT, false);
 
         IQuiverItemHandler handler = this.quiver.getCapability(ModCapabilities.QUIVER_ITEM_CAPABILITY);
@@ -89,8 +89,8 @@ public class QuiverBaseScreen<T extends QuiverBaseMenu> extends AbstractContaine
             Button priorityButton = Button.builder(Component.empty(), (button) ->
             {
                 // Do button pushing actions here
-                this.prioritySlot = this.hoveredSlot.getContainerSlot();
-                NetworkHandler.sendPacketToServer(new QuiverPrioritySlotPacket(this.hoveredSlot.getContainerSlot()));
+                this.prioritySlot = slot.getContainerSlot();
+                NetworkHandler.sendPacketToServer(new QuiverPrioritySlotPacket(this.prioritySlot));
             }).bounds(slotX, slotY, 7, 7).build();
 //			priorityButton.setTooltip(Tooltip.create(PRIORITY_BUTTON_TOOLTIP));
             this.addRenderableWidget(priorityButton);
@@ -103,7 +103,8 @@ public class QuiverBaseScreen<T extends QuiverBaseMenu> extends AbstractContaine
     }
 
     @Override
-    public void extractContents(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+    public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+        super.extractBackground(guiGraphics, mouseX, mouseY, partialTicks);
         guiGraphics.blit(RenderPipelines.GUI_TEXTURED, this.texture, this.leftPos, this.topPos, 0f, 0f, this.imageWidth, this.imageHeight, 256, 256);
         int offhandY = this.ammoSlots == Defaults.SlotsQuiverHuge ? 122 : 104;
         guiGraphics.blit(RenderPipelines.GUI_TEXTURED, this.texture, this.leftPos - 27, this.topPos + offhandY, 178f, (float) offhandY, 27, 29, 256, 256);
@@ -115,8 +116,8 @@ public class QuiverBaseScreen<T extends QuiverBaseMenu> extends AbstractContaine
     @Override
     protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
         String name = this.quiver.getHoverName().getString();
-        guiGraphics.text(this.font, this.quiver.getHoverName(), this.imageWidth / 2 - this.font.width(name) / 2, 5, 0x404040, false);
-        guiGraphics.text(this.font, this.playerInventoryTitle, 8, 42 + (this.ammoSlots == Defaults.SlotsQuiverHuge ? 18 : 0), 0x404040, false);
+        guiGraphics.text(this.font, this.quiver.getHoverName(), this.imageWidth / 2 - this.font.width(name) / 2, 5, 0xFF404040, false);
+        guiGraphics.text(this.font, this.playerInventoryTitle, 8, 42 + (this.ammoSlots == Defaults.SlotsQuiverHuge ? 18 : 0), 0xFF404040, false);
     }
 	
 /*	protected void drawButtonTooltip(Button button, PoseStack poseStack, int x, int y)

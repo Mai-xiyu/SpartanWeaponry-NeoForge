@@ -14,6 +14,10 @@ import org.xiyu.spartanweaponryunofficial.loot.DecapitateLootModifier;
 import java.util.function.Supplier;
 
 public class ModLootModifiers {
+    public static final DeferredRegister<MapCodec<? extends net.minecraft.world.level.storage.loot.functions.LootItemFunction>> LOOT_FUNCTION_REGISTRY =
+            DeferredRegister.create(Registries.LOOT_FUNCTION_TYPE, ModSpartanWeaponry.ID);
+    public static final Supplier<MapCodec<org.xiyu.spartanweaponryunofficial.merchant.villager.WeaponTradeFunction>> WEAPON_TRADE =
+            LOOT_FUNCTION_REGISTRY.register("weapon_trade", () -> org.xiyu.spartanweaponryunofficial.merchant.villager.WeaponTradeFunction.CODEC);
     public static final DeferredRegister<MapCodec<? extends IGlobalLootModifier>> REGISTRY = DeferredRegister.create(NeoForgeRegistries.Keys.GLOBAL_LOOT_MODIFIER_SERIALIZERS, ModSpartanWeaponry.ID);
 
     // Loot condition type registry - now stores MapCodec directly (LootItemConditionType removed in MC 26.1)

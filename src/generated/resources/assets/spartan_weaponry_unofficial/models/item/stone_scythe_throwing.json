@@ -1,7 +1,0 @@
-{
-  "parent": "spartan_weaponry_unofficial:item/base/scythe_throwing",
-  "textures": {
-    "coating": "spartan_weaponry_unofficial:item/coating/scythe",
-    "layer0": "spartan_weaponry_unofficial:item/stone_scythe"
-  }
-}

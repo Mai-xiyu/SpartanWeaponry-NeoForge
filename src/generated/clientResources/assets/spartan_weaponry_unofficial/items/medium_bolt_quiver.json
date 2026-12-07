@@ -1,0 +1,34 @@
+{
+  "model": {
+    "type": "minecraft:range_dispatch",
+    "entries": [
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "spartan_weaponry_unofficial:item/medium_bolt_quiver_1"
+        },
+        "threshold": 1.0
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "spartan_weaponry_unofficial:item/medium_bolt_quiver_2"
+        },
+        "threshold": 2.0
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "spartan_weaponry_unofficial:item/medium_bolt_quiver_3"
+        },
+        "threshold": 3.0
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "spartan_weaponry_unofficial:item/medium_bolt_quiver"
+    },
+    "kind": "quiver",
+    "property": "spartan_weaponry_unofficial:weapon_state"
+  }
+}

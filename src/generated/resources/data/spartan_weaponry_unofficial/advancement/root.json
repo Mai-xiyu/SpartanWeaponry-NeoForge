@@ -28,7 +28,6 @@
       "translate": "advancement.spartan_weaponry_unofficial.root.desc"
     },
     "icon": {
-      "count": 1,
       "id": "spartan_weaponry_unofficial:diamond_longsword"
     },
     "show_toast": false,

@@ -51,6 +51,8 @@ public class ModCreativeTabs {
                         builder.addAll(ModItems.QUARTERSTAVES.getVanillaItemStacks());
                         builder.addAll(ModItems.SCYTHES.getVanillaItemStacks());
                         output.acceptAll(builder.build());
+                        output.accept(ModItems.GREASE_BALL.get());
+                        makeWeaponOilVariants(output);
                         output.accept(ModItems.SMALL_ARROW_QUIVER.get());
                         output.accept(ModItems.MEDIUM_ARROW_QUIVER.get());
                         output.accept(ModItems.LARGE_ARROW_QUIVER.get());
@@ -143,5 +145,15 @@ public class ModCreativeTabs {
         BuiltInRegistries.POTION.stream()
                 .filter((potion) -> !(potion.getEffects().isEmpty()))
                 .forEach((potion) -> output.accept(PotionContents.createItemStack(item, BuiltInRegistries.POTION.wrapAsHolder(potion))));
+    }
+
+    private static void makeWeaponOilVariants(CreativeModeTab.Output output) {
+        if (!org.xiyu.spartanweaponryunofficial.util.WeaponOilConfig.isEnabled()) return;
+        org.xiyu.spartanweaponryunofficial.api.OilEffects.REGISTRY.getEntries().stream()
+                .filter(oil -> oil.get() != org.xiyu.spartanweaponryunofficial.api.OilEffects.POTION.get())
+                .forEach(oil -> output.accept(org.xiyu.spartanweaponryunofficial.util.OilHelper.makeOilStack(oil.get())));
+        BuiltInRegistries.POTION.stream()
+                .filter(org.xiyu.spartanweaponryunofficial.util.OilHelper::isValidPotion)
+                .forEach(potion -> output.accept(org.xiyu.spartanweaponryunofficial.util.OilHelper.makePotionOilStack(potion)));
     }
 }

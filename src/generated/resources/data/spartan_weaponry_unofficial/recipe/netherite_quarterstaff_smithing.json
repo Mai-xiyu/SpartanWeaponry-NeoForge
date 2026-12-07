@@ -3,7 +3,6 @@
   "addition": "#c:ingots/netherite",
   "base": "spartan_weaponry_unofficial:diamond_quarterstaff",
   "result": {
-    "count": 1,
     "id": "spartan_weaponry_unofficial:netherite_quarterstaff"
   },
   "template": "minecraft:netherite_upgrade_smithing_template"

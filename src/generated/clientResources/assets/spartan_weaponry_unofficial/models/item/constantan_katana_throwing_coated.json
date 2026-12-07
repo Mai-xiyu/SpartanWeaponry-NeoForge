@@ -1,0 +1,7 @@
+{
+  "parent": "spartan_weaponry_unofficial:item/base/katana_throwing",
+  "textures": {
+    "layer0": "spartan_weaponry_unofficial:item/constantan_katana",
+    "layer1": "spartan_weaponry_unofficial:item/coating/katana"
+  }
+}

@@ -1,4 +1,19 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:nuggets/electrum"
+      }
+    },
+    {
+      "type": "spartan_weaponry_unofficial:type_disabled",
+      "disabled": [
+        "electrum"
+      ]
+    }
+  ],
   "parent": "minecraft:recipes/root",
   "criteria": {
     "has_the_recipe": {
@@ -6,11 +21,47 @@
         "recipe": "spartan_weaponry_unofficial:electrum_nugget_from_smelting_electrum_weapons"
       },
       "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_weapon": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "spartan_weaponry_unofficial:electrum_dagger",
+              "spartan_weaponry_unofficial:electrum_parrying_dagger",
+              "spartan_weaponry_unofficial:electrum_longsword",
+              "spartan_weaponry_unofficial:electrum_katana",
+              "spartan_weaponry_unofficial:electrum_saber",
+              "spartan_weaponry_unofficial:electrum_rapier",
+              "spartan_weaponry_unofficial:electrum_greatsword",
+              "spartan_weaponry_unofficial:electrum_battle_hammer",
+              "spartan_weaponry_unofficial:electrum_warhammer",
+              "spartan_weaponry_unofficial:electrum_spear",
+              "spartan_weaponry_unofficial:electrum_halberd",
+              "spartan_weaponry_unofficial:electrum_pike",
+              "spartan_weaponry_unofficial:electrum_lance",
+              "spartan_weaponry_unofficial:longbow_electrum_strengthened",
+              "spartan_weaponry_unofficial:heavy_crossbow_electrum_strengthened",
+              "spartan_weaponry_unofficial:throwing_knife_electrum",
+              "spartan_weaponry_unofficial:tomahawk_electrum",
+              "spartan_weaponry_unofficial:javelin_electrum",
+              "spartan_weaponry_unofficial:boomerang_electrum",
+              "spartan_weaponry_unofficial:electrum_battleaxe",
+              "spartan_weaponry_unofficial:electrum_flanged_mace",
+              "spartan_weaponry_unofficial:electrum_glaive",
+              "spartan_weaponry_unofficial:electrum_quarterstaff",
+              "spartan_weaponry_unofficial:electrum_scythe"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
     }
   },
   "requirements": [
     [
-      "has_the_recipe"
+      "has_the_recipe",
+      "has_weapon"
     ]
   ],
   "rewards": {

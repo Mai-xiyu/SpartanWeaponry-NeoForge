@@ -17,6 +17,7 @@ import org.xiyu.spartanweaponryunofficial.api.OilEffects;
 import org.xiyu.spartanweaponryunofficial.api.oil.OilEffect;
 import org.xiyu.spartanweaponryunofficial.util.ItemStackDataHelper;
 import org.xiyu.spartanweaponryunofficial.util.OilHelper;
+import org.xiyu.spartanweaponryunofficial.util.WeaponOilConfig;
 
 import java.util.Optional;
 
@@ -71,14 +72,16 @@ public class OilHandler implements IOilHandler {
     @Override
     public void clearEffect() {
         this.effect = Optional.empty();
+        this.potion = Optional.empty();
         this.usesLeft = 0;
         ItemStackDataHelper.updateTag(this.stack, tag -> tag.remove(NBT_OIL));
     }
 
     @Override
     public float useEffect(float baseDamageIn, Level levelIn, LivingEntity targetIn, LivingEntity userIn, ItemStack userWeaponIn) {
-        if (this.effect.isEmpty() || this.potion.isEmpty()) return 0;//TODO::Should be 0?
+        if (!WeaponOilConfig.isEnabled() || this.effect.isEmpty()) return baseDamageIn;
         OilEffect oilEffect = this.effect.get();
+        if (oilEffect == OilEffects.POTION.get() && this.potion.isEmpty()) return baseDamageIn;
         ItemStack oilStack = oilEffect == OilEffects.POTION.get() ? OilHelper.makePotionOilStack(this.potion.get()) : OilHelper.makeOilStack(oilEffect);
         float resultDamage = oilEffect.onUse(baseDamageIn, levelIn, targetIn, userIn, oilStack);
 

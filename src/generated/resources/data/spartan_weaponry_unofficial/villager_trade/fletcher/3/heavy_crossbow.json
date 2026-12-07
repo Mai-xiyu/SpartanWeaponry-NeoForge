@@ -1,0 +1,23 @@
+{
+  "given_item_modifiers": [
+    {
+      "choices": [
+        {
+          "type": "heavy_crossbow",
+          "cost": 4,
+          "item": "spartan_weaponry_unofficial:heavy_crossbow_iron_strengthened"
+        }
+      ],
+      "function": "spartan_weaponry_unofficial:weapon_trade"
+    }
+  ],
+  "gives": {
+    "id": "spartan_weaponry_unofficial:heavy_crossbow_iron_strengthened"
+  },
+  "max_uses": 3.0,
+  "reputation_discount": 0.2,
+  "wants": {
+    "id": "minecraft:emerald"
+  },
+  "xp": 15.0
+}

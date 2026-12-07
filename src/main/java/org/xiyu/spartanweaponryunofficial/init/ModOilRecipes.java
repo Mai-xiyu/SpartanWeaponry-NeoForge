@@ -22,7 +22,7 @@ public class ModOilRecipes {
 
     public static void loadOilMixes() {
         OilBrewingRecipe.clearMixes();
-        if (Config.INSTANCE.disableOilRecipes.get())
+        if (!org.xiyu.spartanweaponryunofficial.util.WeaponOilConfig.areRecipesEnabled())
             return;
 
         OilBrewingRecipe.addBaseOilMix(Ingredient.of(Items.GLISTERING_MELON_SLICE), OilEffects.UNDEAD.get());

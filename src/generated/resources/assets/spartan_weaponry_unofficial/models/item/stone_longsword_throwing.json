@@ -1,7 +1,0 @@
-{
-  "parent": "spartan_weaponry_unofficial:item/base/longsword_throwing",
-  "textures": {
-    "coating": "spartan_weaponry_unofficial:item/coating/longsword",
-    "layer0": "spartan_weaponry_unofficial:item/stone_longsword"
-  }
-}

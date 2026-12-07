@@ -9,11 +9,11 @@
   ],
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_slimeball": {
+    "has_greaseball": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:slime_ball"
+            "items": "spartan_weaponry_unofficial:grease_ball"
           }
         ]
       },
@@ -28,7 +28,7 @@
   },
   "requirements": [
     [
-      "has_slimeball",
+      "has_greaseball",
       "has_the_recipe"
     ]
   ],

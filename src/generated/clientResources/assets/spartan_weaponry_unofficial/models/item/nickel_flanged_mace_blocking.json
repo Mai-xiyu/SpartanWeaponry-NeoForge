@@ -1,0 +1,6 @@
+{
+  "parent": "spartan_weaponry_unofficial:item/base/flanged_mace_blocking",
+  "textures": {
+    "layer0": "spartan_weaponry_unofficial:item/nickel_flanged_mace"
+  }
+}

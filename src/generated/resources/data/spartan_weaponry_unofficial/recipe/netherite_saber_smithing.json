@@ -3,7 +3,6 @@
   "addition": "#c:ingots/netherite",
   "base": "spartan_weaponry_unofficial:diamond_saber",
   "result": {
-    "count": 1,
     "id": "spartan_weaponry_unofficial:netherite_saber"
   },
   "template": "minecraft:netherite_upgrade_smithing_template"

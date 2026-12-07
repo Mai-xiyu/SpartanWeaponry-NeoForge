@@ -1,0 +1,6 @@
+{
+  "parent": "spartan_weaponry_unofficial:item/base/club",
+  "textures": {
+    "layer0": "spartan_weaponry_unofficial:item/wooden_club"
+  }
+}

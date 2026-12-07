@@ -5,7 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": "#spartan_weaponry_unofficial:warhammers"
+            "items": "#spartan_weaponry_unofficial:warhammer"
           }
         ]
       },
@@ -17,7 +17,6 @@
       "translate": "advancement.spartan_weaponry_unofficial.craft_warhammer.desc"
     },
     "icon": {
-      "count": 1,
       "id": "spartan_weaponry_unofficial:diamond_warhammer"
     },
     "title": {

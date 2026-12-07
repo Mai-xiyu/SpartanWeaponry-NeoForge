@@ -22,6 +22,7 @@ public class HudOilUses {
     protected static final Identifier WIDGETS = Identifier.parse("textures/gui/widgets.png");
 
     public static void render(GuiGraphicsExtractor guiGraphics, DeltaTracker deltaTracker) {
+        if (!org.xiyu.spartanweaponryunofficial.util.WeaponOilConfig.isEnabled()) return;
         RenderSystem.assertOnRenderThread();
 
         Minecraft mc = Minecraft.getInstance();
@@ -62,7 +63,7 @@ public class HudOilUses {
         org.joml.Matrix3x2fStack guiPose = guiGraphics.pose();
         guiPose.pushMatrix();
         guiPose.identity();
-        guiGraphics.text(font, usesStr, offsetX, offsetY + 6, 0xFFFFFF);
+        guiGraphics.text(font, usesStr, offsetX, offsetY + 6, 0xFFFFFFFF);
         guiPose.popMatrix();
 //		font.drawInBatch(usesStr, offsetX , offsetY + 6, 0xFFFFFF, true, poseStack.last().pose(), renderBuffer, Font.DisplayMode.NORMAL, 0, 0xF000F0);
 

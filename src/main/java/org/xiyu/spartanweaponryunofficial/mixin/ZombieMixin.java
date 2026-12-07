@@ -14,7 +14,7 @@ import org.xiyu.spartanweaponryunofficial.util.Config;
 public class ZombieMixin extends MobMixin {
     @Inject(at = @At("TAIL"), method = "populateDefaultEquipmentSlots(Lnet/minecraft/util/RandomSource;Lnet/minecraft/world/DifficultyInstance;)V")
     protected void populateDefaultEquipmentSlots(RandomSource randomIn, DifficultyInstance difficultyIn, CallbackInfo callback) {
-        this.spartanWeaponry$attemptReplacingMainHandItemRandom(ModItemTags.ZOMBIE_SPAWN_WEAPONS, difficultyIn,
+        this.spartanWeaponry$attemptReplacingMainHandItemRandom(ModItemTags.ZOMBIE_SPAWN_WEAPONS, randomIn, difficultyIn,
                 Config.INSTANCE.disableSpawningZombieWithWeapon.get(),
                 Config.INSTANCE.zombieWithMeleeSpawnChanceNormal.get().floatValue(),
                 Config.INSTANCE.zombieWithMeleeSpawnChanceHard.get().floatValue());

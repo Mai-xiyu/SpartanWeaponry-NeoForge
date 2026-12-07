@@ -41,16 +41,11 @@ public class QuiverUpgradeRecipe extends SmithingTransformRecipe {
 
     @Override
     public @NotNull ItemStack assemble(@NotNull SmithingRecipeInput inv) {
-        ItemStack origOutputStack = this.resultTemplate.create();
         ItemStack outputStack = super.assemble(inv);
         // Resize the output tag
         IQuiverItemHandler itemHandler = outputStack.getCapability(ModCapabilities.QUIVER_ITEM_CAPABILITY);
-        if (itemHandler != null) {
-            int size = ItemStackDataHelper.getTag(origOutputStack)
-                    .getCompound(QuiverBaseItem.NBT_AMMO)
-                    .map(tag -> tag.getIntOr("Size", itemHandler.getSlots()))
-                    .orElse(itemHandler.getSlots());
-            itemHandler.resize(size);
+        if (itemHandler != null && outputStack.getItem() instanceof QuiverBaseItem quiver) {
+            itemHandler.resize(quiver.getAmmoSlots());
         }
 
         return outputStack;

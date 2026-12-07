@@ -1,0 +1,7 @@
+{
+  "parent": "spartan_weaponry_unofficial:item/base/spear",
+  "textures": {
+    "layer0": "spartan_weaponry_unofficial:item/stone_spear",
+    "layer1": "spartan_weaponry_unofficial:item/coating/spear"
+  }
+}

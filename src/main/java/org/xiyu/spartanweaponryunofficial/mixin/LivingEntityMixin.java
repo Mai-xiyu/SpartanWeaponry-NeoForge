@@ -6,6 +6,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.CombatRules;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
@@ -19,6 +20,22 @@ import org.xiyu.spartanweaponryunofficial.util.Config;
 
 @Mixin(LivingEntity.class)
 public class LivingEntityMixin extends EntityMixin {
+    @Inject(method = "getSecondsToDisableBlocking", at = @At("RETURN"), cancellable = true)
+    private void spartanWeaponry$shieldBreach(CallbackInfoReturnable<Float> callback) {
+        LivingEntity attacker = (LivingEntity) (Object) this;
+        ItemStack weapon = attacker.getWeaponItem();
+        if (weapon == attacker.getActiveItem()
+                && weapon.getItem() instanceof org.xiyu.spartanweaponryunofficial.api.IWeaponTraitContainer<?> traits
+                && traits.hasWeaponTrait(org.xiyu.spartanweaponryunofficial.api.WeaponTraits.SHIELD_BREACH.get())) {
+            callback.setReturnValue(Math.max(callback.getReturnValue(), 5.0F));
+        }
+    }
+
+    @Shadow
+    public ItemStack getItemBySlot(EquipmentSlot slot) {
+        throw new IllegalStateException("Mixin failed to shadow LivingEntity.getItemBySlot");
+    }
+
     @Inject(at = @At("HEAD"), method = "getDamageAfterArmorAbsorb(Lnet/minecraft/world/damagesource/DamageSource;F)F", cancellable = true)
     protected void getDamageAfterArmorAbsorb(DamageSource source, float damage, CallbackInfoReturnable<Float> callback) {
         if (source.is(ModDamageTypeTags.IS_ARMOR_PIERCING) && !source.is(DamageTypeTags.BYPASSES_ARMOR)) {

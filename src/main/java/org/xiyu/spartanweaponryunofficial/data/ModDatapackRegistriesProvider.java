@@ -20,7 +20,7 @@ public class ModDatapackRegistriesProvider extends DatapackBuiltinEntriesProvide
         context.register(ModDamageTypes.KEY_THROWN_WEAPON_MOB, new DamageType("mob", 0.1f));
         context.register(ModDamageTypes.KEY_ARMOR_PIERCING_MELEE, new DamageType("player", 0.1f));
         context.register(ModDamageTypes.KEY_ARMOR_PIERCING_BOLT, new DamageType("arrow", 0.1f));
-    });
+    }).add(Registries.VILLAGER_TRADE, org.xiyu.spartanweaponryunofficial.merchant.villager.VillagerTrades::bootstrap);
 
     public ModDatapackRegistriesProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> registry) {
         super(output, registry, BUILDER, Set.of(ModSpartanWeaponry.ID));

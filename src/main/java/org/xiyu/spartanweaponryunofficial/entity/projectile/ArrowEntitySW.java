@@ -14,6 +14,10 @@ public abstract class ArrowEntitySW extends AbstractArrow {
     protected float baseDamage = 1.0f;
     protected float rangeMultiplier = 1.0f;
 
+    public float getRangeMultiplier() {
+        return this.rangeMultiplier;
+    }
+
     public ArrowEntitySW(EntityType<? extends ArrowEntitySW> type, Level level) {
         super(type, level);
         this.initEntity();

@@ -1,7 +1,0 @@
-{
-  "parent": "spartan_weaponry_unofficial:item/base/glaive_blocking",
-  "textures": {
-    "coating": "spartan_weaponry_unofficial:item/coating/glaive",
-    "layer0": "spartan_weaponry_unofficial:item/silver_glaive"
-  }
-}

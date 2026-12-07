@@ -1,0 +1,48 @@
+{
+  "model": {
+    "type": "minecraft:range_dispatch",
+    "entries": [
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "spartan_weaponry_unofficial:item/large_bolt_quiver_1"
+        },
+        "threshold": 1.0
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "spartan_weaponry_unofficial:item/large_bolt_quiver_2"
+        },
+        "threshold": 2.0
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "spartan_weaponry_unofficial:item/large_bolt_quiver_3"
+        },
+        "threshold": 3.0
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "spartan_weaponry_unofficial:item/large_bolt_quiver_4"
+        },
+        "threshold": 4.0
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "spartan_weaponry_unofficial:item/large_bolt_quiver_5"
+        },
+        "threshold": 5.0
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "spartan_weaponry_unofficial:item/large_bolt_quiver"
+    },
+    "kind": "quiver",
+    "property": "spartan_weaponry_unofficial:weapon_state"
+  }
+}
