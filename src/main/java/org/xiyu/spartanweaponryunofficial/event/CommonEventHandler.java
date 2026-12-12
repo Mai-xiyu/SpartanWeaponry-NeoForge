@@ -580,14 +580,22 @@ public class CommonEventHandler {
             return false;
 
         CompoundTag pickedUpTag = ItemStackDataHelper.getTag(pickedUpStack);
+        ItemStack fallbackStack = ItemStack.EMPTY;
         for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
             ItemStack slotStack = player.getInventory().getItem(i);
-            if (!canMergeThrowingWeaponStacks(slotStack, pickedUpStack, pickedUpTag)) continue;
+            if (!canMergeThrowingWeaponStacks(
+                    slotStack, pickedUpStack, pickedUpTag, throwingWeapon, level)) continue;
 
-            mergeThrowingWeaponInto(player, slotStack, pickedUpStack, throwingWeapon, level);
-            return true;
+            if (ItemStackDataHelper.hasMatchingThrowingWeaponData(slotStack, pickedUpStack)) {
+                fallbackStack = slotStack;
+                break;
+            }
+            if (fallbackStack.isEmpty()) fallbackStack = slotStack;
         }
-        return false;
+        if (fallbackStack.isEmpty()) return false;
+
+        mergeThrowingWeaponInto(player, fallbackStack, pickedUpStack, throwingWeapon, level);
+        return true;
     }
 
     private static boolean tryMergeThrowingWeaponPickupWithDroppedOriginal(
@@ -601,23 +609,32 @@ public class CommonEventHandler {
             return false;
 
         CompoundTag pickedUpTag = ItemStackDataHelper.getTag(pickedUpStack);
+        ItemEntity fallbackEntity = null;
         for (ItemEntity itemEntity :
                 level.getEntitiesOfClass(
                         ItemEntity.class,
                         player.getBoundingBox().inflate(4.0D),
                         itemEntity -> itemEntity != pickedUpEntity && !itemEntity.isRemoved())) {
             ItemStack originalStack = itemEntity.getItem();
-            if (!canMergeThrowingWeaponStacks(originalStack, pickedUpStack, pickedUpTag)) continue;
+            if (!canMergeThrowingWeaponStacks(
+                    originalStack, pickedUpStack, pickedUpTag, throwingWeapon, level)) continue;
 
             CompoundTag originalTag = ItemStackDataHelper.getTag(originalStack);
             if (!originalTag.getBoolean(ThrowingWeaponItem.NBT_ORIGINAL)) continue;
 
-            throwingWeapon.normalizeStackState(originalStack, level, true);
-            mergeThrowingWeaponInto(player, originalStack, pickedUpStack, throwingWeapon, level);
-            itemEntity.setItem(originalStack);
-            return true;
+            if (ItemStackDataHelper.hasMatchingThrowingWeaponData(originalStack, pickedUpStack)) {
+                fallbackEntity = itemEntity;
+                break;
+            }
+            if (fallbackEntity == null) fallbackEntity = itemEntity;
         }
-        return false;
+        if (fallbackEntity == null) return false;
+
+        ItemStack originalStack = fallbackEntity.getItem();
+        throwingWeapon.normalizeStackState(originalStack, level, true);
+        mergeThrowingWeaponInto(player, originalStack, pickedUpStack, throwingWeapon, level);
+        fallbackEntity.setItem(originalStack);
+        return true;
     }
 
     /**
@@ -662,12 +679,20 @@ public class CommonEventHandler {
     }
 
     private static boolean canMergeThrowingWeaponStacks(
-            ItemStack slotStack, ItemStack pickedUpStack, CompoundTag pickedUpTag) {
+            ItemStack slotStack,
+            ItemStack pickedUpStack,
+            CompoundTag pickedUpTag,
+            ThrowingWeaponItem throwingWeapon,
+            Level level) {
         if (slotStack.isEmpty()
                 || !ItemStack.isSameItem(slotStack, pickedUpStack)
                 || !ItemStackDataHelper.hasTag(slotStack)) return false;
 
         CompoundTag slotTag = ItemStackDataHelper.getTag(slotStack);
+        int maxAmmo = throwingWeapon.getMaxAmmo(slotStack, level);
+        int currentAmmo = maxAmmo - slotTag.getInt(ThrowingWeaponItem.NBT_AMMO_USED);
+        if (currentAmmo >= maxAmmo) return false;
+
         return slotTag.hasUUID(ThrowingWeaponItem.NBT_UUID)
                 && slotTag.getUUID(ThrowingWeaponItem.NBT_UUID)
                         .equals(pickedUpTag.getUUID(ThrowingWeaponItem.NBT_UUID));
