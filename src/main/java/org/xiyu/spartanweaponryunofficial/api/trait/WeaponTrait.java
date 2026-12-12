@@ -145,6 +145,11 @@ public class WeaponTrait {
         return this.magnitude;
     }
 
+    /** Returns whether this trait should be included in the tooltip for the given stack. */
+    public boolean shouldShowInTooltip(ItemStack stack) {
+        return true;
+    }
+
     /**
      * Sets the magnitude for this Weapon Trait. Used for editing config values or initialising the
      * Weapon Trait

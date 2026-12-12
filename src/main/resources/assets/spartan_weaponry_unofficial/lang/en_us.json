@@ -1376,6 +1376,7 @@
 	"config.spartan_weaponry_unofficial.weapon.speed": "Weapon Attack Speed",
 	"config.spartan_weaponry_unofficial.weapon.base_damage": "Weapon Base Damage",
 	"config.spartan_weaponry_unofficial.weapon.damage_multiplier": "Weapon Damage Multiplier",
+	"config.spartan_weaponry_unofficial.weapon.throw_damage_multiplier": "Extra Throwing Damage Multiplier",
 	"config.spartan_weaponry_unofficial.weapon.charge_ticks": "Weapon Charge Ticks",
 	"config.spartan_weaponry_unofficial.material.base_damage": "Material Base Damage",
 	"config.spartan_weaponry_unofficial.material.durability": "Material Durability",
@@ -1494,6 +1495,7 @@
 	"config.spartan_weaponry_unofficial.weapon.speed.tooltip": "Base attack speed modifier for this weapon type.",
 	"config.spartan_weaponry_unofficial.weapon.base_damage.tooltip": "Base attack damage for this weapon type.",
 	"config.spartan_weaponry_unofficial.weapon.damage_multiplier.tooltip": "Damage multiplier applied to the base damage.",
+	"config.spartan_weaponry_unofficial.weapon.throw_damage_multiplier.tooltip": "Additional multiplier added to the Throwing Damage Bonus trait multiplier.",
 	"config.spartan_weaponry_unofficial.potion_oil_blacklist.tooltip": "Potion oils with these effects cannot be crafted.",
 
 	// Missing weapon variants, throwables, quiver upgrades, tipped effects

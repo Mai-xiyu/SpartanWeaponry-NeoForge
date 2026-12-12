@@ -39,7 +39,10 @@ public class ModWeaponTraitTagsProvider extends IntrinsicHolderTagsProvider<Weap
     @Override
     protected void addTags(HolderLookup.@NotNull Provider registry) {
         this.tag(ModWeaponTraitTags.DAGGER)
-                .add(WeaponTraits.THROWABLE.get(), WeaponTraits.DAMAGE_BONUS_BACKSTAB.get());
+                .add(
+                        WeaponTraits.THROWABLE.get(),
+                        WeaponTraits.DAMAGE_BONUS_THROWN_CONFIGURED.get(),
+                        WeaponTraits.DAMAGE_BONUS_BACKSTAB.get());
         this.tag(ModWeaponTraitTags.PARRYING_DAGGER).add(WeaponTraits.BLOCK_MELEE.get());
         this.tag(ModWeaponTraitTags.LONGSWORD)
                 .add(WeaponTraits.TWO_HANDED_1.get(), WeaponTraits.SWEEP_1.get());
@@ -86,7 +89,8 @@ public class ModWeaponTraitTagsProvider extends IntrinsicHolderTagsProvider<Weap
         this.tag(ModWeaponTraitTags.TOMAHAWK).add(WeaponTraits.DAMAGE_BONUS_THROWN_1.get());
         this.tag(ModWeaponTraitTags.JAVELIN)
                 .add(WeaponTraits.DAMAGE_BONUS_THROWN_2.get(), WeaponTraits.REACH_1.get());
-        this.tag(ModWeaponTraitTags.BOOMERANG);
+        this.tag(ModWeaponTraitTags.BOOMERANG)
+                .add(WeaponTraits.DAMAGE_BONUS_THROWN_CONFIGURED.get());
         this.tag(ModWeaponTraitTags.BATTLEAXE)
                 .add(WeaponTraits.TWO_HANDED_1.get(), WeaponTraits.VERSATILE_AXE.get());
         this.tag(ModWeaponTraitTags.FLANGED_MACE).add(WeaponTraits.DAMAGE_BONUS_UNDEAD.get());
