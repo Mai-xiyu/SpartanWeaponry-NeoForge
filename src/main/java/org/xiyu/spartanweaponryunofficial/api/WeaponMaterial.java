@@ -576,7 +576,8 @@ public class WeaponMaterial implements Tier, IReloadable {
                                             "tooltip.%s.trait.material_bonus",
                                             ModSpartanWeaponry.ID))
                             .withStyle(ChatFormatting.AQUA));
-            this.getBonusTraits(type)
+            this.getBonusTraits(type).stream()
+                    .filter(trait -> trait.shouldShowInTooltip(stack))
                     .forEach(
                             (trait) ->
                                     trait.addTooltip(
@@ -605,7 +606,8 @@ public class WeaponMaterial implements Tier, IReloadable {
     public void addTraitsToTooltip(
             ItemStack stack, List<Component> tooltip, boolean isShiftPressed) {
         if (this.hasAnyBonusTraits()) {
-            this.getBonusTraits()
+            this.getBonusTraits().stream()
+                    .filter(trait -> trait.shouldShowInTooltip(stack))
                     .forEach(
                             (trait) ->
                                     trait.addTooltip(
