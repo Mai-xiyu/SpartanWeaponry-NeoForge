@@ -138,6 +138,13 @@ public class WeaponTraits {
                                             DamageBonusWeaponTrait.DAMAGE_DEFAULT)
                                     .setLevel(2)
                                     .setMagnitude(3.0f));
+    public static final DeferredHolder<WeaponTrait, WeaponTrait> DAMAGE_BONUS_THROWN_CONFIGURED =
+            REGISTRY.register(
+                    "configured_thrown_damage_bonus",
+                    () ->
+                            new ConfiguredThrowingDamageBonusWeaponTrait(
+                                            TYPE_DAMAGE_BONUS_THROWN, SpartanWeaponryAPI.MOD_ID)
+                                    .setMagnitude(1.0f));
     public static final DeferredHolder<WeaponTrait, WeaponTrait> DAMAGE_BONUS_UNARMORED =
             REGISTRY.register(
                     "unarmored_damage_bonus",

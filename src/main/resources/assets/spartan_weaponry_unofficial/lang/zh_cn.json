@@ -1376,6 +1376,7 @@
 	"config.spartan_weaponry_unofficial.weapon.speed": "武器攻击速度",
 	"config.spartan_weaponry_unofficial.weapon.base_damage": "武器基础伤害",
 	"config.spartan_weaponry_unofficial.weapon.damage_multiplier": "武器伤害倍率",
+	"config.spartan_weaponry_unofficial.weapon.throw_damage_multiplier": "额外投掷伤害倍率",
 	"config.spartan_weaponry_unofficial.weapon.charge_ticks": "武器蓄力时间",
 	"config.spartan_weaponry_unofficial.material.base_damage": "材料基础伤害",
 	"config.spartan_weaponry_unofficial.material.durability": "材料耐久度",
@@ -1494,6 +1495,7 @@
 	"config.spartan_weaponry_unofficial.weapon.speed.tooltip": "此类武器的的基础攻击速度。",
 	"config.spartan_weaponry_unofficial.weapon.base_damage.tooltip": "此类武器的的基础伤害。",
 	"config.spartan_weaponry_unofficial.weapon.damage_multiplier.tooltip": "应用于基础伤害的伤害倍率。",
+	"config.spartan_weaponry_unofficial.weapon.throw_damage_multiplier.tooltip": "与“投掷伤害加成”特性倍率相加的额外倍率。",
 	"config.spartan_weaponry_unofficial.potion_oil_blacklist.tooltip": "带有这些效果的药水油无法合成。",
 
 	// 缺少武器变种、投掷武器、箭袋升级和药水效果

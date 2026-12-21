@@ -42,6 +42,7 @@ public class WeaponArchetype implements IReloadable {
                     () -> Config.INSTANCE.daggers.speed.get(),
                     () -> Config.INSTANCE.daggers.baseDamage.get().floatValue(),
                     () -> Config.INSTANCE.daggers.damageMultipler.get().floatValue(),
+                    () -> Config.INSTANCE.daggers.throwDamageMultiplier.get().floatValue(),
                     ItemAbilities.SWORD_DIG);
     public static final WeaponArchetype PARRYING_DAGGER =
             new WeaponArchetype(
@@ -192,6 +193,7 @@ public class WeaponArchetype implements IReloadable {
                     () -> Config.INSTANCE.throwingKnives.speed.get(),
                     () -> Config.INSTANCE.throwingKnives.baseDamage.get().floatValue(),
                     () -> Config.INSTANCE.throwingKnives.damageMultipler.get().floatValue(),
+                    () -> Config.INSTANCE.throwingKnives.throwDamageMultiplier.get().floatValue(),
                     () -> Config.INSTANCE.throwingKnives.chargeTicks.get(),
                     ItemAbilities.SWORD_DIG);
     public static final WeaponArchetype TOMAHAWK =
@@ -203,6 +205,7 @@ public class WeaponArchetype implements IReloadable {
                     () -> Config.INSTANCE.tomahawks.speed.get(),
                     () -> Config.INSTANCE.tomahawks.baseDamage.get().floatValue(),
                     () -> Config.INSTANCE.tomahawks.damageMultipler.get().floatValue(),
+                    () -> Config.INSTANCE.tomahawks.throwDamageMultiplier.get().floatValue(),
                     () -> Config.INSTANCE.tomahawks.chargeTicks.get(),
                     ItemAbilities.SWORD_DIG);
     public static final WeaponArchetype JAVELIN =
@@ -214,6 +217,7 @@ public class WeaponArchetype implements IReloadable {
                     () -> Config.INSTANCE.javelins.speed.get(),
                     () -> Config.INSTANCE.javelins.baseDamage.get().floatValue(),
                     () -> Config.INSTANCE.javelins.damageMultipler.get().floatValue(),
+                    () -> Config.INSTANCE.javelins.throwDamageMultiplier.get().floatValue(),
                     () -> Config.INSTANCE.javelins.chargeTicks.get(),
                     ItemAbilities.SWORD_DIG);
     public static final WeaponArchetype BOOMERANG =
@@ -225,6 +229,7 @@ public class WeaponArchetype implements IReloadable {
                     () -> Config.INSTANCE.boomerangs.speed.get(),
                     () -> Config.INSTANCE.boomerangs.baseDamage.get().floatValue(),
                     () -> Config.INSTANCE.boomerangs.damageMultipler.get().floatValue(),
+                    () -> Config.INSTANCE.boomerangs.throwDamageMultiplier.get().floatValue(),
                     () -> Config.INSTANCE.boomerangs.chargeTicks.get(),
                     ItemAbilities.SWORD_DIG);
     // Battleaxe: Combined axe actions (strip, scrape, wax_off) + SWORD_DIG for Apotheosis reforging
@@ -331,6 +336,7 @@ public class WeaponArchetype implements IReloadable {
     protected final Supplier<Double> speedValue;
     protected final Supplier<Float> baseDamage;
     protected final Supplier<Float> damageMultiplier;
+    protected final Supplier<Float> throwDamageMultiplier;
     protected final Supplier<Integer> chargeTicks; // For throwing weapons only
 
     public WeaponArchetype(
@@ -351,8 +357,31 @@ public class WeaponArchetype implements IReloadable {
         this.speedValue = speedValueIn;
         this.baseDamage = baseDamageIn;
         this.damageMultiplier = damageMultiplierIn;
+        this.throwDamageMultiplier = () -> 1.0f;
         this.chargeTicks = null; // Melee weapons don't have charge ticks
         //        ReloadableHandler.addToItemReloadList(this);
+    }
+
+    public WeaponArchetype(
+            String nameIn,
+            boolean isBladedIn,
+            TagKey<WeaponTrait> traitsTagIn,
+            WeaponType typeIn,
+            Supplier<Double> speedValueIn,
+            Supplier<Float> baseDamageIn,
+            Supplier<Float> damageMultiplierIn,
+            Supplier<Float> throwDamageMultiplierIn,
+            ItemAbility... toolActionsIn) {
+        this.name = nameIn;
+        this.traitsTag = traitsTagIn;
+        this.type = typeIn;
+        this.isBladed = isBladedIn;
+        this.toolActions = ImmutableSet.copyOf(toolActionsIn);
+        this.speedValue = speedValueIn;
+        this.baseDamage = baseDamageIn;
+        this.damageMultiplier = damageMultiplierIn;
+        this.throwDamageMultiplier = throwDamageMultiplierIn;
+        this.chargeTicks = null;
     }
 
     public WeaponArchetype(
@@ -384,6 +413,7 @@ public class WeaponArchetype implements IReloadable {
             Supplier<Double> speedValueIn,
             Supplier<Float> baseDamageIn,
             Supplier<Float> damageMultiplierIn,
+            Supplier<Float> throwDamageMultiplierIn,
             Supplier<Integer> chargeTicksIn,
             ItemAbility... toolActionsIn) {
         this.name = nameIn;
@@ -395,6 +425,7 @@ public class WeaponArchetype implements IReloadable {
         this.speedValue = speedValueIn;
         this.baseDamage = baseDamageIn;
         this.damageMultiplier = damageMultiplierIn;
+        this.throwDamageMultiplier = throwDamageMultiplierIn;
         this.chargeTicks = chargeTicksIn;
     }
 
@@ -517,7 +548,8 @@ public class WeaponArchetype implements IReloadable {
 
     public void addTraitsToTooltip(
             ItemStack stack, List<Component> tooltip, boolean isShiftPressed) {
-        this.getTraits()
+        this.getTraits().stream()
+                .filter(trait -> trait.shouldShowInTooltip(stack))
                 .forEach(
                         (trait) ->
                                 trait.addTooltip(
@@ -548,6 +580,10 @@ public class WeaponArchetype implements IReloadable {
 
     public float getDamageMultiplier() {
         return this.damageMultiplier.get();
+    }
+
+    public float getThrowDamageMultiplier() {
+        return this.throwDamageMultiplier.get();
     }
 
     public int getChargeTicks() {

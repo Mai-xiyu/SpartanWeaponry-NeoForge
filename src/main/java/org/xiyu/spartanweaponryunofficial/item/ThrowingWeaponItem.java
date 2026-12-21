@@ -129,10 +129,7 @@ public class ThrowingWeaponItem extends Item
                 WeaponAttributeBuilder.buildMainHandAttributes(
                         this.getDirectAttackDamage(), this.attackSpeed, this.traits);
 
-        WeaponTrait extraDamageTrait =
-                this.getFirstWeaponTraitWithType(WeaponTraits.TYPE_DAMAGE_BONUS_THROWN);
-        this.throwDamageMultiplier =
-                extraDamageTrait != null ? extraDamageTrait.getMagnitude() : 1.0f;
+        this.throwDamageMultiplier = this.getThrowDamageMultiplier();
     }
 
     @Override
@@ -277,8 +274,8 @@ public class ThrowingWeaponItem extends Item
                                                 this.getMaxChargeTicks(stack, level) / 20.0f)
                                         .withStyle(ChatFormatting.GRAY))
                         .withStyle(ChatFormatting.DARK_AQUA));
-
-        if (this.traits != null && !this.traits.isEmpty()) {
+        if (this.traits != null
+                && this.traits.stream().anyMatch(trait -> trait.shouldShowInTooltip(stack))) {
             WeaponTooltipBuilder.addTraitHeader(tooltip, isShiftPressed, ChatFormatting.AQUA);
             this.archetype.addTraitsToTooltip(stack, tooltip, isShiftPressed);
 
@@ -362,7 +359,7 @@ public class ThrowingWeaponItem extends Item
                     // Throwing knife: longer charge = faster and further, but same damage
                     velocityMultiplier =
                             (chargePerc * 1.5f + 0.5f); // 0.5x to 2.0x velocity based on charge
-                    damageMultiplier = 1.0; // Constant damage
+                    damageMultiplier = this.throwDamageMultiplier; // Constant, fully applied damage
                 } else if (this.archetype == WeaponArchetype.JAVELIN) {
                     // Javelin: longer charge = more damage and faster, but distance stays similar
                     velocityMultiplier =
@@ -525,6 +522,16 @@ public class ThrowingWeaponItem extends Item
         // Traits are immutable after reloading anyway so it should be safe to reference them
         // directly
         return this.traits;
+    }
+
+    public float getThrowDamageMultiplier() {
+        WeaponTrait trait = this.getFirstWeaponTraitWithType(WeaponTraits.TYPE_DAMAGE_BONUS_THROWN);
+        float traitMultiplier = trait != null ? trait.getMagnitude() : 1.0f;
+        return traitMultiplier + this.archetype.getThrowDamageMultiplier();
+    }
+
+    public boolean hasConfiguredThrowDamageBonus() {
+        return Float.compare(this.archetype.getThrowDamageMultiplier(), 0.0f) != 0;
     }
 
     @Override

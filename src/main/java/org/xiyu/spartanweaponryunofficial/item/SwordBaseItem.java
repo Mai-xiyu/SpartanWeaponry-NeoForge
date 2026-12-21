@@ -190,13 +190,13 @@ public class SwordBaseItem extends SwordItem
         this.archetype.addTagErrorTooltip(stack, tooltip);
         this.material.addTagErrorTooltip(stack, tooltip);
 
-        if (this.traits != null && !this.traits.isEmpty()) {
+        if (this.traits != null
+                && this.traits.stream().anyMatch(trait -> trait.shouldShowInTooltip(stack))) {
             WeaponTooltipBuilder.addTraitHeader(tooltip, isShiftPressed, ChatFormatting.AQUA);
             this.archetype.addTraitsToTooltip(stack, tooltip, isShiftPressed);
             //            tooltip.add(Component.empty());
         }
         this.material.addTraitsToTooltip(stack, this.archetype.getType(), tooltip, isShiftPressed);
-
         super.appendHoverText(stack, tooltipContext, tooltip, flagIn);
     }
 
@@ -360,6 +360,16 @@ public class SwordBaseItem extends SwordItem
     @Override
     public SwordBaseItem getAsItem() {
         return this;
+    }
+
+    public float getThrowDamageMultiplier() {
+        WeaponTrait trait = this.getFirstWeaponTraitWithType(WeaponTraits.TYPE_DAMAGE_BONUS_THROWN);
+        float traitMultiplier = trait != null ? trait.getMagnitude() : 1.0f;
+        return traitMultiplier + this.archetype.getThrowDamageMultiplier();
+    }
+
+    public boolean hasConfiguredThrowDamageBonus() {
+        return Float.compare(this.archetype.getThrowDamageMultiplier(), 0.0f) != 0;
     }
 
     @Override

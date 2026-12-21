@@ -539,13 +539,20 @@ public class ThrowingWeaponEntity extends AbstractArrow implements IEntityWithCo
                     return canBePickedUp;
                 }
                 canBePickedUp = false;
+                ItemStack fallbackStack = ItemStack.EMPTY;
                 for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
                     ItemStack invStack = player.getInventory().getItem(i);
                     if (!canMergeWithThrownWeapon(invStack, pickUpStack)) continue;
 
-                    mergeCaughtWeaponInto(invStack, pickUpStack, player.level());
+                    if (ItemStackDataHelper.hasMatchingThrowingWeaponData(invStack, pickUpStack)) {
+                        fallbackStack = invStack;
+                        break;
+                    }
+                    if (fallbackStack.isEmpty()) fallbackStack = invStack;
+                }
+                if (!fallbackStack.isEmpty()) {
+                    mergeCaughtWeaponInto(fallbackStack, pickUpStack, player.level());
                     canBePickedUp = true;
-                    break;
                 }
                 if (!canBePickedUp) {
                     canBePickedUp = this.tryMergeWithDroppedOriginal(player, pickUpStack);
@@ -564,6 +571,7 @@ public class ThrowingWeaponEntity extends AbstractArrow implements IEntityWithCo
 
     private boolean tryMergeWithDroppedOriginal(Player player, ItemStack pickupStack) {
         Level level = this.level();
+        ItemEntity fallbackEntity = null;
         for (ItemEntity itemEntity :
                 level.getEntitiesOfClass(
                         ItemEntity.class,
@@ -575,11 +583,18 @@ public class ThrowingWeaponEntity extends AbstractArrow implements IEntityWithCo
             CompoundTag originalTag = ItemStackDataHelper.getTag(originalStack);
             if (!originalTag.getBoolean(ThrowingWeaponItem.NBT_ORIGINAL)) continue;
 
-            mergeCaughtWeaponInto(originalStack, pickupStack, level);
-            itemEntity.setItem(originalStack);
-            return true;
+            if (ItemStackDataHelper.hasMatchingThrowingWeaponData(originalStack, pickupStack)) {
+                fallbackEntity = itemEntity;
+                break;
+            }
+            if (fallbackEntity == null) fallbackEntity = itemEntity;
         }
-        return false;
+        if (fallbackEntity == null) return false;
+
+        ItemStack originalStack = fallbackEntity.getItem();
+        mergeCaughtWeaponInto(originalStack, pickupStack, level);
+        fallbackEntity.setItem(originalStack);
+        return true;
     }
 
     /**
@@ -618,6 +633,9 @@ public class ThrowingWeaponEntity extends AbstractArrow implements IEntityWithCo
 
         CompoundTag inventoryTag = ItemStackDataHelper.getTag(inventoryStack);
         CompoundTag pickupTag = ItemStackDataHelper.getTag(pickupStack);
+        if (!(inventoryStack.getItem() instanceof ThrowingWeaponItem)
+                || inventoryTag.getInt(ThrowingWeaponItem.NBT_AMMO_USED) <= 0) return false;
+
         return inventoryTag.hasUUID(ThrowingWeaponItem.NBT_UUID)
                 && pickupTag.hasUUID(ThrowingWeaponItem.NBT_UUID)
                 && inventoryTag

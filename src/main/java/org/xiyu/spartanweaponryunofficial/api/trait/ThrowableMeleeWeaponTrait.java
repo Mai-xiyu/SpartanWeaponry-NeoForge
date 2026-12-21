@@ -18,6 +18,7 @@ import org.xiyu.spartanweaponryunofficial.entity.projectile.ThrowingWeaponEntity
 import org.xiyu.spartanweaponryunofficial.init.ModEnchantments;
 import org.xiyu.spartanweaponryunofficial.init.ModEntities;
 import org.xiyu.spartanweaponryunofficial.init.ModSounds;
+import org.xiyu.spartanweaponryunofficial.item.SwordBaseItem;
 import org.xiyu.spartanweaponryunofficial.util.Config;
 
 public class ThrowableMeleeWeaponTrait extends WeaponTrait implements IActionTraitCallback {
@@ -72,7 +73,11 @@ public class ThrowableMeleeWeaponTrait extends WeaponTrait implements IActionTra
                         0.0F,
                         1.5f * ((velocityBonus * 0.2f) + 1) * (charge / 10.0f + 0.5f),
                         0.5f);
-                thrown.setBaseDamage(attackDamage + 1.0f);
+                float throwDamageMultiplier =
+                        stackIn.getItem() instanceof SwordBaseItem weapon
+                                ? weapon.getThrowDamageMultiplier()
+                                : 1.0f;
+                thrown.setBaseDamage((attackDamage + 1.0f) * throwDamageMultiplier);
 
                 int j =
                         ModEnchantments.getLevel(

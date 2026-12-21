@@ -10,6 +10,7 @@ public class Defaults {
     public static final float SpeedDagger = 2.5f;
     public static final float DamageBaseDagger = 2.5f;
     public static final float DamageMultiplierDagger = 1.0f;
+    public static final float ThrowDamageMultiplierDagger = 0.0f;
     // Parrying Dagger
     public static final float SpeedParryingDagger = 2.5f;
     public static final float DamageBaseParryingDagger = 2.5f;
@@ -105,6 +106,7 @@ public class Defaults {
     public static final float MeleeSpeedThrowingKnife = 2.5f;
     public static final float DamageBaseThrowingKnife = 1.5f;
     public static final float DamageMultiplierThrowingKnife = 1.0f;
+    public static final float ThrowDamageMultiplierThrowingKnife = 0.0f;
     public static final int ChargeTicksThrowingKnife =
             15; // Increased from 5 for more noticeable charge effect
 
@@ -112,18 +114,21 @@ public class Defaults {
     public static final float MeleeSpeedTomahawk = 0.9f;
     public static final float DamageBaseTomahawk = 2.0f;
     public static final float DamageMultiplierTomahawk = 1.5f;
+    public static final float ThrowDamageMultiplierTomahawk = 0.0f;
     public static final int ChargeTicksTomahawk = 8;
 
     // Javelin
     public static final float MeleeSpeedJavelin = 1.2f;
     public static final float DamageBaseJavelin = 1.5f;
     public static final float DamageMultiplierJavelin = 1.0f;
+    public static final float ThrowDamageMultiplierJavelin = 0.0f;
     public static final int ChargeTicksJavelin = 10;
 
     // Boomerang
     public static final float MeleeSpeedBoomerang = 2.0f;
     public static final float DamageBaseBoomerang = 4.0f;
     public static final float DamageMultiplierBoomerang = 1.0f;
+    public static final float ThrowDamageMultiplierBoomerang = 0.0f;
     public static final int ChargeTicksBoomerang = 5;
 
     // Battleaxes

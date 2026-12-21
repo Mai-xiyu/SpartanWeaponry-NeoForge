@@ -148,6 +148,7 @@ public class Config {
                         Defaults.SpeedDagger,
                         Defaults.DamageBaseDagger,
                         Defaults.DamageMultiplierDagger,
+                        Defaults.ThrowDamageMultiplierDagger,
                         TypeDisabledCondition.DAGGER);
         this.parryingDaggers =
                 new WeaponCategory(
@@ -292,6 +293,7 @@ public class Config {
                         Defaults.MeleeSpeedThrowingKnife,
                         Defaults.DamageBaseThrowingKnife,
                         Defaults.DamageMultiplierThrowingKnife,
+                        Defaults.ThrowDamageMultiplierThrowingKnife,
                         Defaults.ChargeTicksThrowingKnife,
                         TypeDisabledCondition.THROWING_KNIFE);
         this.tomahawks =
@@ -302,6 +304,7 @@ public class Config {
                         Defaults.MeleeSpeedTomahawk,
                         Defaults.DamageBaseTomahawk,
                         Defaults.DamageMultiplierTomahawk,
+                        Defaults.ThrowDamageMultiplierTomahawk,
                         Defaults.ChargeTicksTomahawk,
                         TypeDisabledCondition.TOMAHAWK);
         this.javelins =
@@ -312,6 +315,7 @@ public class Config {
                         Defaults.MeleeSpeedJavelin,
                         Defaults.DamageBaseJavelin,
                         Defaults.DamageMultiplierJavelin,
+                        Defaults.ThrowDamageMultiplierJavelin,
                         Defaults.ChargeTicksJavelin,
                         TypeDisabledCondition.JAVELIN);
         this.boomerangs =
@@ -322,6 +326,7 @@ public class Config {
                         Defaults.MeleeSpeedBoomerang,
                         Defaults.DamageBaseBoomerang,
                         Defaults.DamageMultiplierBoomerang,
+                        Defaults.ThrowDamageMultiplierBoomerang,
                         Defaults.ChargeTicksBoomerang,
                         TypeDisabledCondition.BOOMERANG);
         this.battleaxes =
@@ -1397,6 +1402,7 @@ public class Config {
         public DoubleValue speed;
         public DoubleValue baseDamage;
         public DoubleValue damageMultipler;
+        public DoubleValue throwDamageMultiplier;
         private final String typeDisabledName;
 
         protected WeaponCategory(
@@ -1406,6 +1412,26 @@ public class Config {
                 float defaultSpeed,
                 float defaultBaseDamage,
                 float defaultDamageMuliplier,
+                String typeDisabledNameIn) {
+            this(
+                    builder,
+                    weaponClass,
+                    weaponPlural,
+                    defaultSpeed,
+                    defaultBaseDamage,
+                    defaultDamageMuliplier,
+                    null,
+                    typeDisabledNameIn);
+        }
+
+        protected WeaponCategory(
+                ModConfigSpec.Builder builder,
+                String weaponClass,
+                String weaponPlural,
+                float defaultSpeed,
+                float defaultBaseDamage,
+                float defaultDamageMuliplier,
+                Float defaultThrowDamageMultiplier,
                 String typeDisabledNameIn) {
             builder.push(weaponClass);
             this.typeDisabledName = typeDisabledNameIn;
@@ -1451,6 +1477,11 @@ public class Config {
                             .worldRestart()
                             .defineInRange(
                                     "damage_multiplier", defaultDamageMuliplier, 0.1d, 10.0d);
+            if (defaultThrowDamageMultiplier != null) {
+                this.throwDamageMultiplier =
+                        defineThrowDamageMultiplier(
+                                builder, weaponPlural, defaultThrowDamageMultiplier);
+            }
             builder.pop();
         }
 
@@ -1493,6 +1524,7 @@ public class Config {
         public DoubleValue speed;
         public DoubleValue baseDamage;
         public DoubleValue damageMultipler;
+        public DoubleValue throwDamageMultiplier;
         public IntValue chargeTicks;
         private final String typeDisabledName;
 
@@ -1503,6 +1535,7 @@ public class Config {
                 float defaultSpeed,
                 float defaultBaseDamage,
                 float defaultDamageMuliplier,
+                float defaultThrowDamageMultiplier,
                 int defaultChargeTicks,
                 String typeDisabledNameIn) {
             builder.push(weaponClass);
@@ -1549,6 +1582,9 @@ public class Config {
                             .worldRestart()
                             .defineInRange(
                                     "damage_multiplier", defaultDamageMuliplier, 0.1d, 10.0d);
+            this.throwDamageMultiplier =
+                    defineThrowDamageMultiplier(
+                            builder, weaponPlural, defaultThrowDamageMultiplier);
             this.chargeTicks =
                     builder.comment(
                                     "Charge time in ticks for "
@@ -1564,6 +1600,18 @@ public class Config {
         public void updateDisabledRecipeList() {
             updateDisabledRecipe(this.typeDisabledName, this.disableRecipes.get());
         }
+    }
+
+    private static DoubleValue defineThrowDamageMultiplier(
+            ModConfigSpec.Builder builder, String weaponPlural, float defaultValue) {
+        return builder.comment(
+                        "Additional throwing damage multiplier for "
+                                + weaponPlural
+                                + ". This value is added to the Throwing Damage Bonus trait multiplier.|"
+                                + weaponPlural
+                                + "的额外投掷伤害倍率。该值会与“投掷伤害加成”特性的倍率相加。")
+                .translation("config." + ModSpartanWeaponry.ID + ".weapon.throw_damage_multiplier")
+                .defineInRange("throw_damage_multiplier", defaultValue, 0.0d, 50.0d);
     }
 
     public static class MaterialCategory {
