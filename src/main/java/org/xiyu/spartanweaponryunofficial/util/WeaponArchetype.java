@@ -43,6 +43,7 @@ public class WeaponArchetype implements IReloadable {
                     () -> Config.INSTANCE.daggers.baseDamage.get().floatValue(),
                     () -> Config.INSTANCE.daggers.damageMultipler.get().floatValue(),
                     () -> Config.INSTANCE.daggers.throwDamageMultiplier.get().floatValue(),
+                    null,
                     ItemAbilities.SWORD_DIG);
     public static final WeaponArchetype PARRYING_DAGGER =
             new WeaponArchetype(
@@ -357,7 +358,7 @@ public class WeaponArchetype implements IReloadable {
         this.speedValue = speedValueIn;
         this.baseDamage = baseDamageIn;
         this.damageMultiplier = damageMultiplierIn;
-        this.throwDamageMultiplier = () -> 1.0f;
+        this.throwDamageMultiplier = () -> 0.0f;
         this.chargeTicks = null; // Melee weapons don't have charge ticks
         //        ReloadableHandler.addToItemReloadList(this);
     }
@@ -370,18 +371,19 @@ public class WeaponArchetype implements IReloadable {
             Supplier<Double> speedValueIn,
             Supplier<Float> baseDamageIn,
             Supplier<Float> damageMultiplierIn,
-            Supplier<Float> throwDamageMultiplierIn,
+            Supplier<Integer> chargeTicksIn,
             ItemAbility... toolActionsIn) {
-        this.name = nameIn;
-        this.traitsTag = traitsTagIn;
-        this.type = typeIn;
-        this.isBladed = isBladedIn;
-        this.toolActions = ImmutableSet.copyOf(toolActionsIn);
-        this.speedValue = speedValueIn;
-        this.baseDamage = baseDamageIn;
-        this.damageMultiplier = damageMultiplierIn;
-        this.throwDamageMultiplier = throwDamageMultiplierIn;
-        this.chargeTicks = null;
+        this(
+                nameIn,
+                isBladedIn,
+                traitsTagIn,
+                typeIn,
+                speedValueIn,
+                baseDamageIn,
+                damageMultiplierIn,
+                () -> 0.0f,
+                chargeTicksIn,
+                toolActionsIn);
     }
 
     public WeaponArchetype(

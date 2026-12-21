@@ -1535,6 +1535,27 @@ public class Config {
                 float defaultSpeed,
                 float defaultBaseDamage,
                 float defaultDamageMuliplier,
+                int defaultChargeTicks,
+                String typeDisabledNameIn) {
+            this(
+                    builder,
+                    weaponClass,
+                    weaponPlural,
+                    defaultSpeed,
+                    defaultBaseDamage,
+                    defaultDamageMuliplier,
+                    0.0f,
+                    defaultChargeTicks,
+                    typeDisabledNameIn);
+        }
+
+        protected ThrowingWeaponCategory(
+                ModConfigSpec.Builder builder,
+                String weaponClass,
+                String weaponPlural,
+                float defaultSpeed,
+                float defaultBaseDamage,
+                float defaultDamageMuliplier,
                 float defaultThrowDamageMultiplier,
                 int defaultChargeTicks,
                 String typeDisabledNameIn) {
