@@ -62,6 +62,9 @@ public class HeavyCrossbowItem extends CrossbowItem
 
     protected String customDisplayName = null;
 
+    // Shots of the current volley that the level refused. Only the server thread fires.
+    private int declinedProjectiles;
+
     protected boolean doCraftCheck = true;
     protected boolean canBeCrafted = true;
 
@@ -167,7 +170,6 @@ public class HeavyCrossbowItem extends CrossbowItem
 
             if (this.getLoadProgress(stack, entityLiving) == 1.0f) {
                 // Load the Crossbow
-                ItemStackDataHelper.updateTag(stack, tag -> tag.putBoolean(NBT_CHARGED, true));
                 ItemStack projectile;
                 int count =
                         levelIn instanceof ServerLevel serverLevel
@@ -183,7 +185,16 @@ public class HeavyCrossbowItem extends CrossbowItem
 
                 projectile = entityLiving.getProjectile(stack);
                 boolean hasSupportedProjectile = getAllSupportedProjectiles(stack).test(projectile);
-                if (!hasSupportedProjectile) projectile = this.getDefaultProjectile(count);
+                if (!hasSupportedProjectile) {
+                    // The ammo can be gone by the time loading ends. Only creative mode and
+                    // Infinity load a bolt that nobody paid for.
+                    if (!player.getAbilities().instabuild
+                            && ModEnchantments.getLevel(
+                                            registryAccess, Enchantments.INFINITY, stack)
+                                    <= 0) return false;
+                    projectile = this.getDefaultProjectile(count);
+                }
+                ItemStackDataHelper.updateTag(stack, tag -> tag.putBoolean(NBT_CHARGED, true));
                 boolean consumesProjectile =
                         hasSupportedProjectile
                                 && !player.getAbilities().instabuild
@@ -258,6 +269,7 @@ public class HeavyCrossbowItem extends CrossbowItem
                         float spreadOffset =
                                 (float) ((projectileCount - 1) % 2) * spreadStep / 2.0F;
                         float spreadDirection = 1.0F;
+                        this.declinedProjectiles = 0;
 
                         for (int projectileIndex = 0;
                                 projectileIndex < projectileCount;
@@ -302,6 +314,10 @@ public class HeavyCrossbowItem extends CrossbowItem
                                         projectileIndex);
                             }
                         }
+                        // Nothing left the crossbow, so it stays loaded and undamaged.
+                        if (projectileCount > 0 && this.declinedProjectiles == projectileCount)
+                            return false;
+
                         int damage = projectileCount > 1 ? 3 : 1;
                         EquipmentSlot breakSlot =
                                 player.getUsedItemHand() == InteractionHand.MAIN_HAND
@@ -471,7 +487,7 @@ public class HeavyCrossbowItem extends CrossbowItem
             projectile.pickup = AbstractArrow.Pickup.CREATIVE_ONLY;
         }
 
-        levelIn.addFreshEntity(projectile);
+        if (!levelIn.addFreshEntity(projectile)) this.declinedProjectiles++;
     }
 
     private static boolean isInfiniteProjectile(

@@ -38,6 +38,8 @@ public final class SpartanGameTests {
         Map<String, Consumer<GameTestHelper>> tests = new LinkedHashMap<>();
         tests.put("preserves_special_crossbow_projectiles", HeavyCrossbowGameTests::preserves_special_crossbow_projectiles);
         tests.put("multishot_survives_reload_without_duplicating_ammo", HeavyCrossbowGameTests::multishot_survives_reload_without_duplicating_ammo);
+        tests.put("crossbow_needs_ammo_when_loading_ends", HeavyCrossbowAmmoGameTests::crossbow_needs_ammo_when_loading_ends);
+        tests.put("refused_crossbow_shot_stays_loaded", HeavyCrossbowAmmoGameTests::refused_crossbow_shot_stays_loaded);
         tests.put("heavy_crossbow_arrows_pierce_armor", WeaponBehaviorGameTests::heavy_crossbow_arrows_pierce_armor);
         tests.put("incendiary_and_hydrodynamic_are_exclusive", WeaponBehaviorGameTests::incendiary_and_hydrodynamic_are_exclusive);
         tests.put("throwable_traits_preserve_addon_enchantments", WeaponBehaviorGameTests::throwable_traits_preserve_addon_enchantments);
