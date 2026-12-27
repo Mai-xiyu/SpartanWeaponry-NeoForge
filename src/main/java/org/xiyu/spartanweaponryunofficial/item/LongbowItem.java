@@ -113,7 +113,9 @@ public class LongbowItem extends BowItem implements IReloadable {
 
                 if (f >= 0.1D) {
                     if (!level.isClientSide()) {
-                        ItemStack projectileStack = useAmmo(stack, itemstack, player, false);
+                        // Draw from a copy, so a shot that never spawns costs nothing.
+                        ItemStack remainingAmmo = itemstack.copy();
+                        ItemStack projectileStack = useAmmo(stack, remainingAmmo, player, false);
                         if (projectileStack.isEmpty()) return false;
 
                         ArrowItem itemarrow =
@@ -162,13 +164,19 @@ public class LongbowItem extends BowItem implements IReloadable {
                                         stack)
                                 > 0) entityarrow.igniteForSeconds(100.0F);
 
+                        if (!level.addFreshEntity(entityarrow)) return false;
+
+                        int spentAmmo = itemstack.getCount() - remainingAmmo.getCount();
+                        if (spentAmmo > 0) {
+                            itemstack.shrink(spentAmmo);
+                            if (itemstack.isEmpty()) player.getInventory().removeItem(itemstack);
+                        }
+
                         EquipmentSlot breakSlot =
                                 player.getUsedItemHand() == InteractionHand.MAIN_HAND
                                         ? EquipmentSlot.MAINHAND
                                         : EquipmentSlot.OFFHAND;
                         stack.hurtAndBreak(1, player, breakSlot);
-
-                        level.addFreshEntity(entityarrow);
                     }
 
                     level.playSound(

@@ -425,11 +425,15 @@ public class ThrowingWeaponItem extends Item
 
                 if (player.getAbilities().instabuild)
                     thrown.pickup = AbstractArrow.Pickup.CREATIVE_ONLY;
-                else if (thrown.isValidThrowingWeapon()) {
+                else if (thrown.isValidThrowingWeapon())
                     thrown.pickup = AbstractArrow.Pickup.ALLOWED;
-                    // Use ammo system - increment ammo used counter
+
+                // A throw that never spawns costs nothing.
+                if (!levelIn.addFreshEntity(thrown)) return false;
+
+                // Use ammo system - increment ammo used counter
+                if (!player.getAbilities().instabuild && thrown.isValidThrowingWeapon())
                     ThrowingWeaponStackState.incrementAmmoUsed(stack);
-                }
 
                 stack.setDamageValue(0);
                 levelIn.playSound(
@@ -441,7 +445,6 @@ public class ThrowingWeaponItem extends Item
                         SoundSource.PLAYERS,
                         0.5F,
                         0.4F / (levelIn.getRandom().nextFloat() * 0.4F + 0.8F));
-                levelIn.addFreshEntity(thrown);
 
                 player.awardStat(Stats.ITEM_USED.get(this));
             }
