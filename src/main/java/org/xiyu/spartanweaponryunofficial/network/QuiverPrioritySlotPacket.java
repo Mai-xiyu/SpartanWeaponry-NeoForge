@@ -40,7 +40,8 @@ public record QuiverPrioritySlotPacket(int prioritySlot) implements CustomPacket
         context.enqueueWork(
                 () -> {
                     AbstractContainerMenu menu = context.player().containerMenu;
-                    if (menu instanceof QuiverBaseMenu quiverMenu) {
+                    if (menu instanceof QuiverBaseMenu quiverMenu
+                            && quiverMenu.stillValid(context.player())) {
                         // Never trust the client: reject slot indices outside the quiver's
                         // ammo slot range to avoid corrupting NBT or crashing on getSlot().
                         if (packet.prioritySlot < 0
@@ -77,8 +78,10 @@ public record QuiverPrioritySlotPacket(int prioritySlot) implements CustomPacket
                                     if (!ammoStack.isEmpty() && !slot.mayPlace(ammoStack)) continue;
 
                                     // Swap out priority stack with ammo stack
-                                    player.setItemInHand(ammoHand, priorityStack);
-                                    slot.set(ammoStack);
+                                    ItemStack toHand = priorityStack.copy();
+                                    slot.set(ammoStack.copy());
+                                    player.setItemInHand(ammoHand, toHand);
+                                    break;
                                 }
                             }
                         }

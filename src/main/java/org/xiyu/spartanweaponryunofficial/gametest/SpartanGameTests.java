@@ -50,6 +50,9 @@ public final class SpartanGameTests {
         tests.put("addon_factory_uses_registered_properties", MigrationGameTests::addon_factory_uses_registered_properties);
         tests.put("oil_switch_preserves_coating", MigrationGameTests::oil_switch_preserves_coating);
         tests.put("quiver_menu_tracks_source_and_rejects_bad_slots", MigrationGameTests::quiver_menu_tracks_source_and_rejects_bad_slots);
+        tests.put("quiver_shift_click_saves_the_new_count", QuiverSavingGameTests::quiver_shift_click_saves_the_new_count);
+        tests.put("quiver_handlers_see_each_other", QuiverSavingGameTests::quiver_handlers_see_each_other);
+        tests.put("quiver_keeps_enchanted_ammo", QuiverSavingGameTests::quiver_keeps_enchanted_ammo);
         tests.put("quiver_deserialization_keeps_configured_capacity", MigrationGameTests::quiver_deserialization_keeps_configured_capacity);
         tests.put("throwing_weapon_recovery_preserves_identity", MigrationGameTests::throwing_weapon_recovery_preserves_identity);
         tests.put("trade_registry_preserves_config_and_prices", MigrationGameTests::trade_registry_preserves_config_and_prices);
