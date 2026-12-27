@@ -31,19 +31,15 @@ public class DynamiteItem extends Item {
     public @NotNull InteractionResult use(@NotNull Level levelIn, Player playerIn, @NotNull InteractionHand handIn) {
         ItemStack itemstack = playerIn.getItemInHand(handIn);
 
-        if (!playerIn.getAbilities().instabuild) {
-            itemstack.shrink(1);
-        }
+        if (levelIn.isClientSide()) return InteractionResult.SUCCESS;
 
+        DynamiteEntity projectile = new DynamiteEntity(playerIn, levelIn);
+        projectile.shootFromRotation(playerIn, playerIn.xRotO, playerIn.yRotO, 0.0F, 0.75F, 1.0F);
+        if (!levelIn.addFreshEntity(projectile)) return InteractionResult.FAIL;
+
+        if (!playerIn.getAbilities().instabuild) itemstack.shrink(1);
         levelIn.playSound(null, playerIn.getX(), playerIn.getY(), playerIn.getZ(), SoundEvents.SNOWBALL_THROW, SoundSource.NEUTRAL, 0.5F, 0.4F / (levelIn.getRandom().nextFloat() * 0.4F + 0.8F));
         levelIn.playSound(null, playerIn.getX(), playerIn.getY(), playerIn.getZ(), SoundEvents.TNT_PRIMED, SoundSource.NEUTRAL, 1.0F, 1.0F);
-
-        if (!levelIn.isClientSide()) {
-            DynamiteEntity entityDyanmite = new DynamiteEntity(playerIn, levelIn);
-            entityDyanmite.shootFromRotation(playerIn, playerIn.xRotO, playerIn.yRotO, 0.0F, 0.75F, 1.0F);
-            levelIn.addFreshEntity(entityDyanmite);
-        }
-
         playerIn.awardStat(Stats.ITEM_USED.get(this));
         return InteractionResult.SUCCESS;
     }
