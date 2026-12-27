@@ -382,6 +382,8 @@ public class ThrowingWeaponEntity extends AbstractArrow implements IEntityWithCo
     }
 
     protected void dropAsItem() {
+        // Creative and mob throws never cost a weapon, so they must not leave one behind.
+        if (this.pickup != Pickup.ALLOWED) return;
         if (this.level() instanceof ServerLevel serverLevel) {
             this.spawnAtLocation(serverLevel, this.createRecoveredPickupStack(), 0.1F);
         }
