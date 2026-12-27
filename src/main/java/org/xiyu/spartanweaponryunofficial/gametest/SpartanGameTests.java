@@ -58,6 +58,7 @@ public final class SpartanGameTests {
         tests.put("only_recoverable_throws_drop_on_despawn", ThrownWeaponGameTests::only_recoverable_throws_drop_on_despawn);
         tests.put("trade_registry_preserves_config_and_prices", MigrationGameTests::trade_registry_preserves_config_and_prices);
         tests.put("oil_recipe_stream_and_loot_injection_survive_migration", MigrationGameTests::oil_recipe_stream_and_loot_injection_survive_migration);
+        tests.put("lucky_throw_only_grows_loot", LuckyThrowGameTests::lucky_throw_only_grows_loot);
         tests.put("projectile_damage_and_piercing_survive_migration", MigrationGameTests::projectile_damage_and_piercing_survive_migration);
         tests.put("shield_breach_uses_native_blocking_duration", MigrationGameTests::shield_breach_uses_native_blocking_duration);
         if (net.neoforged.fml.ModList.get().isLoaded("curios"))
