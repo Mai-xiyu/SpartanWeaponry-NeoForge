@@ -19,7 +19,6 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.item.ItemEntity;
 // REMOVED: VillagerProfession and ItemListing (trade system now data-driven in MC 26.1)
 // import net.minecraft.world.entity.npc.VillagerProfession;
 // import net.minecraft.world.entity.npc.VillagerTrades.ItemListing;
@@ -47,7 +46,6 @@ import net.neoforged.neoforge.event.AnvilUpdateEvent;
 import net.neoforged.neoforge.event.LootTableLoadEvent;
 import net.neoforged.neoforge.event.brewing.PlayerBrewedPotionEvent;
 import net.neoforged.neoforge.event.entity.EntityTeleportEvent;
-import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
 import net.neoforged.neoforge.event.entity.living.LivingEquipmentChangeEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.item.ItemTossEvent;
@@ -65,7 +63,6 @@ import org.xiyu.spartanweaponryunofficial.api.trait.IMeleeTraitCallback;
 import org.xiyu.spartanweaponryunofficial.api.trait.WeaponTrait;
 import org.xiyu.spartanweaponryunofficial.capability.IOilHandler;
 import org.xiyu.spartanweaponryunofficial.capability.IQuiverItemHandler;
-import org.xiyu.spartanweaponryunofficial.entity.projectile.ThrowingWeaponEntity;
 import org.xiyu.spartanweaponryunofficial.init.*;
 import org.xiyu.spartanweaponryunofficial.item.QuiverBaseItem;
 import org.xiyu.spartanweaponryunofficial.item.SwordBaseItem;
@@ -202,26 +199,6 @@ public class CommonEventHandler {
                     activeStack.hurtAndBreak(itemDamage, player, breakSlot);
                     player.level().playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.PLAYER_ATTACK_KNOCKBACK, SoundSource.PLAYERS, 0.8f, 0.8f);
                     ev.setCanceled(true);
-                }
-            }
-        }
-    }
-
-    @SubscribeEvent
-    public static void onLivingDrops(LivingDropsEvent ev) {
-        DamageSource source = ev.getSource();
-
-        Entity e = source.getDirectEntity();
-        if (e instanceof ThrowingWeaponEntity throwingWeapon) {
-            int luckLevel = ModEnchantments.getLevel(throwingWeapon.level().registryAccess(), ModEnchantments.LUCKY_THROW, throwingWeapon.getWeaponItem());
-            if (luckLevel > 0) {
-                for (ItemEntity drop : ev.getDrops()) {
-                    ItemStack dropStack = drop.getItem();
-                    if (!dropStack.isEmpty()) {
-                        int extra = drop.level().getRandom().nextInt(luckLevel + 1);
-                        if (extra > 0)
-                            dropStack.grow(extra);
-                    }
                 }
             }
         }

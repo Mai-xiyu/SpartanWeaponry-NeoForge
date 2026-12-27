@@ -10,6 +10,7 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import org.xiyu.spartanweaponryunofficial.ModSpartanWeaponry;
 import org.xiyu.spartanweaponryunofficial.loot.ConfigLootCondition;
 import org.xiyu.spartanweaponryunofficial.loot.DecapitateLootModifier;
+import org.xiyu.spartanweaponryunofficial.loot.LuckyThrowLootModifier;
 
 import java.util.function.Supplier;
 
@@ -25,6 +26,7 @@ public class ModLootModifiers {
 
     // Loot Modifiers
     public static final DeferredHolder<MapCodec<? extends IGlobalLootModifier>, MapCodec<DecapitateLootModifier>> DECAPITATE = REGISTRY.register("decapitate", () -> DecapitateLootModifier.DECAPITATE_CODEC);
+    public static final DeferredHolder<MapCodec<? extends IGlobalLootModifier>, MapCodec<LuckyThrowLootModifier>> LUCKY_THROW = REGISTRY.register("lucky_throw", () -> LuckyThrowLootModifier.CODEC);
 
     // Loot Conditions - register the MapCodec directly
     public static final Supplier<MapCodec<ConfigLootCondition>> CONFIG_ENABLED = LOOT_CONDITION_REGISTRY.register("new_heads_enabled", () -> ConfigLootCondition.CODEC);
