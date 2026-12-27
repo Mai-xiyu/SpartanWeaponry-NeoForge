@@ -30,6 +30,7 @@ public final class HeavyCrossbowAmmoGameTests {
         helper.assertTrue(player.getOffhandItem().isEmpty(), "Loading must take the bolt");
 
         Player creative = player(helper, GameType.CREATIVE);
+        creative.getAbilities().instabuild = true;
         ItemStack free = crossbow(creative, ItemStack.EMPTY);
         finishLoading(free, creative);
         helper.assertTrue(charged(free), "A creative crossbow must load without ammo");
@@ -91,6 +92,7 @@ public final class HeavyCrossbowAmmoGameTests {
 
     private static void release(ItemStack crossbow, Player player, int usedTicks) {
         int remaining = crossbow.getItem().getUseDuration(crossbow, player) - usedTicks;
+        player.startUsingItem(InteractionHand.MAIN_HAND);
         HeavyCrossbowGameTests.setUseItemState(player, crossbow, remaining);
         crossbow.getItem().releaseUsing(crossbow, player.level(), player, remaining);
         player.stopUsingItem();
