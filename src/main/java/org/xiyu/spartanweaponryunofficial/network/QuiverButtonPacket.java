@@ -31,7 +31,8 @@ public record QuiverButtonPacket(boolean state) implements CustomPacketPayload {
         context.enqueueWork(
                 () -> {
                     AbstractContainerMenu menu = context.player().containerMenu;
-                    if (menu instanceof QuiverBaseMenu quiverMenu) {
+                    if (menu instanceof QuiverBaseMenu quiverMenu
+                            && quiverMenu.stillValid(context.player())) {
                         ItemStackDataHelper.updateTag(
                                 quiverMenu.getQuiverStack(),
                                 tag ->
