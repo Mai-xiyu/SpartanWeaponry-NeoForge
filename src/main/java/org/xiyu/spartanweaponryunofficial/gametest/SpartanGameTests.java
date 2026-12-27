@@ -41,6 +41,7 @@ public final class SpartanGameTests {
         tests.put("heavy_crossbow_arrows_pierce_armor", WeaponBehaviorGameTests::heavy_crossbow_arrows_pierce_armor);
         tests.put("incendiary_and_hydrodynamic_are_exclusive", WeaponBehaviorGameTests::incendiary_and_hydrodynamic_are_exclusive);
         tests.put("throwable_traits_preserve_addon_enchantments", WeaponBehaviorGameTests::throwable_traits_preserve_addon_enchantments);
+        tests.put("refused_dynamite_stays_in_hand", DynamiteGameTests::refused_dynamite_stays_in_hand);
         tests.put("throwing_enchantments_are_opt_in_for_daggers", WeaponBehaviorGameTests::throwing_enchantments_are_opt_in_for_daggers);
         tests.put("spears_have_reach_one", WeaponBehaviorGameTests::spears_have_reach_one);
         tests.put("throwing_weapon_normalization_handles_expanse", WeaponBehaviorGameTests::throwing_weapon_normalization_handles_expanse);
