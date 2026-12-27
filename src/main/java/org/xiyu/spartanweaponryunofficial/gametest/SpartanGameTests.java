@@ -44,6 +44,8 @@ public final class SpartanGameTests {
         tests.put("throwing_enchantments_are_opt_in_for_daggers", WeaponBehaviorGameTests::throwing_enchantments_are_opt_in_for_daggers);
         tests.put("spears_have_reach_one", WeaponBehaviorGameTests::spears_have_reach_one);
         tests.put("throwing_weapon_normalization_handles_expanse", WeaponBehaviorGameTests::throwing_weapon_normalization_handles_expanse);
+        tests.put("refused_longbow_shot_costs_nothing", RangedAmmoGameTests::refused_longbow_shot_costs_nothing);
+        tests.put("refused_throw_costs_nothing", RangedAmmoGameTests::refused_throw_costs_nothing);
         tests.put("addon_factory_uses_registered_properties", MigrationGameTests::addon_factory_uses_registered_properties);
         tests.put("oil_switch_preserves_coating", MigrationGameTests::oil_switch_preserves_coating);
         tests.put("quiver_menu_tracks_source_and_rejects_bad_slots", MigrationGameTests::quiver_menu_tracks_source_and_rejects_bad_slots);
