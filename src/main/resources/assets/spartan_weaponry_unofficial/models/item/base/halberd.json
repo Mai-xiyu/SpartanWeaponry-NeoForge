@@ -1,10 +1,10 @@
 {
-    "parent":"item/handheld",
+    "parent": "item/handheld",
     "display": {
         "thirdperson_righthand": {
-			"rotation": [ -55, -90, 0 ],
-			"translation": [ 0.00, 0.50, 2.00 ],
-			"scale": [ 2.125, 2.125, 1.0625 ]
+            "rotation": [ -55, -90, 0 ],
+            "translation": [ 0.00, 0.50, 2.00 ],
+            "scale": [ 2.125, 2.125, 1.0625 ]
         },
         "thirdperson_lefthand": {
             "rotation": [ -55, 90, 0 ],
@@ -21,10 +21,10 @@
             "translation": [ 1.13, 3.2, 1.13 ],
             "scale": [ 1.0, 1.0, 0.5 ]
         },
-		"ground": {
-			"rotation": [ 0, 0, 0 ],
-			"translation": [ 0.00, 4.25, 0.00 ],
-			"scale": [ 0.9375, 0.9375, 0.46875 ]
-		}
+        "ground": {
+            "rotation": [ 0, 0, 0 ],
+            "translation": [ 0.00, 4.25, 0.00 ],
+            "scale": [ 0.703125, 0.703125, 0.46875 ]
+        }
     }
 }
