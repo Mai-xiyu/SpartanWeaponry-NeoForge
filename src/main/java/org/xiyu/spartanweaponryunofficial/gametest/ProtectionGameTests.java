@@ -13,6 +13,7 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -38,8 +39,19 @@ public final class ProtectionGameTests {
 
     @GameTest(templateNamespace = ModSpartanWeaponry.ID, template = "empty")
     public static void harvest_checks_each_crop(GameTestHelper helper) {
+        checkHarvest(helper, GameType.SURVIVAL);
+    }
+
+    @GameTest(templateNamespace = ModSpartanWeaponry.ID, template = "empty")
+    public static void creative_scythe_respects_protected_crops(GameTestHelper helper) {
+        checkHarvest(helper, GameType.CREATIVE);
+    }
+
+    private static void checkHarvest(GameTestHelper helper, GameType mode) {
         ServerLevel level = helper.getLevel();
         FakePlayer player = player(level);
+        player.setGameMode(mode);
+        helper.assertTrue(player.gameMode.getGameModeForPlayer() == mode, "Wrong harvest mode");
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.SCYTHES.iron.get()));
         BlockPos protectedCrop = helper.absolutePos(BlockPos.ZERO).above();
         BlockPos allowedCrop = protectedCrop.east();
@@ -62,19 +74,31 @@ public final class ProtectionGameTests {
 
     @GameTest(templateNamespace = ModSpartanWeaponry.ID, template = "empty")
     public static void protected_grass_keeps_the_stick(GameTestHelper helper) {
+        checkStick(helper, player(helper.getLevel()), InteractionHand.MAIN_HAND);
+    }
+
+    @GameTest(templateNamespace = ModSpartanWeaponry.ID, template = "empty")
+    public static void creative_sword_allows_offhand_stick(GameTestHelper helper) {
+        FakePlayer player = player(helper.getLevel());
+        player.setGameMode(GameType.CREATIVE);
+        helper.assertTrue(player.isCreative(), "Expected a creative player");
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.IRON_SWORD));
+        checkStick(helper, player, InteractionHand.OFF_HAND);
+    }
+
+    private static void checkStick(GameTestHelper helper, FakePlayer player, InteractionHand hand) {
         ServerLevel level = helper.getLevel();
-        FakePlayer player = player(level);
-        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.STICK));
+        player.setItemInHand(hand, new ItemStack(Items.STICK));
         BlockPos pos = helper.absolutePos(BlockPos.ZERO).above();
         level.setBlockAndUpdate(pos.below(), Blocks.DIRT.defaultBlockState());
         level.setBlockAndUpdate(pos, Blocks.SHORT_GRASS.defaultBlockState());
 
-        denyBreak(player, pos, () -> click(player, pos));
+        denyBreak(player, pos, () -> click(player, hand, pos));
         helper.assertTrue(level.getBlockState(pos).is(Blocks.SHORT_GRASS), "Claimed grass changed");
-        helper.assertTrue(player.getMainHandItem().is(Items.STICK), "Stick consumed");
+        helper.assertTrue(player.getItemInHand(hand).is(Items.STICK), "Stick consumed");
         helper.assertTrue(!player.getCooldowns().isOnCooldown(Items.STICK), "Stick on cooldown");
 
-        click(player, pos);
+        click(player, hand, pos);
         helper.assertTrue(level.isEmptyBlock(pos), "Unprotected grass did not convert");
         helper.succeed();
     }
@@ -118,10 +142,9 @@ public final class ProtectionGameTests {
         return new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false);
     }
 
-    private static void click(FakePlayer player, BlockPos pos) {
+    private static void click(FakePlayer player, InteractionHand hand, BlockPos pos) {
         NeoForge.EVENT_BUS.post(
-                new PlayerInteractEvent.RightClickBlock(
-                        player, InteractionHand.MAIN_HAND, pos, hit(pos)));
+                new PlayerInteractEvent.RightClickBlock(player, hand, pos, hit(pos)));
     }
 
     private static void denyBreak(FakePlayer player, BlockPos pos, Runnable action) {
