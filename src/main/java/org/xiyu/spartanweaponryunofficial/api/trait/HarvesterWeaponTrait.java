@@ -19,6 +19,7 @@ import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.Vec3;
+import org.xiyu.spartanweaponryunofficial.util.BlockProtectionHelper;
 
 import java.util.Collections;
 import java.util.List;
@@ -43,7 +44,7 @@ public class HarvesterWeaponTrait extends WeaponTrait implements IActionTraitCal
         BlockPos clickedPos = contextIn.getClickedPos();
         Player player = contextIn.getPlayer();
 
-        if (!level.isClientSide()) {
+        if (player != null && !level.isClientSide()) {
             AtomicBoolean applyCooldown = new AtomicBoolean(false);
             BlockPos.betweenClosed(clickedPos.getX() - 1, clickedPos.getY(), clickedPos.getZ() - 1, clickedPos.getX() + 1, clickedPos.getY(), clickedPos.getZ() + 1).
                     forEach((pos) -> {
@@ -76,6 +77,9 @@ public class HarvesterWeaponTrait extends WeaponTrait implements IActionTraitCal
             int maxAge = Collections.max(ageProp.getPossibleValues());
 
             if (state.getValue(ageProp) >= maxAge) {
+                if (!BlockProtectionHelper.mayBreak(levelIn, playerIn, posIn.immutable(), state))
+                    return false;
+
                 List<ItemStack> drops = state.getDrops(new LootParams.Builder((ServerLevel) levelIn).
                         withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(posIn)).
                         withParameter(LootContextParams.BLOCK_STATE, state).
