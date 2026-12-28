@@ -42,7 +42,9 @@ public final class SpartanGameTests {
         tests.put("incendiary_and_hydrodynamic_are_exclusive", WeaponBehaviorGameTests::incendiary_and_hydrodynamic_are_exclusive);
         tests.put("throwable_traits_preserve_addon_enchantments", WeaponBehaviorGameTests::throwable_traits_preserve_addon_enchantments);
         tests.put("harvest_respects_protection", ProtectionGameTests::harvest_respects_protection);
+        tests.put("creative_harvest_respects_protection", ProtectionGameTests::creative_harvest_respects_protection);
         tests.put("stick_conversion_respects_protection", ProtectionGameTests::stick_conversion_respects_protection);
+        tests.put("creative_offhand_stick_respects_protection", ProtectionGameTests::creative_offhand_stick_respects_protection);
         tests.put("quiver_respects_reserved_arrows", ProtectionGameTests::quiver_respects_reserved_arrows);
         tests.put("refused_dynamite_stays_in_hand", DynamiteGameTests::refused_dynamite_stays_in_hand);
         tests.put("throwing_enchantments_are_opt_in_for_daggers", WeaponBehaviorGameTests::throwing_enchantments_are_opt_in_for_daggers);

@@ -13,6 +13,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.phys.BlockHitResult;
@@ -33,7 +34,17 @@ public final class ProtectionGameTests {
     private ProtectionGameTests() {}
 
     public static void harvest_respects_protection(GameTestHelper helper) {
-        Player player = player(helper);
+        checkHarvest(helper, player(helper));
+    }
+
+    public static void creative_harvest_respects_protection(GameTestHelper helper) {
+        FakePlayer player = player(helper);
+        player.setGameMode(GameType.CREATIVE);
+        helper.assertTrue(player.isCreative(), "The harvester must be in creative mode");
+        checkHarvest(helper, player);
+    }
+
+    private static void checkHarvest(GameTestHelper helper, Player player) {
         player.setItemInHand(InteractionHand.MAIN_HAND, ModItems.SCYTHES.iron.get().getDefaultInstance());
         BlockPos crop = BlockPos.ZERO;
         helper.setBlock(crop.below(), Blocks.FARMLAND);
@@ -55,19 +66,30 @@ public final class ProtectionGameTests {
     }
 
     public static void stick_conversion_respects_protection(GameTestHelper helper) {
-        Player player = player(helper);
+        checkStickConversion(helper, player(helper), InteractionHand.MAIN_HAND);
+    }
+
+    public static void creative_offhand_stick_respects_protection(GameTestHelper helper) {
+        FakePlayer player = player(helper);
+        player.setGameMode(GameType.CREATIVE);
+        helper.assertTrue(player.isCreative(), "The stick user must be in creative mode");
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.IRON_SWORD));
+        checkStickConversion(helper, player, InteractionHand.OFF_HAND);
+    }
+
+    private static void checkStickConversion(GameTestHelper helper, Player player, InteractionHand hand) {
         ItemStack sticks = new ItemStack(Items.STICK, 2);
-        player.setItemInHand(InteractionHand.MAIN_HAND, sticks);
+        player.setItemInHand(hand, sticks);
         BlockPos grass = BlockPos.ZERO;
         helper.setBlock(grass.below(), Blocks.DIRT);
         helper.setBlock(grass, Blocks.SHORT_GRASS);
         BlockPos pos = helper.absolutePos(grass);
 
-        var refused = new PlayerInteractEvent.RightClickBlock(player, InteractionHand.MAIN_HAND, pos, hit(pos));
+        var refused = new PlayerInteractEvent.RightClickBlock(player, hand, pos, hit(pos));
         refused.setUseItem(TriState.FALSE);
         NeoForge.EVENT_BUS.post(refused);
         Runnable click = () -> NeoForge.EVENT_BUS.post(
-                new PlayerInteractEvent.RightClickBlock(player, InteractionHand.MAIN_HAND, pos, hit(pos)));
+                new PlayerInteractEvent.RightClickBlock(player, hand, pos, hit(pos)));
         denyBreak(player, pos, click);
         helper.assertTrue(helper.getBlockState(grass).is(Blocks.SHORT_GRASS), "Protected grass must remain");
         helper.assertTrue(sticks.getCount() == 2 && !player.getCooldowns().isOnCooldown(sticks),
@@ -110,8 +132,8 @@ public final class ProtectionGameTests {
         helper.succeed();
     }
 
-    private static Player player(GameTestHelper helper) {
-        Player player = new FakePlayer(helper.getLevel(), new GameProfile(UUID.randomUUID(), "test-player"));
+    private static FakePlayer player(GameTestHelper helper) {
+        FakePlayer player = new FakePlayer(helper.getLevel(), new GameProfile(UUID.randomUUID(), "test-player"));
         player.setPos(helper.absoluteVec(new Vec3(0.5, 0.0, 0.5)));
         return player;
     }
