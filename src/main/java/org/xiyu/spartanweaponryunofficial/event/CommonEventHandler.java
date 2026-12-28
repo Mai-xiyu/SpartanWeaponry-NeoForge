@@ -480,22 +480,19 @@ public class CommonEventHandler {
         }
     }
 
-    /**
-     * Prevent dropping throwing weapons when all ammo is used (i.e. the weapon is in-flight).
-     * Without this, Q-dropping the placeholder item would cause the returning projectile
-     * to lose its inventory target for ammo restoration.
-     */
+    /** Keep the placeholder available for returning throws when there is room for it. */
     @SubscribeEvent
     public static void onItemToss(ItemTossEvent ev) {
         ItemStack stack = ev.getEntity().getItem();
         if (stack.getItem() instanceof ThrowingWeaponItem throwingWeapon && ItemStackDataHelper.hasTag(stack)) {
             int ammoUsed = ItemStackDataHelper.getTag(stack).getIntOr(ThrowingWeaponItem.NBT_AMMO_USED, 0);
-            int maxAmmo = throwingWeapon.getMaxAmmo(stack, ev.getPlayer().level());
-            if (ammoUsed >= maxAmmo) {
-                // Cancel the toss - but ItemTossEvent cancellation does NOT restore the item to inventory,
-                // so we must add it back manually
+            if (ammoUsed < throwingWeapon.getMaxAmmo(stack, ev.getPlayer().level())) return;
+
+            // A full creative inventory can consume the stack and report success. Leave the toss intact instead.
+            var inventory = ev.getPlayer().getInventory();
+            int slot = inventory.getFreeSlot();
+            if (slot >= 0 && inventory.add(slot, stack)) {
                 ev.setCanceled(true);
-                ev.getPlayer().getInventory().add(stack);
             }
         }
     }
