@@ -53,7 +53,7 @@ public class ThrowingWeaponRenderer<T extends ThrowingWeaponEntity> extends Enti
                     this.itemRenderer.getModel(weapon, entityIn.level(), null, entityIn.getId());
             this.itemRenderer.render(
                     weapon,
-                    ItemDisplayContext.GROUND,
+                    this.prepareItemRender(matrixStackIn),
                     false,
                     matrixStackIn,
                     bufferIn,
@@ -68,6 +68,10 @@ public class ThrowingWeaponRenderer<T extends ThrowingWeaponEntity> extends Enti
     @Override
     public @NotNull ResourceLocation getTextureLocation(@NotNull T entity) {
         return TextureAtlas.LOCATION_BLOCKS;
+    }
+
+    protected ItemDisplayContext prepareItemRender(PoseStack matrixStack) {
+        return ItemDisplayContext.GROUND;
     }
 
     protected void doRenderTransformations(T entity, float partialTicks, PoseStack matrixStack) {
