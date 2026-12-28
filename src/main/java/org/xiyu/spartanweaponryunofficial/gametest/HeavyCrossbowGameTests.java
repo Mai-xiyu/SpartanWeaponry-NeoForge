@@ -217,7 +217,7 @@ public final class HeavyCrossbowGameTests {
         return null;
     }
 
-    private static void setUseItemState(
+    static void setUseItemState(
             Player player, ItemStack useItem, int useItemRemainingTicks) {
         try {
             Field useItemField = LivingEntity.class.getDeclaredField("useItem");
