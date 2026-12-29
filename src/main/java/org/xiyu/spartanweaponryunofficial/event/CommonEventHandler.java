@@ -39,6 +39,7 @@ import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootPoolEntryContainer;
 import net.minecraft.world.level.storage.loot.entries.NestedLootTable;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.Tags;
@@ -383,13 +384,19 @@ public class CommonEventHandler {
         }
     }
 
-    @SubscribeEvent
+    // Give protection mods a chance to refuse the pickup before moving any items.
+    @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onPlayerPickup(ItemEntityPickupEvent.Pre ev) {
-        if (ev.getItemEntity().hasPickUpDelay()) return;//Cancel when in delay
+        if (ev.getItemEntity().hasPickUpDelay() || ev.canPickup().isFalse())
+            return;
+
+        Player player = ev.getPlayer();
+        java.util.UUID reservedFor = ev.getItemEntity().getTarget();
+        if (reservedFor != null && !reservedFor.equals(player.getUUID()) && !ev.canPickup().isTrue())
+            return;
 
         ItemStack pickedUpStack = ev.getItemEntity().getItem().copy();
         int beforeCount = pickedUpStack.getCount(), afterCount;
-        Player player = ev.getPlayer();
         Level level = player.level();
         List<ItemStack> quivers = QuiverHelper.findValidQuivers(player);
 
@@ -629,8 +636,11 @@ public class CommonEventHandler {
             Blocks.FERN, Blocks.AIR,
             Blocks.LARGE_FERN, Blocks.FERN);
 
-    @SubscribeEvent
+    @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onItemRightClick(PlayerInteractEvent.RightClickBlock ev) {
+        if (ev.getUseItem().isFalse())
+            return;
+
         // Skip if the item is not some form of stick or if the stick is on a cooldown
         Player player = ev.getEntity();
         InteractionHand hand = ev.getHand();
@@ -652,6 +662,12 @@ public class CommonEventHandler {
                     pos = pos.below();
                     state = level.getBlockState(pos);
                 }
+            }
+            if (!BlockProtectionHelper.mayBreak(level, player, pos, state)) {
+                // Undo any stick consumption predicted by the client.
+                if (player instanceof ServerPlayer serverPlayer)
+                    serverPlayer.containerMenu.sendAllDataToRemote();
+                return;
             }
             // Remove an item of the main stack
             player.getCooldowns().addCooldown(stack, 5);
