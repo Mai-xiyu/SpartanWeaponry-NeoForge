@@ -4,6 +4,7 @@ import com.google.common.collect.ImmutableMap;
 import java.util.List;
 import java.util.Optional;
 import java.util.Random;
+import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ParticleOptions;
@@ -42,6 +43,7 @@ import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootPoolEntryContainer;
 import net.minecraft.world.level.storage.loot.entries.NestedLootTable;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.Tags;
@@ -493,13 +495,20 @@ public class CommonEventHandler {
         return Mth.clamp(prioritySlot, 0, quiverHandler.getSlots() - 1);
     }
 
-    @SubscribeEvent
+    // Let other mods decide whether to allow pickup before moving any items.
+    @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onPlayerPickup(ItemEntityPickupEvent.Pre ev) {
-        if (ev.getItemEntity().hasPickUpDelay()) return; // Cancel when in delay
+        ItemEntity item = ev.getItemEntity();
+        if (item.hasPickUpDelay() || ev.canPickup() == TriState.FALSE) return;
 
-        ItemStack pickedUpStack = ev.getItemEntity().getItem().copy();
-        int beforeCount = pickedUpStack.getCount(), afterCount;
         Player player = ev.getPlayer();
+        UUID reservedFor = item.getTarget();
+        if (reservedFor != null
+                && !reservedFor.equals(player.getUUID())
+                && ev.canPickup() != TriState.TRUE) return;
+
+        ItemStack pickedUpStack = item.getItem().copy();
+        int beforeCount = pickedUpStack.getCount(), afterCount;
         Level level = player.level();
         List<ItemStack> quivers = QuiverHelper.findValidQuivers(player);
 
@@ -881,8 +890,10 @@ public class CommonEventHandler {
                     Blocks.LARGE_FERN,
                     Blocks.FERN);
 
-    @SubscribeEvent
+    @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onItemRightClick(PlayerInteractEvent.RightClickBlock ev) {
+        if (ev.getUseItem() == TriState.FALSE) return;
+
         // Skip if the item is not some form of stick or if the stick is on a cooldown
         Player player = ev.getEntity();
         InteractionHand hand = ev.getHand();
@@ -908,6 +919,12 @@ public class CommonEventHandler {
                     pos = pos.below();
                     state = level.getBlockState(pos);
                 }
+            }
+            if (!BlockProtectionHelper.mayBreak(level, player, pos, state)) {
+                // Restore the stick if the client predicted a successful conversion.
+                if (player instanceof ServerPlayer serverPlayer)
+                    serverPlayer.containerMenu.sendAllDataToRemote();
+                return;
             }
             // Remove an item of the main stack
             player.getCooldowns().addCooldown(stack.getItem(), 5);
